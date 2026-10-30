@@ -86,7 +86,7 @@ def main():
     print("[1] Counts against x-totalrecords")
     for fin, typ, period, n, tot in con.execute(
             "SELECT finansiar, typ, period, antal_hamtade, x_totalrecords FROM korning "
-            "QUALIFY row_number() OVER (PARTITION BY finansiar, typ, period ORDER BY datum DESC) = 1 "
+            "QUALIFY row_number() OVER (PARTITION BY finansiar, typ, period ORDER BY lopnr DESC) = 1 "
             "ORDER BY 1, 2, 3").fetchall():
         forvantat = tot if typ == "full" else min(int(typ.removeprefix("sample")), tot)
         if n != forvantat:

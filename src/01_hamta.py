@@ -231,7 +231,9 @@ def main():
         if args.sample:
             # 10 random blocks of 5 spread over the year (API order is not random).
             block = 5
-            starter = sorted(rng.sample(range(0, total, block), min(math.ceil(args.sample / block), math.ceil(total / block)))) if total else []
+            # Block starts stop one block before the end, so every block is full.
+            mojliga = range(0, max(total - block, 0) + 1, block)
+            starter = sorted(rng.sample(mojliga, min(math.ceil(args.sample / block), len(mojliga)))) if total else []
             for s in starter:
                 ratt, _ = hamta(args.finansiar, "/ansokningar", {**bas, "limit": block, "offset": s})
                 poster += bearbeta(args.finansiar, ratt, statistik, sedda)

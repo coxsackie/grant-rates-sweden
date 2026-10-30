@@ -88,7 +88,7 @@ def main():
         if rader:
             con.execute(f"CREATE TABLE {namn} AS SELECT * FROM df")
     if LOGG.exists():
-        con.execute(f"CREATE TABLE korning AS SELECT * FROM read_csv_auto('{LOGG}', types={{'period': 'VARCHAR'}})")
+        con.execute(f"CREATE TABLE korning AS SELECT row_number() OVER () AS lopnr, * FROM read_csv_auto('{LOGG}', types={{'period': 'VARCHAR'}})")
     con.close()
     print(f"{len(filer)} files -> {DB}")
     for namn, rader in tabeller.items():

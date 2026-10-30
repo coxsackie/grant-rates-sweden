@@ -10,3 +10,5 @@
 - `src/03_kontroller.py` checks counts, privacy rules and missing gender.
 - `src/04_analys.py` makes the first figures.
 - First data: a random sample of 50 applications per funder and decision year, 2016–2026 (10 random blocks of 5 per year). Sample figures are indicative only.
+- Fixed: sample blocks near the end of a year could return fewer than 5 applications (Forte 2018 gave 47). Block starts now stop one block before the end.
+- First figures in `results/figures/`: figures 01–02 use exact counts for all applications; figures 03–06 use the sample and are indicative only.

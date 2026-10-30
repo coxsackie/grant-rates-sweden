@@ -11,6 +11,7 @@ applications are suppressed in the published tables (rule 5 in CLAUDE.md).
 Output: results/*.csv and results/figures/*.png
 """
 import math
+import textwrap
 from pathlib import Path
 
 import duckdb
@@ -30,6 +31,7 @@ MIN_N = 5
 FARG = {"VR": "#2a78d6", "FORTE": "#eb6834", "FORMAS": "#1baf7a", "VINNOVA": "#eda100"}
 KON_FARG = {"Kvinna": "#6250d6", "Man": "#1baf7a"}
 FINANSIARER = list(FARG)
+NAMN = {"VR": "VR", "FORTE": "Forte", "FORMAS": "Formas", "VINNOVA": "Vinnova"}
 TEXT, TEXT2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 plt.rcParams.update({
     "font.family": "Helvetica", "font.size": 10, "axes.edgecolor": GRID, "axes.labelcolor": TEXT2,
@@ -68,9 +70,12 @@ def dolj_sma(df, n="beslutade"):
     return df
 
 
-def titel(ax, rubrik, under):
-    ax.set_title(rubrik, loc="left", fontsize=12, fontweight="bold", color=TEXT, pad=22)
-    ax.text(0, 1.02, under, transform=ax.transAxes, fontsize=9, color=TEXT2)
+def titel(ax, rubrik, under, tecken_per_tum=15):
+    """Title with a wrapped subtitle that stays within the plot's width."""
+    bredd = ax.figure.get_figwidth() * ax.get_position().width
+    rader = [r for stycke in under.split("\n") for r in textwrap.wrap(stycke, int(bredd * tecken_per_tum))]
+    ax.set_title(rubrik, loc="left", fontsize=12, fontweight="bold", color=TEXT, pad=10 + 12 * len(rader))
+    ax.text(0, 1.02, "\n".join(rader), transform=ax.transAxes, fontsize=9, color=TEXT2, va="bottom")
 
 
 def spara(fig, namn):
@@ -90,9 +95,8 @@ def figur_population():
     fig, ax = plt.subplots(figsize=(8, 4.6))
     for fin in FINANSIARER:
         d = df[df.finansiar == fin]
-        ax.plot(d.beslutsar, d.totalt, color=FARG[fin], lw=2, marker="o", ms=4)
-        ax.annotate(fin.title() if fin != "VR" else "VR", (d.beslutsar.iloc[-1], d.totalt.iloc[-1]),
-                    xytext=(6, 0), textcoords="offset points", va="center", color=TEXT2, fontsize=9)
+        ax.plot(d.beslutsar, d.totalt, color=FARG[fin], lw=2, marker="o", ms=4, label=NAMN[fin])
+    ax.legend(ncol=4, loc="upper left", bbox_to_anchor=(0, -0.1))
     ax.set_xticks(range(2016, 2027))
     ax.set_ylabel("Applications with a decision")
     ax.yaxis.set_major_formatter(matplotlib.ticker.StrMethodFormatter("{x:,.0f}"))
@@ -105,7 +109,7 @@ def figur_population():
         d = df[df.finansiar == fin]
         x = d.beslutsar + (i - 1.5) * 0.08
         ax.fill_between(d.beslutsar, d.ci_lag * 100, d.ci_hog * 100, color=FARG[fin], alpha=0.15, lw=0)
-        ax.plot(d.beslutsar, d.beviljandegrad * 100, color=FARG[fin], lw=2, marker="o", ms=4, label=fin)
+        ax.plot(d.beslutsar, d.beviljandegrad * 100, color=FARG[fin], lw=2, marker="o", ms=4, label=NAMN[fin])
     ax.set_xticks(range(2016, 2027))
     ax.set_ylabel("Grant rate (%)")
     ax.set_ylim(0, None)
@@ -150,7 +154,7 @@ def figurer_stickprov(con):
                 ax.text(vanster + andel[o] / 2, j, f"{andel[o]:.0f}", ha="center", va="center", fontsize=8,
                         color="white" if k < 3 else TEXT)
             vanster += andel[o]
-    ax.set_yticks(range(len(FINANSIARER)), FINANSIARER)
+    ax.set_yticks(range(len(FINANSIARER)), [NAMN[f] for f in FINANSIARER])
     ax.invert_yaxis()
     ax.set_xlim(0, 100)
     ax.set_xlabel("Share of applications (%)")
@@ -170,15 +174,17 @@ def figurer_stickprov(con):
             y = j + (i - 1.5) * 0.18
             ax.plot([r.ci_lag.iloc[0] * 100, r.ci_hog.iloc[0] * 100], [y, y], color=FARG[fin], lw=2, alpha=0.5)
             ax.plot(r.beviljandegrad.iloc[0] * 100, y, "o", color=FARG[fin], ms=7, mec="#fcfcfb", mew=1.5,
-                    label=fin if j == 0 or not ax.get_legend_handles_labels()[1].count(fin) else None)
+                    label=NAMN[fin])
     ax.set_yticks(range(len(omraden) - 1), [eng[o] for o in omraden[:-1]])
     ax.invert_yaxis()
     ax.set_xlabel("Grant rate (%), 95 % Wilson CI")
     ax.set_xlim(0, None)
     h, l = ax.get_legend_handles_labels()
     uniq = dict(zip(l, h))
-    ax.legend(uniq.values(), uniq.keys(), ncol=4, loc="upper left", bbox_to_anchor=(0, -0.12))
-    titel(ax, "Grant rate by research area (SSIF level 1)", under + " Cells with < 20 decisions hidden.")
+    ordning = [NAMN[f] for f in FINANSIARER if NAMN[f] in uniq]
+    ax.legend([uniq[n] for n in ordning], ordning, ncol=4, loc="upper left", bbox_to_anchor=(0, -0.12))
+    titel(ax, "Grant rate by research area (SSIF level 1, first stated subject)",
+          under + "\nFunder × area cells with fewer than 20 decisions are hidden.")
     spara(fig, "04_sample_grant_rate_research_area")
 
     # Gender of main applicant
@@ -197,7 +203,7 @@ def figurer_stickprov(con):
     for j, v in enumerate(kv):
         ax.text(v + 1, j, f"{v:.0f} %", va="center", fontsize=9, color=TEXT)
     ax.axvline(50, color=TEXT2, lw=0.8, ls=":")
-    ax.set_yticks(range(4), FINANSIARER)
+    ax.set_yticks(range(4), [NAMN[f] for f in FINANSIARER])
     ax.invert_yaxis()
     ax.set_xlim(0, 100)
     ax.set_xlabel("Women among main applicants (%)")
@@ -211,11 +217,11 @@ def figurer_stickprov(con):
             ax.plot([r.ci_lag.iloc[0] * 100, r.ci_hog.iloc[0] * 100], [y, y], color=KON_FARG[kon], lw=2, alpha=0.5)
             ax.plot(r.beviljandegrad.iloc[0] * 100, y, "o", color=KON_FARG[kon], ms=7, mec="#fcfcfb", mew=1.5,
                     label={"Kvinna": "Women", "Man": "Men"}[kon] if j == 0 else None)
-    ax.set_yticks(range(4), FINANSIARER)
+    ax.set_yticks(range(4), [NAMN[f] for f in FINANSIARER])
     ax.invert_yaxis()
     ax.set_xlim(0, None)
     ax.set_xlabel("Grant rate (%), 95 % Wilson CI")
-    ax.legend(ncol=2, loc="lower right")
+    ax.legend(ncol=2, loc="upper left", bbox_to_anchor=(0, -0.18))
     ax.set_title("Grant rate", loc="left", fontsize=10, color=TEXT)
     fig.suptitle("Gender of main applicant", x=0.01, ha="left", fontsize=12, fontweight="bold", color=TEXT)
     fig.text(0.01, 0.9, under, fontsize=9, color=TEXT2)
@@ -238,7 +244,7 @@ def figurer_stickprov(con):
     for i, fin in enumerate(FINANSIARER):
         d = df[df.finansiar == fin].set_index("namn").reindex(topp)
         ax.barh([j + (i - 1.5) * 0.2 for j in range(len(topp))], d.andel.fillna(0), height=0.18,
-                color=FARG[fin], label=fin)
+                color=FARG[fin], label=NAMN[fin])
     ax.set_yticks(range(len(topp)), topp, fontsize=8)
     ax.invert_yaxis()
     ax.set_xlabel("Share of the funder's applications (%)")
