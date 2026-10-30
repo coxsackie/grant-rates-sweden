@@ -1,0 +1,48 @@
+# Research funding applications in Sweden: grant rates by research area
+
+A local, reproducible database of **all applications, granted and rejected**, to four Swedish research funders from 2016 onwards:
+
+| Funder | Full name |
+|---|---|
+| VR | Vetenskapsrådet (Swedish Research Council) |
+| Forte | Swedish Research Council for Health, Working Life and Welfare |
+| Formas | Swedish Research Council for Sustainable Development |
+| Vinnova | Sweden's Innovation Agency |
+
+The main contribution is the **grant rate per research area** (SSIF, the Swedish standard for classifying research subjects), per funder and over time, which is not published anywhere today. The project also looks at the role of universities and at the gender of the main applicant.
+
+## Data source
+
+All data come from the open APIs of GDP (*Gemensamma dataprojektet*, a shared open data standard used by the four funders, version 2.0). Specification: <https://github.com/Gemensamma-data-projektet-GDP/Dokumentation>. You need your own free API keys from <https://gdphub.se>.
+
+**The row-level data are never published.** This repository contains code, documentation and aggregated results. Anyone can recreate the database with their own keys; see [docs/reproduce.md](docs/reproduce.md).
+
+## Privacy rules
+
+- No personal data are stored, except the gender of the main applicant.
+- Reference numbers (*diarienummer*) are not stored; each application gets a random UUID.
+- Organisation numbers are only stored for universities and public bodies. For organisation types that may be private persons (sole traders, "non-profit associations, foundations, natural persons etc.") neither name nor number is stored.
+- Published tables suppress cells with fewer than 5 applications.
+
+All removal happens in memory, before anything is written to disk. `src/03_kontroller.py` verifies this after every build.
+
+## Pipeline
+
+| Step | Script | Output |
+|---|---|---|
+| 1 | `src/01_hamta.py` | cleaned JSON lines in `../anslag-privat/raw/` |
+| 1b | `src/01b_rakna_status.py` | exact counts per funder, year and status (`checks/antal_per_status.csv`) |
+| 2 | `src/02_bygg_databas.py` | DuckDB database `../anslag-privat/db/anslag.duckdb` |
+| 3 | `src/03_kontroller.py` | checks (counts only) |
+| 4 | `src/04_analys.py` | `results/*.csv`, `results/figures/*.png` |
+
+## Known limitations
+
+- Decision year 2016 is incomplete; complete years are 2017 onwards.
+- Withdrawn applications, applications rejected on formal grounds and declined grants are not in the APIs, so counts are slightly lower than the funders' own statistics.
+- Research subjects are self-reported by applicants (up to three). VR has translated older applications from SSIF 2011 where possible.
+- Vinnova does not report `bidragsform` (grant type); Vinnova's programmes are stored instead.
+
+## Status
+
+Version 0.1: pipeline tested on a random sample of 50 applications per funder and year. See [CHANGELOG.md](CHANGELOG.md).

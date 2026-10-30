@@ -1,0 +1,4 @@
+datum,finansiar,period,typ,antal_hamtade,x_totalrecords,beviljade,fa_traff,fa_saknas,dubbletter,kodversion
+2026-10-30,VR,2016,sample50,50,2694,16,16,0,0,none+local
+2026-10-30,VR,2017,sample50,50,6129,3,3,0,0,none+local
+2026-10-30,VR,2018,sample50,50,5803,12,12,0,0,none+local

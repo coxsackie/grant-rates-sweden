@@ -1,0 +1,16 @@
+# Secrets and row-level data never go into Git
+.env
+*.env
+*.duckdb
+*.duckdb.wal
+*.parquet
+raw/
+exports/
+../
+# Python
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# Pilot data with row-level grants
+referens/*.xlsx

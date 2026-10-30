@@ -1,0 +1,137 @@
+"""Step 3: checks after each build. Prints only counts, never row-level data.
+
+1. Fetched counts against x-totalrecords (log)
+2. Reasonableness check against funders' own totals (needs a full fetch of 2025)
+3. No person fields other than sokande_kon, no reference numbers (pattern \\d{4}-\\d{5})
+4. Share of applications without gender, per funder and year
+5. No organisation numbers or names for organisation types that may be private persons
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+import duckdb
+
+PROJEKT = Path(__file__).resolve().parents[1]
+PRIVAT = PROJEKT.parent / "anslag-privat"
+RAW = PRIVAT / "raw"
+DB = PRIVAT / "db" / "anslag.duckdb"
+
+TILLATNA_NYCKLAR = {
+    "ansokan_id", "finansiar", "status", "beslut", "titel", "titel_eng", "sokt_belopp", "sokt_belopp_valuta",
+    "sokande_kon", "forskningsamnen", "nyckelord", "bidragsform", "stodform", "utlysning_titel", "program",
+    "kategori_finansiar", "organisationer", "beviljat_belopp",
+}
+FORBJUDNA = {"personer", "namn_person", "ORCID", "orcid", "arbetsgivare", "diarienummer", "beskrivning", "beskrivningEng"}
+DIARIENR = re.compile(r"\b\d{4}-\d{5}\b")
+PERSONNR = re.compile(r"\b(\d{2})?\d{2}(0[1-9]|1[0-2])\d{2}[-+]?\d{4}\b")
+ORGNR_TILLATET = {"Universitet och högskolor", "Offentlig förvaltning", "Övriga offentliga organisationer"}
+ANONYM_TYP = {"Ideella föreningar, stiftelser, fysiska personer mm", "Ospecificerad"}
+FACIT = [  # (funder, call title, applications, granted) from CLAUDE.md
+    ("VR", "Forskningsbidrag Stora utlysningen 2025 (Medicin och hälsa)", 1607, 232),
+    ("FORTE", "Projektbidrag 2025", 1019, 73),
+]
+
+fel = []
+
+
+def rapport(ok, text):
+    print(("  OK   " if ok else "  FAIL ") + text)
+    if not ok:
+        fel.append(text)
+
+
+def alla_nycklar(o, ut):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            ut.add(k)
+            alla_nycklar(v, ut)
+    elif isinstance(o, list):
+        for v in o:
+            alla_nycklar(v, ut)
+
+
+def alla_strangar(o):
+    if isinstance(o, str):
+        yield o
+    elif isinstance(o, dict):
+        for v in o.values():
+            yield from alla_strangar(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from alla_strangar(v)
+
+
+def kontrollera_raw():
+    print("\n[3] Raw files: fields and reference numbers")
+    toppnycklar, nycklar, diarie, n = set(), set(), 0, 0
+    for fil in RAW.glob("*.jsonl"):
+        for rad in open(fil, encoding="utf-8"):
+            a = json.loads(rad)
+            n += 1
+            toppnycklar |= set(a)
+            alla_nycklar(a, nycklar)
+            diarie += any(DIARIENR.search(s) for s in alla_strangar(a))
+    rapport(toppnycklar <= TILLATNA_NYCKLAR, f"{n} applications, only allowed top-level fields")
+    rapport(not (nycklar & FORBJUDNA), f"no forbidden fields ({', '.join(sorted(nycklar & FORBJUDNA)) or 'none found'})")
+    rapport(diarie == 0, f"applications with a string matching \\d{{4}}-\\d{{5}}: {diarie}")
+
+
+def main():
+    if not DB.exists():
+        sys.exit("No database. Run src/02_bygg_databas.py first.")
+    con = duckdb.connect(str(DB), read_only=True)
+
+    print("[1] Counts against x-totalrecords")
+    for fin, typ, period, n, tot in con.execute(
+            "SELECT finansiar, typ, period, antal_hamtade, x_totalrecords FROM korning "
+            "QUALIFY row_number() OVER (PARTITION BY finansiar, typ, period ORDER BY datum DESC) = 1 "
+            "ORDER BY 1, 2, 3").fetchall():
+        forvantat = tot if typ == "full" else min(int(typ.removeprefix("sample")), tot)
+        if n != forvantat:
+            rapport(False, f"{fin} {typ} {period}: {n} fetched, expected {forvantat} (x-totalrecords {tot})")
+    if not [f for f in fel if "expected" in f]:
+        rapport(True, "every period has the expected number of applications")
+
+    print("\n[2] Reasonableness check")
+    for fin, titel, n_facit, b_facit in FACIT:
+        full = con.execute("SELECT count(*) FROM korning WHERE finansiar=? AND typ='full' AND period LIKE '2025-%'",
+                           [fin]).fetchone()[0]
+        if full < 12:
+            print(f"  SKIP {fin} '{titel}': needs a full fetch of decision year 2025")
+            continue
+        n, b = con.execute("SELECT count(*), count(*) FILTER (status='Beviljad') FROM ansokan "
+                           "WHERE finansiar=? AND utlysning_titel=?", [fin, titel]).fetchone()
+        rapport((n, b) == (n_facit, b_facit), f"{fin} '{titel}': {n} applications / {b} granted (expected {n_facit} / {b_facit})")
+
+    kontrollera_raw()
+    print("\n[3] Database: no reference numbers in text columns")
+    for tab, kol in (("ansokan", "titel"), ("ansokan", "titel_eng"), ("ansokan", "utlysning_titel"),
+                     ("nyckelord", "nyckelord"), ("organisation", "namn")):
+        k = con.execute(f"SELECT count(*) FROM {tab} WHERE regexp_matches({kol}, '\\d{{4}}-\\d{{5}}')").fetchone()[0]
+        rapport(k == 0, f"{tab}.{kol}: {k} matches")
+
+    print("\n[4] Missing gender of main applicant (share)")
+    rader = con.execute("SELECT finansiar, beslutsar, count(*), avg((sokande_kon IS NULL)::int) FROM ansokan "
+                        "GROUP BY 1, 2 ORDER BY 1, 2").fetchall()
+    for fin in sorted({r[0] for r in rader}):
+        print(f"  {fin:8s} " + "  ".join(f"{ar}:{andel:.0%}" for f, ar, _, andel in rader if f == fin))
+
+    print("\n[5] Organisations")
+    k = con.execute(f"SELECT count(*) FROM organisation WHERE organisationsnummer IS NOT NULL AND typ NOT IN "
+                    f"({','.join(repr(t) for t in ORGNR_TILLATET)})").fetchone()[0]
+    rapport(k == 0, f"organisation numbers outside public bodies: {k}")
+    k = con.execute(f"SELECT count(*) FROM organisation WHERE (namn IS NOT NULL OR organisationsnummer IS NOT NULL) "
+                    f"AND typ IN ({','.join(repr(t) for t in ANONYM_TYP)})").fetchone()[0]
+    rapport(k == 0, f"names or numbers for types that may be private persons: {k}")
+    k = sum(bool(PERSONNR.search(x or "")) for (x,) in con.execute(
+        "SELECT organisationsnummer FROM organisation WHERE organisationsnummer IS NOT NULL").fetchall())
+    rapport(k == 0, f"stored organisation numbers that look like personal identity numbers: {k}")
+
+    print(f"\n{'ALL CHECKS PASSED' if not fel else f'{len(fel)} CHECK(S) FAILED'}")
+    sys.exit(1 if fel else 0)
+
+
+if __name__ == "__main__":
+    main()

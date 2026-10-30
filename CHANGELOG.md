@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.1 – 2026-10-30
+
+- Project set up: folder structure, virtual environment, local Git, `.gitignore` that keeps keys and row-level data out of Git.
+- `src/01_hamta.py` fetches applications from the GDP APIs, one funder at a time, with pauses, exponential backoff and resume after interruption. Personal data, reference numbers, abstracts and protected organisation details are removed in memory before anything is saved. Only the gender of the main applicant is kept.
+- Organisation rule in practice: organisation numbers are kept for "Universitet och högskolor", "Offentlig förvaltning" and "Övriga offentliga organisationer". For "Ideella föreningar, stiftelser, fysiska personer mm" and "Ospecificerad", neither name nor number is kept. For "Företag", the name is kept but not the number, except when the number looks like a personal identity number (a sole trader); then the name is also removed.
+- `src/01b_rakna_status.py` counts all applications per funder, year and status using only the API's total-count header.
+- `src/02_bygg_databas.py` builds the DuckDB database (tables `ansokan`, `amne`, `organisation`, `beviljat_belopp`, `nyckelord`, `program`, `korning`). The data model is a proposal awaiting approval.
+- `src/03_kontroller.py` checks counts, privacy rules and missing gender.
+- `src/04_analys.py` makes the first figures.
+- First data: a random sample of 50 applications per funder and decision year, 2016–2026 (10 random blocks of 5 per year). Sample figures are indicative only.
