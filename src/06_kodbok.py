@@ -176,6 +176,23 @@ FILER = {
     "results/interdisciplinarity_share_per_year.csv": ("Share of applications spanning several research areas.", {"andel": "Share (0–1)."}),
     "results/calls.csv": ("Every call title and decision year with ≥ 5 decided applications.", {
         "sokande_per_bidrag": "Decided applications per granted application."}),
+    "results/ai_validation.csv": ("Granted applications: AI signals in title, keywords, SSIF subject and call compared with strong AI terms in the abstract (src/08_ai_identifiering.py). ALL = all funders.", {
+        "abstract_min_mentions": "Mentions of strong AI terms needed in the abstract to count it as AI (1 or 2).",
+        "granted_with_abstract": "Granted applications with an abstract.",
+        "ai_by_abstract": "Of these, applications whose abstract has at least that many strong AI terms.",
+        "found_T": "AI by abstract and found by the title.", "recall_T": "found_T / ai_by_abstract.",
+        "signal_T": "Applications with an AI title.", "signal_T_abstract_silent": "AI title but no AI term in the abstract.",
+        "found_TK": "Found by title or keywords.", "recall_TK": "found_TK / ai_by_abstract.",
+        "signal_TK": "Applications with an AI title or keyword.", "signal_TK_abstract_silent": "Of these, no AI term in the abstract.",
+        "found_TKSU": "Found by title, keywords, SSIF subject 10210 (or 2011: 10207/10208) or an AI call.", "recall_TKSU": "found_TKSU / ai_by_abstract.",
+        "signal_TKSU": "Applications with any of the four signals.", "signal_TKSU_abstract_silent": "Of these, no AI term in the abstract.",
+        "missed_TKSU": "AI by abstract but no signal.", "missed_TKSU_caught_by_weak_title_term": "Of the missed, those with a weak AI term (algorithm, data-driven, predictive model, robot/autonomous) in the title."}),
+    "results/ai_validation_per_year.csv": ("As ai_validation.csv per funder and decision year, abstract with at least 1 mention.", {
+        "granted_with_abstract": "Granted applications with an abstract.", "ai_by_abstract": "With a strong AI term in the abstract.",
+        "recall_T": "Share of them found by the title.", "recall_TKSU": "Share found by any signal."}),
+    "results/ai_missed_terms.csv": ("Strong AI terms in the abstracts of granted applications that no signal found.", {
+        "term": "Term group from config/ai_termer.csv.", "missed_applications": "Missed applications whose abstract uses the term.",
+        "median_mentions": "Median number of strong AI mentions in those abstracts."}),
     "results/calls_competition_per_year.csv": ("Applications by the grant rate of their call.", {
         "klass": "Grant-rate class of the call.", "andel": "Share of the funder's applications that year."}),
 }

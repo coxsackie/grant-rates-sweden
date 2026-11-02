@@ -129,6 +129,14 @@ Notation: *k* granted of *n* decided; *p* = *k*/*n*; *z* = 1.96.
 - **Competition:** a call is one normalised call title in one decision year; applications per grant = decided / granted.
 - **Funds per university:** the receiving organisation in `beviljat_belopp` (not the applicant), grouped on organisation number.
 
+## 6b. Identifying AI-related applications (`src/07_hamta_sammanfattningar.py`, `src/08_ai_identifiering.py`)
+
+- **Term list:** `config/ai_termer.csv`, 15 strong and 4 weak term groups in Swedish and English, as regular expressions with word boundaries (the abbreviation *AI* is matched case-sensitively and not when followed by a digit). Exclusions are built into the patterns: *generative* requires *AI* or *model* after it (so *regenerative* and *neurodegenerative* do not match), *transformer* requires *model/architecture/network* or *-based*, and *neural* requires *network/net*.
+- **Signals for all applications:** T = strong term in the title (Swedish or English); K = strong term in the applicant's keywords (VR, Formas, partly Forte); S = SSIF 2025 subject 10210 *Artificiell intelligens* or SSIF 2011 subjects 10207/10208; U = strong term in the call title.
+- **Reference for granted applications:** A = strong terms in the abstract (Swedish or English). Abstracts exist only for granted applications ("Ej öppna data" for rejected); they are fetched per funder and year with `status=Beviljad`, matched on the reference number, stored locally in `../anslag-privat/raw/sammanfattningar/` and never published.
+- **Measures:** recall = applications with A and a signal / applications with A, for T, T∪K and T∪K∪S∪U, with A requiring ≥ 1 or ≥ 2 mentions. Also the number of signalled applications whose abstract has no AI term.
+- **Limitation:** an AI term in the abstract is not the same as an AI project; a reading of 20 missed abstracts suggests most use AI as a tool in another field and a few only mention it. A manually annotated, stratified reference sample is needed to estimate precision and recall for a given definition.
+
 ## 7. Publication and suppression
 
 - Only aggregated files are published (`results/`, `results/dashboard/`). The database and raw files stay in `../anslag-privat/`.

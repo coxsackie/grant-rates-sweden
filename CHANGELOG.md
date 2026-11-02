@@ -70,3 +70,9 @@
 - Result files are now written in a fixed row order, so two runs on the same raw files give byte-identical files. A full rerun without fetching reproduced every result value.
 - The privacy check now also covers files in `results/dashboard/`.
 - Dashboard: new tab Technical method, with the chain, the fetching rules, derived variables, statistics and the codebook of the page's data files in Swedish and English.
+
+## 1.1 – 2026-11-02
+
+- **Rule change (decided by the project owner):** abstracts of granted applications are fetched (`src/07_hamta_sammanfattningar.py`) and stored locally in `../anslag-privat/raw/sammanfattningar/`, only to validate topic identification. They are never published. Rejected applications have no abstracts in the APIs.
+- New AI term list `config/ai_termer.csv` (15 strong and 4 weak term groups, Swedish and English, with word boundaries and exclusions) and `src/08_ai_identifiering.py`, which compares AI signals in titles, keywords, SSIF subject and call title with AI terms in the abstracts of all 32,937 granted applications. Results in `results/ai_validation*.csv` and `results/ai_missed_terms.csv`.
+- First result: title and keywords find about half of the granted applications whose abstract uses strong AI terms (47 % with at least one mention, 51 % with at least two); adding the SSIF subject and AI calls raises this to 53–57 %. A reading of 20 missed abstracts suggests most of them use AI as a tool in another field.
