@@ -304,17 +304,17 @@
     <div class="lx-grid">
       <div class="lx-card" id="card-sexor">
         <h2><span class="sv">Oddskvot för att beviljas, kvinnor jämfört med män</span><span class="en">Odds ratio for being granted, women vs men</span></h2>
-        <p class="note"><span class="sv">Över 1 gynnar kvinnor. Okorrigerad; inom samma utlysning (Mantel–Haenszel per utlysning och år); justerad för år, område och stödform (logistisk regression). Alla år och lärosäten.</span><span class="en">Above 1 favours women. Crude; within the same call (Mantel–Haenszel by call and year); adjusted for year, area and grant form (logistic regression). All years and universities.</span></p>
+        <p class="note"><span class="sv">Över 1 gynnar kvinnor. Okorrigerad; inom samma utlysning, år och bidragsform (Mantel–Haenszel); justerad för år, område och bidragstyp (logistisk regression). Alla år och lärosäten.</span><span class="en">Above 1 favours women. Crude; within the same call, year and grant form (Mantel–Haenszel); adjusted for year, area and grant type (logistic regression). All years and universities.</span></p>
         <div class="lx-chart" data-draw="sex_or" data-source="sex_or"></div>
         <div class="lx-legend">
           <span><i style="background: var(--cds-chart-muted)"></i><span class="sv">Okorrigerad</span><span class="en">Crude</span></span>
-          <span><i style="background: var(--color-fg)"></i><span class="sv">Inom utlysning</span><span class="en">Within call</span></span>
+          <span><i style="background: var(--color-fg)"></i><span class="sv">Inom utlysning, år och bidragsform</span><span class="en">Within call, year and grant form</span></span>
           <span><i style="background: var(--cds-chart-reference)"></i><span class="sv">Justerad</span><span class="en">Adjusted</span></span>
         </div>
       </div>
       <div class="lx-card" id="card-sexarea">
-        <h2><span class="sv">Inom utlysning, per forskningsområde</span><span class="en">Within call, per research area</span></h2>
-        <p class="note"><span class="sv">Mantel–Haenszels oddskvot per finansiär och område. Många jämförelser: tolka enskilda intervall försiktigt.</span><span class="en">Mantel–Haenszel odds ratio per funder and area. Many comparisons: read single intervals with care.</span></p>
+        <h2><span class="sv">Per forskningsområde, inom utlysning, år och bidragsform</span><span class="en">Per research area, within call, year and grant form</span></h2>
+        <p class="note"><span class="sv">Kvinnor jämförs med män som sökt samma bidragsform i samma utlysning samma år (Mantel–Haenszel), vilket tar hänsyn till både kalenderår och bidragstyp. Håll muspekaren över en punkt för den justerade modellen (år och bidragstyp). Många jämförelser: tolka enskilda intervall försiktigt.</span><span class="en">Women are compared with men who applied for the same grant form in the same call and year (Mantel–Haenszel), which accounts for both calendar year and grant type. Hover a dot for the adjusted model (year and grant type). Many comparisons: read single intervals with care.</span></p>
         <div class="lx-chart" data-draw="sex_area" data-source="sex_or labels"></div>
       </div>
       <div class="lx-card" id="card-sexyear">
@@ -918,7 +918,10 @@
       const r = rows.find((q) => q.finansiar === f && String(q.omrade) === a && q.metod === 'within_call');
       if (!r || !(r.hog / r.lag < 6)) continue;
       items.push({ key: a + f, label: (f === fins.find((ff) => rows.some((q) => q.finansiar === ff && String(q.omrade) === a && q.hog / q.lag < 6)) ? LX.name('omrade', a) : '') , v: r.or, lo: r.lag, hi: r.hog, n: r.n, color: LX.finColor(f),
-        tip: [`${LX.FIN_NAME[f]}, ${LX.name('omrade', a)}`, `OR ${orFmt(r.or)} (${orFmt(r.lag)}–${orFmt(r.hog)})`, `p = ${r.p < 0.001 ? '< 0.001' : orFmt(r.p)}`] });
+        tip: [`${LX.FIN_NAME[f]}, ${LX.name('omrade', a)}`,
+          `${LX.t('Inom utlysning', 'Within call')}: OR ${orFmt(r.or)} (${orFmt(r.lag)}–${orFmt(r.hog)}), p ${r.p < 0.001 ? '< 0.001' : '= ' + orFmt(r.p)}`,
+          ...((j) => (j ? [`${LX.t('Justerad (år, bidragstyp)', 'Adjusted (year, grant type)')}: OR ${orFmt(j.or)} (${orFmt(j.lag)}–${orFmt(j.hog)}), p ${j.p < 0.001 ? '< 0.001' : '= ' + orFmt(j.p)}`] : []))(
+            rows.find((q) => q.finansiar === f && String(q.omrade) === a && q.metod === 'adjusted'))] });
     }
     LX.dotChart(el, items, { fmt: orFmt, ref: 1, logX: true, rows: 14 });
   });

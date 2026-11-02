@@ -55,3 +55,7 @@
 
 - Dashboard: four new tabs (Funds, Grant types, Interdisciplinarity, Competition) with a searchable, sortable table of all calls, and a method note on grant types and fixed prices. New export files `funds_time.csv`, `grant_types.csv`, `interdisciplinarity.csv` and `calls.csv` in `results/dashboard/`.
 - Dashboard: the Trends tab now works on its own. You choose what to follow (funders, areas, sex, universities, subject groups), a default set is shown at once, and groups are added from a list or removed with ×. Clicking a row under Compare still adds it.
+
+## 0.8 – 2026-11-02
+
+- Sex differences: the within-call comparison is now stratified by call × decision year × grant form (one call, such as VR's large call, holds several grant forms). The adjusted model uses grant type (`bidragstyp`) instead of `stodform`. New per research area: an adjusted odds ratio (logistic regression on decision year and grant type) beside the within-call one. The results changed only marginally.

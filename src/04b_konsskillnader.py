@@ -2,13 +2,15 @@
 
 Per funder, three estimates of the odds ratio (OR) for being granted, women vs men:
   1. crude: all applications, plus the difference in grant rate (Newcombe CI) and a chi-square test
-  2. within call: Mantel-Haenszel OR stratified by call x decision year, so women and men are only
-     compared with applicants to the same call (the fairest comparison)
+  2. within call: Mantel-Haenszel OR stratified by call x decision year x grant form, so women and men
+     are only compared with applicants for the same kind of grant in the same call and year
+     (the fairest comparison; a call such as VR's large call holds several grant forms)
   3. adjusted: logistic regression with decision year, research area (SSIF level 1, first subject)
-     and grant form (stodform; programme for Vinnova)
+     and grant type (bidragstyp; programme for Vinnova)
 OR > 1 means women are granted more often than men.
 
-Also: the within-call OR per research area, and the crude difference per year.
+Per research area: the within-call OR, and an adjusted OR (decision year and grant type).
+Also the crude difference per year.
 Output: results/sex_differences*.csv, results/figures/07_*.png, 08_*.png
 """
 import math
@@ -45,7 +47,8 @@ def hamta_data():
         SELECT a.finansiar, a.beslutsar, a.utlysning_titel AS utlysning,
                (a.sokande_kon = 'Kvinna')::INT AS kvinna, (a.status = 'Beviljad')::INT AS beviljad,
                coalesce(m.ssif_niva1_namn, 'Missing') AS omrade,
-               coalesce(a.stodform, p.program, 'Missing') AS form
+               coalesce(a.bidragsform, '-') AS bidragsform,
+               CASE WHEN a.finansiar = 'VINNOVA' THEN coalesce(p.program, 'Missing') ELSE a.bidragstyp END AS form
         FROM ansokan a
         LEFT JOIN amne m ON m.ansokan_id = a.ansokan_id AND m.ordning = 1
         LEFT JOIN (SELECT ansokan_id, min(program) AS program FROM program GROUP BY 1) p ON p.ansokan_id = a.ansokan_id
@@ -55,9 +58,9 @@ def hamta_data():
 
 
 def mh(d):
-    """Mantel-Haenszel OR stratified by call x year. Strata need both sexes."""
+    """Mantel-Haenszel OR stratified by call x year x grant form. Strata need both sexes."""
     tabeller = []
-    for _, g in d.groupby(["utlysning", "beslutsar"]):
+    for _, g in d.groupby(["utlysning", "beslutsar", "bidragsform"]):
         if g.kvinna.nunique() < 2:
             continue
         t = pd.crosstab(g.kvinna, g.beviljad).reindex(index=[1, 0], columns=[1, 0], fill_value=0).values
@@ -67,8 +70,7 @@ def mh(d):
     return st.oddsratio_pooled, lo, hi, st.test_null_odds().pvalue, len(tabeller)
 
 
-def logit(d, fin):
-    form = "beviljad ~ kvinna + C(beslutsar) + C(omrade) + C(form)"
+def logit(d, fin, form="beviljad ~ kvinna + C(beslutsar) + C(omrade) + C(form)"):
     # Rare categories make the model unstable; fold them into "Other".
     d = d.copy()
     vanliga = d.form.value_counts()
@@ -106,8 +108,10 @@ def main():
             if omr == "Missing" or min((g.kvinna == 1).sum(), (g.kvinna == 0).sum()) < MIN_BESLUT:
                 continue
             o, lo, hi, p, _ = mh(g)
+            oj, loj, hij, pj = logit(g, fin, "beviljad ~ kvinna + C(beslutsar) + C(form)")
             omr_rader.append({"finansiar": fin, "omrade": omr, "n": len(g), "or_inom_utlysning": o,
-                              "lag": lo, "hog": hi, "p": p})
+                              "lag": lo, "hog": hi, "p": p,
+                              "or_justerad": oj, "just_lag": loj, "just_hog": hij, "p_justerad": pj})
         for ar, g in d.groupby("beslutsar"):
             k, m = g[g.kvinna == 1], g[g.kvinna == 0]
             if min(len(k), len(m)) < MIN_BESLUT:
@@ -131,8 +135,8 @@ def main():
     # Figure 07: forest plot of the three ORs per funder
     fig, ax = plt.subplots(figsize=(8, 4.2))
     typer = [("or_okorr", "or_okorr_lag", "or_okorr_hog", "Crude", "#86b6ef"),
-             ("or_inom_utlysning", "or_inom_lag", "or_inom_hog", "Within the same call", "#2a78d6"),
-             ("or_justerad", "or_just_lag", "or_just_hog", "Adjusted (year, area, grant form)", "#0d366b")]
+             ("or_inom_utlysning", "or_inom_lag", "or_inom_hog", "Within the same call, year and grant form", "#2a78d6"),
+             ("or_justerad", "or_just_lag", "or_just_hog", "Adjusted (year, area, grant type)", "#0d366b")]
     for j, fin in enumerate(A.FINANSIARER):
         r = res[res.finansiar == fin].iloc[0]
         for i, (k, lo, hi, namn, farg) in enumerate(typer):

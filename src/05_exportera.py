@@ -98,6 +98,8 @@ def main():
     for r in omr.itertuples():
         rader.append({"finansiar": r.finansiar, "omrade": niva1[r.omrade], "metod": "within_call",
                       "or": r.or_inom_utlysning, "lag": r.lag, "hog": r.hog, "p": r.p, "n": r.n})
+        rader.append({"finansiar": r.finansiar, "omrade": niva1[r.omrade], "metod": "adjusted",
+                      "or": r.or_justerad, "lag": r.just_lag, "hog": r.just_hog, "p": r.p_justerad, "n": r.n})
     pd.DataFrame(rader).round(4).to_csv(UT / "sex_or.csv", index=False)
 
     exportera_tillagg(res)
