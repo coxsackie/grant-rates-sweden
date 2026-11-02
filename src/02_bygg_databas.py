@@ -134,6 +134,15 @@ def main():
         if rader:
             con.execute(f"CREATE TABLE {namn} AS SELECT * FROM df")
     con.execute("ALTER TABLE ansokan ALTER beslutsdatum TYPE DATE")
+    # One name per university: the name used in the most recent decision (names vary in spelling over time).
+    con.execute("""CREATE TABLE larosate AS
+        SELECT organisationsnummer, arg_max(namn, beslutsdatum) AS namn FROM (
+            SELECT o.organisationsnummer, o.namn, a.beslutsdatum FROM organisation o JOIN ansokan a USING (ansokan_id)
+            WHERE o.typ = 'Universitet och högskolor' AND o.organisationsnummer IS NOT NULL
+            UNION ALL
+            SELECT b.organisationsnummer, b.organisation, a.beslutsdatum FROM beviljat_belopp b JOIN ansokan a USING (ansokan_id)
+            WHERE b.organisation_typ = 'Universitet och högskolor' AND b.organisationsnummer IS NOT NULL)
+        GROUP BY 1""")
     if LOGG.exists():
         con.execute(f"CREATE TABLE korning AS SELECT row_number() OVER () AS lopnr, * "
                     f"FROM read_csv_auto('{LOGG}', types={{'period': 'VARCHAR'}})")

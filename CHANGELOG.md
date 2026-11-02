@@ -32,3 +32,9 @@
 - Checks changed: reference numbers that funders or applicants cite inside titles (e.g. "continuation of 2015-03059") are reported as information, not as errors. New check: no reference numbers or application titles in the published files in `results/`.
 - Known gap: 22 % of Formas grants (936 of 4,184, from 2019 onwards, mostly innovation and utilisation projects) have a funded-activity record without amounts. 1.8 % of Vinnova grants have the same problem.
 - Figures 03–06 now use all applications instead of the sample.
+
+## 0.4 – 2026-11-02
+
+- New `src/04b_konsskillnader.py`: statistical comparison of grant rates between women and men per funder. It gives three odds ratios: crude, within the same call (Mantel–Haenszel, stratified by call × year), and adjusted (logistic regression with year, research area and grant form). It also gives the crude difference per year and the within-call odds ratio per research area.
+- New table `larosate` in the database: one name per university organisation number (names vary in spelling over time, e.g. "Malmö Högskola" / "Malmö universitet"). University figures now group on organisation number.
+- New figures: 07 sex differences (odds ratios), 08 sex difference per year, 09 where each university's funding comes from, 10 grant rate per SSIF subject group (first subject and fractional count).
