@@ -16,14 +16,12 @@ if [ "${1:-}" != "--no-fetch" ]; then
     $PY src/01_hamta.py --finansiar "$f" --fran "$FRAN" --till "$TILL"
   done
   $PY src/01b_rakna_status.py --fran "$FRAN" --till "$TILL"
-  $PY src/07_hamta_sammanfattningar.py --fran "$FRAN" --till "$TILL"
 fi
 $PY src/02_bygg_databas.py --typ full
 $PY src/03_kontroller.py
 $PY src/04_analys.py
 $PY src/04b_konsskillnader.py
 $PY src/04c_belopp_och_typer.py
-$PY src/08_ai_identifiering.py
 $PY src/05_exportera.py
 $PY src/06_kodbok.py
 $PY src/03_kontroller.py   # again, now covering the exported files

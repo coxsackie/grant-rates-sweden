@@ -19,6 +19,10 @@ All data come from the open APIs of GDP (*Gemensamma dataprojektet*, a shared op
 
 To rerun everything: `pip install -r requirements.txt`, put your keys in `../anslag-privat/.env`, then `./run_all.sh`.
 
+## Companion project
+
+Identifying AI-related applications from titles and keywords, validated against abstracts, is a separate project in `../anslag-ai/` that builds on this project's database.
+
 ## Privacy rules
 
 - No personal data are stored, except the gender of the main applicant.

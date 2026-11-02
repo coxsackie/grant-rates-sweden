@@ -138,62 +138,6 @@ One JSON object per application, written by `src/01_hamta.py` after cleaning: `a
 
 ## Published result tables (`results/`)
 
-### `results/ai_missed_terms.csv`
-
-Strong AI terms in the abstracts of granted applications that no signal found.
-
-| Column | Description |
-|---|---|
-| `term` | Term group from config/ai_termer.csv. |
-| `missed_applications` | Missed applications whose abstract uses the term. |
-| `median_mentions` | Median number of strong AI mentions in those abstracts. |
-
-### `results/ai_validation.csv`
-
-Granted applications: AI signals in title, keywords and call compared with strong AI terms in the abstract (src/08_ai_identifiering.py). ALL = all funders.
-
-| Column | Description |
-|---|---|
-| `finansiar` | Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all) |
-| `abstract_min_mentions` | Mentions of strong AI terms needed in the abstract to count it as AI (1 or 2). |
-| `granted_with_abstract` | Granted applications with an abstract. |
-| `ai_by_abstract` | Of these, applications whose abstract has at least that many strong AI terms. |
-| `found_T` | AI by abstract and found by the title. |
-| `recall_T` | found_T / ai_by_abstract. |
-| `signal_T` | Applications with an AI title. |
-| `signal_T_abstract_silent` | AI title but no AI term in the abstract. |
-| `found_TK` | Found by title or keywords. |
-| `recall_TK` | found_TK / ai_by_abstract. |
-| `signal_TK` | Applications with an AI title or keyword. |
-| `signal_TK_abstract_silent` | Of these, no AI term in the abstract. |
-| `found_TKM` | Found by title, keywords or a medium-tier term (AI inside a word, e.g. SecureAI). |
-| `recall_TKM` | found_TKM / ai_by_abstract. |
-| `signal_TKM` | Applications with a T, K or M signal. |
-| `signal_TKM_abstract_silent` | Of these, no AI term in the abstract. |
-| `found_TKU` | Found by title, keywords or an AI call. |
-| `recall_TKU` | found_TKU / ai_by_abstract. |
-| `signal_TKU` | Applications with a T, K or U signal. |
-| `signal_TKU_abstract_silent` | Of these, no AI term in the abstract. |
-| `found_TKUM` | Found by any signal: title, keywords, AI call or medium-tier term. |
-| `recall_TKUM` | found_TKUM / ai_by_abstract. |
-| `signal_TKUM` | Applications with any signal. |
-| `signal_TKUM_abstract_silent` | Of these, no AI term in the abstract. |
-| `missed_TKUM` | AI by abstract but no signal. |
-| `missed_TKUM_caught_by_weak_title_term` | Of the missed, those with a weak AI term (algorithm, data-driven, predictive model, robot/autonomous) in the title. |
-
-### `results/ai_validation_per_year.csv`
-
-As ai_validation.csv per funder and decision year, abstract with at least 1 mention.
-
-| Column | Description |
-|---|---|
-| `finansiar` | Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all) |
-| `ar` | Decision year of the application (latest date in beslut[]); '*' = all years |
-| `granted_with_abstract` | Granted applications with an abstract. |
-| `ai_by_abstract` | With a strong AI term in the abstract. |
-| `recall_T` | Share of them found by the title. |
-| `recall_TKUM` | Share found by any signal. |
-
 ### `results/applicant_universities.csv`
 
 Applications per coordinating university and funder (cells < 5 removed).

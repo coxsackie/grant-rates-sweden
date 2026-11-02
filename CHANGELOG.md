@@ -79,3 +79,7 @@
 - AI term list: added the abbreviations ML (standalone), GenAI and GAN, and a medium tier for AI inside a project name (SecureAI, StorAIge), reported separately.
 - AI validation: the SSIF signal no longer uses SSIF 2025 subject 10210 Artificial intelligence, which exists only from decision year 2025 and would make trends incomparable; only SSIF 2011 subjects 10207/10208 remain. New categories: title + keywords + SSIF (without AI calls), and each with the medium tier added.
 - AI validation: research subjects (SSIF) removed from the signals altogether, since neither the SSIF 2025 nor the SSIF 2011 AI-related subjects are comparable over time. Signals are now title, keywords, AI call and the medium tier.
+
+## 1.2 – 2026-11-02
+
+- The AI work (abstract fetching, AI term list, validation) is moved to a separate project, `../anslag-ai/`, with its own Git repository and private folder `../anslag-ai-privat/`. Removed here: `src/07_hamta_sammanfattningar.py`, `src/08_ai_identifiering.py`, `config/ai_termer.csv` and `results/ai_*.csv`. Abstracts are no longer stored in this project's private folder. The AI project reads this project's database.

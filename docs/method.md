@@ -64,10 +64,6 @@ Sex refers to the main applicant. Odds ratios (women vs men) are given crude, wi
 
 Amounts are decided for the whole grant period, in current prices. Fixed 2025 prices use Statistics Sweden's consumer price index as annual averages (`config/kpi.csv`, built by `src/00_kpi.py`); 2026 uses the 2025 index. For 22 % of Formas grants (from 2019) the API gives no amount, so Formas funds are underestimated.
 
-## Identifying AI-related applications
-
-Applications are flagged as AI-related from their title, keywords, and call title (research subjects are not used, because the SSIF 2025 subject Artificial intelligence exists only from 2025), using a term list in Swedish and English (`config/ai_termer.csv`). For granted applications, the same terms in the abstract are used to check how many AI-related projects these signals miss. Rejected applications have no abstract in the APIs, so for them only titles, keywords, subjects and calls can be used.
-
 ## Privacy and publication
 
 Published tables and the dashboard use aggregated files only. Cells with fewer than 5 applications are removed. Removed cells can in some cases be worked out by subtracting published cells from a total; there is no secondary suppression yet.
