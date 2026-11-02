@@ -66,7 +66,7 @@ Amounts are decided for the whole grant period, in current prices. Fixed 2025 pr
 
 ## Identifying AI-related applications
 
-Applications are flagged as AI-related from their title, keywords, research subject (the SSIF 2011 subjects computer vision and robotics, and language technology; the SSIF 2025 subject Artificial intelligence is left out because it exists only from 2025) and call title, using a term list in Swedish and English (`config/ai_termer.csv`). For granted applications, the same terms in the abstract are used to check how many AI-related projects these signals miss. Rejected applications have no abstract in the APIs, so for them only titles, keywords, subjects and calls can be used.
+Applications are flagged as AI-related from their title, keywords, and call title (research subjects are not used, because the SSIF 2025 subject Artificial intelligence exists only from 2025), using a term list in Swedish and English (`config/ai_termer.csv`). For granted applications, the same terms in the abstract are used to check how many AI-related projects these signals miss. Rejected applications have no abstract in the APIs, so for them only titles, keywords, subjects and calls can be used.
 
 ## Privacy and publication
 

@@ -1,19 +1,19 @@
 term,missed_applications,median_mentions
-AI (abbreviation),835,2.0
-machine learning,561,2.0
-artificial intelligence,266,3.0
-ML (abbreviation),85,4.0
-neural network,66,2.0
-deep learning,59,3.0
-language model,39,4.0
-computer vision,24,4.0
-transfer or federated learning,23,3.0
-natural language processing,22,4.0
-generative AI,17,4.0
-reinforcement learning,14,3.0
+AI (abbreviation),874,2.0
+machine learning,574,2.0
+artificial intelligence,265,3.0
+ML (abbreviation),83,4.0
+neural network,69,2.0
+deep learning,63,3.0
+language model,41,4.0
+natural language processing,30,4.0
+computer vision,28,4.0
+transfer or federated learning,23,4.0
+generative AI,18,4.0
+reinforcement learning,15,3.0
 ML methods,9,3.0
-explainable AI,7,6.0
-supervised learning,4,7.0
+explainable AI,8,5.5
+supervised learning,5,6.0
 GenAI,2,3.0
 transformer model,2,2.0
 GAN,1,4.0
