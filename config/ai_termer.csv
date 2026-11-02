@@ -18,3 +18,7 @@ algorithm,svag,nej,\balgorit,"Weak: also classic algorithms and mathematics"
 data-driven,svag,nej,\bdata[- ]driv(?:en|na|et)\b|\bbig data\b|\bstordata\b,
 predictive model,svag,nej,\b(?:predictive|prediction) models?\b|\bprediktionsmodell|\bprediktiva modeller,
 robotics or autonomous,svag,nej,\brobot|\bautonom(?:a|t)?\b|\bautonomous\b,"Weak: robotics and autonomous systems are not always AI"
+ML (abbreviation),stark,ja,\bML\b(?![\.\-]?\d),"The abbreviation ML in capitals, also ML-based, AI/ML; not followed by a digit"
+GenAI,stark,ja,\b[Gg]en ?AI\b,"GenAI, Gen AI, genAI"
+GAN,stark,ja,\bGANs?\b,"Generative adversarial network, in capitals"
+AI inside a word,mellan,ja,(?<=[a-zåäö])AI(?=[a-zåäö]|\b)|\bAI(?=[A-ZÅÄÖ][a-zåäö]),"Medium tier: AI in capitals inside a project name, e.g. SecureAI, StorAIge, AIDriven. About 60 % of granted ones have AI in the abstract"

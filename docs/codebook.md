@@ -170,10 +170,18 @@ Granted applications: AI signals in title, keywords, SSIF subject and call compa
 | `recall_TKS` | found_TKS / ai_by_abstract. |
 | `signal_TKS` | Applications with a title, keyword or SSIF signal. |
 | `signal_TKS_abstract_silent` | Of these, no AI term in the abstract. |
-| `found_TKSU` | Found by title, keywords, SSIF subject 10210 (or 2011: 10207/10208) or an AI call. |
+| `found_TKSM` | Found by title, keywords, SSIF subject or a medium-tier term (AI inside a word). |
+| `recall_TKSM` | found_TKSM / ai_by_abstract. |
+| `signal_TKSM` | Applications with a T, K, S or M signal. |
+| `signal_TKSM_abstract_silent` | Of these, no AI term in the abstract. |
+| `found_TKSU` | Found by title, keywords, SSIF 2011 subject 10207/10208 or an AI call. |
 | `recall_TKSU` | found_TKSU / ai_by_abstract. |
 | `signal_TKSU` | Applications with any of the four signals. |
 | `signal_TKSU_abstract_silent` | Of these, no AI term in the abstract. |
+| `found_TKSUM` | Found by any signal including the medium tier. |
+| `recall_TKSUM` | found_TKSUM / ai_by_abstract. |
+| `signal_TKSUM` | Applications with any signal including the medium tier. |
+| `signal_TKSUM_abstract_silent` | Of these, no AI term in the abstract. |
 | `missed_TKSU` | AI by abstract but no signal. |
 | `missed_TKSU_caught_by_weak_title_term` | Of the missed, those with a weak AI term (algorithm, data-driven, predictive model, robot/autonomous) in the title. |
 
