@@ -131,7 +131,11 @@ def main():
     kontrollera_raw()
     print("\n[3] Published results (results/): no reference numbers, titles or small cells")
     dnr = {r[0] for r in con.execute("SELECT diarienummer FROM ansokan WHERE diarienummer IS NOT NULL").fetchall()}
-    titlar = {r[0] for r in con.execute("SELECT titel FROM ansokan WHERE length(titel) > 25").fetchall()}
+    # Application titles copied from a call's name (common at Vinnova) say nothing about the application.
+    norm = lambda x: re.sub(r"\s+", " ", x or "").strip()
+    utlysningar = " | ".join(norm(r[0]) for r in con.execute("SELECT DISTINCT utlysning_titel FROM ansokan").fetchall())
+    titlar = {t for (t,) in con.execute("SELECT titel FROM ansokan WHERE length(titel) > 25").fetchall()
+              if norm(t) not in utlysningar}
     for fil in sorted((PROJEKT / "results").glob("*.csv")):
         text = fil.read_text(encoding="utf-8")
         traff_dnr = sum(1 for m in DIARIENR.findall(text) if m in dnr)
