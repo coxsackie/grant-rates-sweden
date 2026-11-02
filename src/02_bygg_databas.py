@@ -73,11 +73,35 @@ def omkoda(kod, namn, nyckel):
     return None, None, kod[:1], True
 
 
+def ladda_bidragstyper():
+    kat = pd.read_csv(CONFIG / "bidragsform_kategori.csv", dtype=str).fillna("")
+    kat = {r.bidragsform: (r.kategori, r.karriarfas or None) for r in kat.itertuples()}
+    oppna = {r.finansiar: re.compile(r.monster) for r in pd.read_csv(CONFIG / "oppna_utlysningar.csv").itertuples()}
+    return kat, oppna
+
+
+def bidragstyp(finansiar, bidragsform, utlysning, kat, oppna):
+    """Grant type for reporting: open or targeted project grants, career grants by phase, and other forms.
+    Rules are in config/bidragsform_kategori.csv and config/oppna_utlysningar.csv."""
+    if finansiar == "VINNOVA":
+        return "vinnova", None
+    namn = re.sub(r"\s+", " ", re.sub(r"^\[Inaktiv\]\s*", "", bidragsform or "")).strip()
+    namn = re.sub(r"\s+20\d\d$", "", namn)
+    kategori, fas = kat.get(namn, ("okand", None))
+    if kategori == "projekt":
+        titel = re.sub(r"\s+", " ", utlysning or "").strip()
+        return ("projekt_oppen" if oppna[finansiar].search(titel) else "projekt_riktad"), None
+    if kategori == "karriar":
+        return f"karriar_{fas}", fas
+    return kategori, None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--typ", default=None, help="only files of this type, e.g. sample50 or full")
     args = ap.parse_args()
     ssif_namn, ssif_nyckel = ladda_ssif()
+    kat, oppna = ladda_bidragstyper()
 
     ansokan, amne, org, belopp, nyckelord, program, kategori = [], [], [], [], [], [], []
     filer = senaste_filer(args.typ)
@@ -102,6 +126,8 @@ def main():
                 "sokt_belopp_valuta": a.get("sokt_belopp_valuta"),
                 "beviljat_belopp_totalt": beviljat, "bidragsform": a["bidragsform"], "stodform": a["stodform"],
                 "utlysning_titel": a["utlysning_titel"],
+                "bidragstyp": bidragstyp(a["finansiar"], a["bidragsform"], a["utlysning_titel"], kat, oppna)[0],
+                "karriarfas": bidragstyp(a["finansiar"], a["bidragsform"], a["utlysning_titel"], kat, oppna)[1],
                 "titel": a["titel"], "titel_eng": a["titel_eng"], "kallfil": fil.name,
             })
             for i, s in enumerate(a["forskningsamnen"], 1):

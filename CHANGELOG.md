@@ -44,3 +44,9 @@
 - New `src/05_exportera.py`: publishable aggregate files for the dashboard in `results/dashboard/`: a cube of every combination of funder × decision year × applicant university × sex × research area × subject group ('*' = all), counted both by first subject and fractionally; granted funds per university, funder and year; the sex-difference odds ratios; Swedish and English SSIF names (`config/ssif2025_en.csv`, English names based on the OECD fields of research). Cells under 5 applications (or 5 grants) are removed.
 - Bilingual dashboard (Swedish/English) published as a private claude.ai artifact, built on these files only: overview, compare, trends, university profile, sex differences and a method note.
 - Known limitation: removed small cells can sometimes be worked out by subtracting other published cells from a total (no secondary suppression yet).
+
+## 0.6 – 2026-11-02
+
+- New `src/00_kpi.py`: consumer price index (KPI, 1980=100) from Statistics Sweden as annual averages (`config/kpi.csv`), for fixed 2025 prices. 2026 uses the 2025 index.
+- New grant-type classification in the database (`ansokan.bidragstyp`, `ansokan.karriarfas`), with rules in `config/bidragsform_kategori.csv` and `config/oppna_utlysningar.csv`: project grants in the open call vs targeted calls, career grants by stage (postdoc, early, mid, senior), research environments, networks/conferences, innovation, infrastructure, communication, and Vinnova programmes.
+- New `src/04c_belopp_och_typer.py`: granted funds per decision year and per payment year in current and fixed prices; size of open-call project grants per grant and per funding year; grant rate, size, share of funds and sex differences per grant type; interdisciplinarity (subjects across groups or areas) with a within-call odds ratio; competition per call and applications per grant. Figures 11–18.
