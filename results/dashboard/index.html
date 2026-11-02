@@ -18,8 +18,12 @@
   .lx-tabs { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); border-bottom: 1px solid var(--color-border-line); }
   .lx-tabs button { font: inherit; background: none; border: 0; border-bottom: 2px solid transparent; padding: var(--cds-pad-sm) var(--cds-pad-md); color: var(--color-fg-muted); cursor: pointer; }
   .lx-tabs button[aria-pressed="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); }
-  .lx-sel { font-size: var(--cds-font-size-body); margin: 0; }
-  .lx-sel b { font-weight: 500; }
+  .lx-selbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm) var(--cds-gap-md); padding: var(--cds-pad-sm) var(--cds-pad-md); background: var(--color-fg); color: var(--color-bg); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); }
+  .lx-sellabel { font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: .08em; opacity: .75; white-space: nowrap; }
+  .lx-sel { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-xs) var(--cds-gap-sm); margin: 0; font-size: var(--cds-font-size-body); min-width: 0; }
+  .lx-chip { border: 1px solid currentColor; border-radius: 999px; padding: 1px var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; }
+  .lx-chip.on { background: var(--color-bg); color: var(--color-fg); border-color: var(--color-bg); font-weight: var(--cds-font-weight-medium); }
+  .lx-selsum { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
   .lx-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--cds-gap-md); }
   .lx-kpi { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: flex; flex-direction: column; gap: var(--cds-gap-xs); }
   .lx-kpi .lbl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
@@ -104,7 +108,10 @@
     <button type="button" class="lx-reset"><span class="sv">Återställ</span><span class="en">Reset</span></button>
   </section>
 
-  <p class="lx-sel" data-draw="selection" data-source="rates">—</p>
+  <div class="lx-selbar" role="status" aria-live="polite">
+    <span class="lx-sellabel"><span class="sv">Graferna visar</span><span class="en">Charts show</span></span>
+    <p class="lx-sel" data-draw="selection" data-source="rates">—</p>
+  </div>
 
   <nav class="lx-tabs" aria-label="Vyer / Views">
     <button type="button" data-param="tab" data-value="overview"><span class="sv">Översikt</span><span class="en">Overview</span></button>
@@ -673,20 +680,28 @@
   // One sentence on what is selected
   dash.draw('selection', (el) => {
     const p = LX.p();
+    // One chip per filter; chips for filters that narrow the data are filled
     const parts = [
-      p.fin === '*' ? LX.t('Alla fyra finansiärer', 'All four funders') : LX.name('finansiar', p.fin),
-      p.ar === '*' ? LX.t('2016–okt 2026', '2016–Oct 2026') : p.ar,
-      p.uni === '*' ? LX.t('alla sökande', 'all applicants') : LX.name('larosate', p.uni),
-      p.kon === '*' ? LX.t('båda könen', 'both sexes') : LX.name('kon', p.kon).toLowerCase(),
-      p.grp !== '*' ? LX.name('grupp', p.grp) : p.omr !== '*' ? LX.name('omrade', p.omr) : LX.t('alla ämnen', 'all subjects'),
+      [p.fin !== '*', p.fin === '*' ? LX.t('Alla finansiärer', 'All funders') : LX.name('finansiar', p.fin)],
+      [p.ar !== '*', p.ar === '*' ? LX.t('2016–okt 2026', '2016–Oct 2026') : p.ar],
+      [p.uni !== '*', p.uni === '*' ? LX.t('Alla sökande', 'All applicants') : LX.name('larosate', p.uni)],
+      [p.kon !== '*', p.kon === '*' ? LX.t('Båda könen', 'Both sexes') : LX.name('kon', p.kon)],
+      [p.omr !== '*' || p.grp !== '*', p.grp !== '*' ? LX.name('grupp', p.grp) : p.omr !== '*' ? LX.name('omrade', p.omr) : LX.t('Alla ämnen', 'All subjects')],
     ];
+    if (p.omr !== '*' || p.grp !== '*') parts.push([true, p.met === 'frac' ? LX.t('Fraktionerad räkning', 'Fractional count') : LX.t('Första ämne', 'First subject')]);
+    const chips = parts.map(([on, text]) => {
+      const c = document.createElement('span');
+      c.className = 'lx-chip' + (on ? ' on' : '');
+      c.textContent = text;
+      return c;
+    });
     const r = LX.m(LX.get(LX.where()));
-    el.replaceChildren();
-    const b = document.createElement('b');
-    b.textContent = parts.join(' · ');
-    el.append(b, document.createTextNode(r
-      ? LX.t(`: ${LX.int(r.n)} beslutade ansökningar, beviljandegrad ${LX.pct(r.rate)}.`, `: ${LX.int(r.n)} decided applications, grant rate ${LX.pct(r.rate)}.`)
-      : LX.t(': för få ansökningar för att visa (färre än 5).', ': too few applications to show (fewer than 5).')));
+    const sum = document.createElement('span');
+    sum.className = 'lx-selsum';
+    sum.textContent = r
+      ? LX.t(`${LX.int(r.n)} beslutade ansökningar · beviljandegrad ${LX.pct(r.rate)}`, `${LX.int(r.n)} decided applications · grant rate ${LX.pct(r.rate)}`)
+      : LX.t('För få ansökningar för att visa (färre än 5)', 'Too few applications to show (fewer than 5)');
+    el.replaceChildren(...chips, sum);
   });
 
   // Headline figures: each one cube row
