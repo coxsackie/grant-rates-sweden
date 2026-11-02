@@ -1,0 +1,49 @@
+kod,namn_en
+1,Natural sciences
+101,Mathematics
+102,Computer and information sciences
+103,Physical sciences
+104,Chemical sciences
+105,Earth and related environmental sciences
+106,Biological sciences
+107,Other natural sciences
+2,Engineering and technology
+201,Civil engineering
+202,Electrical engineering and electronics
+203,Mechanical engineering
+204,Chemical engineering
+205,Materials engineering
+206,Medical engineering
+207,Environmental engineering
+208,Environmental biotechnology
+209,Industrial biotechnology
+210,Nanotechnology
+211,Other engineering and technologies
+3,Medical and health sciences
+301,Basic medicine and pharmaceutical sciences
+302,Clinical medicine
+303,Health sciences
+304,Medical biotechnology
+305,Other medical and health sciences
+4,Agricultural and veterinary sciences
+401,"Agriculture, forestry and fisheries"
+402,Animal and dairy science
+403,Veterinary science
+404,Agricultural biotechnology
+405,Other agricultural sciences
+5,Social sciences
+501,Psychology
+502,Economics and business
+503,Educational sciences
+504,Sociology
+505,Law
+506,Political science
+507,Social and economic geography
+508,"Media, communication and information sciences"
+509,Other social sciences
+6,Humanities and the arts
+601,History and archaeology
+602,Languages and literature
+603,"Philosophy, ethics and religion"
+604,Arts
+605,Other humanities and the arts

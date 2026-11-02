@@ -1,0 +1,112 @@
+"""Step 5: export publishable aggregate files for the dashboard.
+
+results/dashboard/cube.csv
+    Every combination of funder x decision year x university x sex x research area x subject group,
+    with '*' meaning "all" for a dimension (GROUP BY CUBE/ROLLUP), so each filter setting on the
+    dashboard is exactly one row. Counts are given both by first stated subject and fractionally
+    (1/n per stated subject). Cells with fewer than 5 applications are blanked (rule 5).
+results/dashboard/funds.csv
+    Granted funds (SEK millions) per receiving university x funder x decision year, blanked under 5 grants.
+results/dashboard/sex_or.csv
+    Odds ratios women vs men per funder, overall and per research area (from 04b_konsskillnader.py).
+results/dashboard/labels.csv
+    Swedish and English names of research areas and subject groups.
+
+No reference numbers, titles or other row-level fields are exported.
+"""
+from pathlib import Path
+
+import duckdb
+import pandas as pd
+
+PROJEKT = Path(__file__).resolve().parents[1]
+DB = PROJEKT.parent / "anslag-privat" / "db" / "anslag.duckdb"
+UT = PROJEKT / "results" / "dashboard"
+CONFIG = PROJEKT / "config"
+MIN_N = 5
+
+
+def main():
+    UT.mkdir(parents=True, exist_ok=True)
+    con = duckdb.connect(str(DB), read_only=True)
+
+    # One row per application and stated subject, weighted so that both counting methods sum to
+    # one per application; applications without a subject get one row with '_none'.
+    con.execute("""
+        CREATE TEMP TABLE bas AS
+        WITH sok AS (
+            SELECT o.ansokan_id, any_value(l.namn) AS larosate
+            FROM organisation o JOIN larosate l ON l.organisationsnummer = o.organisationsnummer
+            WHERE o.sokande_org GROUP BY 1)
+        SELECT a.finansiar, a.beslutsar::VARCHAR AS ar,
+               coalesce(s.larosate, '_other') AS larosate,
+               CASE a.sokande_kon WHEN 'Kvinna' THEN 'K' WHEN 'Man' THEN 'M' ELSE '_unknown' END AS kon,
+               coalesce(m.ssif_niva1, '_none') AS omrade, coalesce(m.ssif_niva3, '_none') AS grupp,
+               CASE WHEN m.ordning IS NULL OR m.ordning = 1 THEN 1.0 ELSE 0.0 END AS w1,
+               CASE WHEN m.ordning IS NULL THEN 1.0 ELSE 1.0 / m.antal_amnen END AS wf,
+               (a.status = 'Beviljad')::INT AS bev,
+               coalesce(a.beviljat_belopp_totalt, 0) / 1e6 AS msek
+        FROM ansokan a
+        LEFT JOIN sok s USING (ansokan_id)
+        LEFT JOIN amne m USING (ansokan_id)
+        WHERE a.status IN ('Beviljad', 'Avslagen')""")
+    kub = con.execute("""
+        SELECT coalesce(finansiar, '*') AS finansiar, coalesce(ar, '*') AS ar,
+               coalesce(larosate, '*') AS larosate, coalesce(kon, '*') AS kon,
+               coalesce(omrade, '*') AS omrade, coalesce(grupp, '*') AS grupp,
+               round(sum(w1), 2) AS n, round(sum(w1 * bev), 2) AS bev,
+               round(sum(wf), 2) AS nf, round(sum(wf * bev), 2) AS bevf,
+               round(sum(w1 * msek), 1) AS msek, round(sum(wf * msek), 1) AS msekf
+        FROM bas
+        GROUP BY CUBE (finansiar, ar, larosate, kon), ROLLUP (omrade, grupp)""").df()
+    fore = len(kub)
+    kub = kub[(kub.n >= MIN_N) | (kub.nf >= MIN_N)].copy()
+    kub.loc[kub.n < MIN_N, ["n", "bev", "msek"]] = None
+    kub.loc[kub.nf < MIN_N, ["nf", "bevf", "msekf"]] = None
+    for c in ("n", "bev"):
+        kub[c] = kub[c].astype("Int64")
+    kub.to_csv(UT / "cube.csv", index=False)
+    print(f"cube.csv: {len(kub):,} rows ({fore - len(kub):,} cells under {MIN_N} dropped), "
+          f"{(UT / 'cube.csv').stat().st_size / 1e6:.1f} MB")
+
+    fonder = con.execute("""
+        SELECT l.namn AS larosate, a.finansiar, a.beslutsar::VARCHAR AS ar,
+               count(DISTINCT b.ansokan_id) AS bidrag, round(sum(b.belopp) / 1e6, 1) AS msek
+        FROM beviljat_belopp b JOIN ansokan a USING (ansokan_id)
+        JOIN larosate l ON l.organisationsnummer = b.organisationsnummer
+        GROUP BY 1, 2, 3""").df()
+    fonder.loc[fonder.bidrag < MIN_N, "msek"] = None
+    fonder.loc[fonder.bidrag < MIN_N, "bidrag"] = None
+    fonder["bidrag"] = fonder.bidrag.astype("Int64")
+    fonder.sort_values(["larosate", "finansiar", "ar"]).to_csv(UT / "funds.csv", index=False)
+    print(f"funds.csv: {len(fonder):,} rows")
+    con.close()
+
+    res = PROJEKT / "results"
+    tot = pd.read_csv(res / "sex_differences.csv")
+    omr = pd.read_csv(res / "sex_differences_by_area.csv")
+    niva1 = pd.read_csv(CONFIG / "ssif2025.csv", dtype=str).query("niva == '1'").set_index("namn").kod
+    rader = []
+    for r in tot.itertuples():
+        rader += [
+            {"finansiar": r.finansiar, "omrade": "*", "metod": "crude", "or": r.or_okorr,
+             "lag": r.or_okorr_lag, "hog": r.or_okorr_hog, "p": r.p_chi2, "n": r.n_kvinnor + r.n_man},
+            {"finansiar": r.finansiar, "omrade": "*", "metod": "within_call", "or": r.or_inom_utlysning,
+             "lag": r.or_inom_lag, "hog": r.or_inom_hog, "p": r.p_inom, "n": r.n_kvinnor + r.n_man},
+            {"finansiar": r.finansiar, "omrade": "*", "metod": "adjusted", "or": r.or_justerad,
+             "lag": r.or_just_lag, "hog": r.or_just_hog, "p": r.p_justerad, "n": r.n_kvinnor + r.n_man}]
+    for r in omr.itertuples():
+        rader.append({"finansiar": r.finansiar, "omrade": niva1[r.omrade], "metod": "within_call",
+                      "or": r.or_inom_utlysning, "lag": r.lag, "hog": r.hog, "p": r.p, "n": r.n})
+    pd.DataFrame(rader).round(4).to_csv(UT / "sex_or.csv", index=False)
+
+    sv = pd.read_csv(CONFIG / "ssif2025.csv", dtype=str).query("niva in ['1', '3']")
+    en = pd.read_csv(CONFIG / "ssif2025_en.csv", dtype=str).set_index("kod").namn_en
+    sv["en"] = sv.kod.map(en)
+    assert sv.en.notna().all(), "missing English names"
+    sv.rename(columns={"namn": "sv"})[["kod", "niva", "sv", "en"]].to_csv(UT / "labels.csv", index=False)
+    print("sex_or.csv, labels.csv written")
+
+
+if __name__ == "__main__":
+    main()

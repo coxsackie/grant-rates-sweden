@@ -38,3 +38,9 @@
 - New `src/04b_konsskillnader.py`: statistical comparison of grant rates between women and men per funder. It gives three odds ratios: crude, within the same call (Mantel–Haenszel, stratified by call × year), and adjusted (logistic regression with year, research area and grant form). It also gives the crude difference per year and the within-call odds ratio per research area.
 - New table `larosate` in the database: one name per university organisation number (names vary in spelling over time, e.g. "Malmö Högskola" / "Malmö universitet"). University figures now group on organisation number.
 - New figures: 07 sex differences (odds ratios), 08 sex difference per year, 09 where each university's funding comes from, 10 grant rate per SSIF subject group (first subject and fractional count).
+
+## 0.5 – 2026-11-02
+
+- New `src/05_exportera.py`: publishable aggregate files for the dashboard in `results/dashboard/`: a cube of every combination of funder × decision year × applicant university × sex × research area × subject group ('*' = all), counted both by first subject and fractionally; granted funds per university, funder and year; the sex-difference odds ratios; Swedish and English SSIF names (`config/ssif2025_en.csv`, English names based on the OECD fields of research). Cells under 5 applications (or 5 grants) are removed.
+- Bilingual dashboard (Swedish/English) published as a private claude.ai artifact, built on these files only: overview, compare, trends, university profile, sex differences and a method note.
+- Known limitation: removed small cells can sometimes be worked out by subtracting other published cells from a total (no secondary suppression yet).

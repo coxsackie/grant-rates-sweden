@@ -1,0 +1,49 @@
+kod,niva,sv,en
+1,1,Naturvetenskap,Natural sciences
+101,3,Matematik,Mathematics
+102,3,Data- och informationsvetenskap (Datateknik),Computer and information sciences
+103,3,Fysik,Physical sciences
+104,3,Kemi,Chemical sciences
+105,3,Geovetenskap och relaterad miljövetenskap,Earth and related environmental sciences
+106,3,Biologi,Biological sciences
+107,3,Annan naturvetenskap,Other natural sciences
+2,1,Teknik,Engineering and technology
+201,3,Samhällsbyggnadsteknik,Civil engineering
+202,3,Elektroteknik och elektronik,Electrical engineering and electronics
+203,3,Maskinteknik,Mechanical engineering
+204,3,Kemiteknik,Chemical engineering
+205,3,Materialteknik,Materials engineering
+206,3,Medicinteknik,Medical engineering
+207,3,Naturresursteknik,Environmental engineering
+208,3,Miljöbioteknik,Environmental biotechnology
+209,3,Industriell bioteknik,Industrial biotechnology
+210,3,Nanoteknik,Nanotechnology
+211,3,Annan teknik,Other engineering and technologies
+3,1,Medicin och hälsovetenskap,Medical and health sciences
+301,3,Medicinska och farmaceutiska grundvetenskaper,Basic medicine and pharmaceutical sciences
+302,3,Klinisk medicin,Clinical medicine
+303,3,Hälsovetenskap,Health sciences
+304,3,Medicinsk bioteknologi,Medical biotechnology
+305,3,Annan medicin och hälsovetenskap,Other medical and health sciences
+4,1,Lantbruksvetenskap och veterinärmedicin,Agricultural and veterinary sciences
+401,3,"Jordbruk, skogsbruk och fiske","Agriculture, forestry and fisheries"
+402,3,Husdjursvetenskap,Animal and dairy science
+403,3,Veterinärmedicin,Veterinary science
+404,3,Bioteknologi med applikationer på växter och djur,Agricultural biotechnology
+405,3,Annan lantbruksvetenskap,Other agricultural sciences
+5,1,Samhällsvetenskap,Social sciences
+501,3,Psykologi,Psychology
+502,3,Ekonomi och näringsliv,Economics and business
+503,3,Utbildningsvetenskap,Educational sciences
+504,3,Sociologi,Sociology
+505,3,Juridik,Law
+506,3,Statsvetenskap,Political science
+507,3,Social och ekonomisk geografi,Social and economic geography
+508,3,"Medie-, kommunikations-, och informationsvetenskaper","Media, communication and information sciences"
+509,3,Annan samhällsvetenskap,Other social sciences
+6,1,Humaniora och konst,Humanities and the arts
+601,3,Historia och arkeologi,History and archaeology
+602,3,Språk och litteratur,Languages and literature
+603,3,"Filosofi, etik och religion","Philosophy, ethics and religion"
+604,3,Konst,Arts
+605,3,Annan humaniora och konst,Other humanities and the arts
