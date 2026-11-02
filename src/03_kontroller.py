@@ -28,9 +28,9 @@ DIARIENR = re.compile(r"\b\d{4}-\d{5}\b")
 PERSONNR = re.compile(r"\b(\d{2})?\d{2}(0[1-9]|1[0-2])\d{2}[-+]?\d{4}\b")
 ORGNR_TILLATET = {"Universitet och högskolor", "Offentlig förvaltning", "Övriga offentliga organisationer"}
 ANONYM_TYP = {"Ideella föreningar, stiftelser, fysiska personer mm", "Ospecificerad"}
-FACIT = [  # (funder, call title, applications, granted) from CLAUDE.md
-    ("VR", "Forskningsbidrag Stora utlysningen 2025 (Medicin och hälsa)", 1607, 232),
-    ("FORTE", "Projektbidrag 2025", 1019, 73),
+FACIT = [  # (funder, call title, applications, granted, decision window or None) from CLAUDE.md
+    ("VR", "Forskningsbidrag Stora utlysningen 2025 (Medicin och hälsa)", 1607, 232, ("2025-10-01", "2025-11-30")),
+    ("FORTE", "Projektbidrag 2025", 1019, 73, None),
 ]
 
 fel = []
@@ -76,7 +76,9 @@ def kontrollera_raw():
             diarie += any(DIARIENR.search(s) for s in alla_strangar(utan_dnr))
     rapport(toppnycklar <= TILLATNA_NYCKLAR, f"{n} applications, only allowed top-level fields")
     rapport(not (nycklar & FORBJUDNA), f"no forbidden fields ({', '.join(sorted(nycklar & FORBJUDNA)) or 'none found'})")
-    rapport(diarie == 0, f"reference-number pattern outside the diarienummer field: {diarie}")
+    # Titles written by funders or applicants sometimes cite other cases ("continuation of 2015-03059").
+    # Not personal data, and titles are never published, so this is information only.
+    print(f"  INFO applications citing a reference number in other text fields (e.g. titles): {diarie}")
 
 
 def main():
@@ -110,28 +112,32 @@ def main():
             rapport(n == tot[0], f"{fin} {ar}: {n} applications, year total {tot[0]}")
 
     print("\n[2] Reasonableness check")
-    for fin, titel, n_facit, b_facit in FACIT:
+    for fin, titel, n_facit, b_facit, fonster in FACIT:
         full = con.execute("SELECT count(*) FROM korning WHERE finansiar=? AND typ='full' AND period LIKE '2025-%'",
                            [fin]).fetchone()[0]
         if full < 12:
             print(f"  SKIP {fin} '{titel}': needs a full fetch of decision year 2025")
             continue
-        # The reference figures were taken with decisions in October-November 2025.
+        fran, till = fonster or ("1900-01-01", "2100-01-01")
         n, b = con.execute("SELECT count(*), count(*) FILTER (status='Beviljad') FROM ansokan WHERE finansiar=? "
-                           "AND utlysning_titel=? AND beslutsdatum BETWEEN '2025-10-01' AND '2025-11-30'",
-                           [fin, titel]).fetchone()
-        rapport((n, b) == (n_facit, b_facit), f"{fin} '{titel}', decisions Oct-Nov 2025: {n} applications / "
-                f"{b} granted (expected {n_facit} / {b_facit})")
-        n, b = con.execute("SELECT count(*), count(*) FILTER (status='Beviljad') FROM ansokan "
-                           "WHERE finansiar=? AND utlysning_titel=?", [fin, titel]).fetchone()
-        print(f"  INFO all decisions for this call: {n} applications / {b} granted")
+                           "AND utlysning_titel=? AND beslutsdatum BETWEEN ? AND ?", [fin, titel, fran, till]).fetchone()
+        rapport((n, b) == (n_facit, b_facit), f"{fin} '{titel}'{f', decisions {fran} to {till}' if fonster else ''}: "
+                f"{n} applications / {b} granted (expected {n_facit} / {b_facit})")
+        if fonster:
+            n, b = con.execute("SELECT count(*), count(*) FILTER (status='Beviljad') FROM ansokan "
+                               "WHERE finansiar=? AND utlysning_titel=?", [fin, titel]).fetchone()
+            print(f"  INFO all decisions for this call: {n} applications / {b} granted")
 
     kontrollera_raw()
-    print("\n[3] Database: no reference numbers in text columns")
-    for tab, kol in (("ansokan", "titel"), ("ansokan", "titel_eng"), ("ansokan", "utlysning_titel"),
-                     ("nyckelord", "nyckelord"), ("organisation", "namn")):
-        k = con.execute(f"SELECT count(*) FROM {tab} WHERE regexp_matches({kol}, '\\d{{4}}-\\d{{5}}')").fetchone()[0]
-        rapport(k == 0, f"{tab}.{kol}: {k} matches")
+    print("\n[3] Published results (results/): no reference numbers, titles or small cells")
+    dnr = {r[0] for r in con.execute("SELECT diarienummer FROM ansokan WHERE diarienummer IS NOT NULL").fetchall()}
+    titlar = {r[0] for r in con.execute("SELECT titel FROM ansokan WHERE length(titel) > 25").fetchall()}
+    for fil in sorted((PROJEKT / "results").glob("*.csv")):
+        text = fil.read_text(encoding="utf-8")
+        traff_dnr = sum(1 for m in DIARIENR.findall(text) if m in dnr)
+        traff_titel = sum(1 for t in titlar if t in text)
+        rapport(traff_dnr == 0 and traff_titel == 0,
+                f"{fil.name}: {traff_dnr} reference numbers, {traff_titel} application titles")
 
     print("\n[4] Missing gender of main applicant (share)")
     rader = con.execute("SELECT finansiar, beslutsar, count(*), avg((sokande_kon IS NULL)::int) FROM ansokan "

@@ -46,4 +46,4 @@ All removal happens in memory, before anything is written to disk. `src/03_kontr
 
 ## Status
 
-Version 0.1: pipeline tested on a random sample of 50 applications per funder and year. See [CHANGELOG.md](CHANGELOG.md).
+Version 0.3: all 140,175 applications with a decision 2016 to October 2026 fetched and checked. See [CHANGELOG.md](CHANGELOG.md).

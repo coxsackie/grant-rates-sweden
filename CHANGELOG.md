@@ -25,3 +25,10 @@
 - **Bug fix:** the API treats `tillBeslutDatum` as exclusive, so decisions on the last day of a period were left out (113 VR applications decided on 31 January 2025). Periods now end on the first day of the next period, and overlaps are removed on the reference number. The earlier sample also missed decisions made on 31 December.
 - New check: every fully fetched year must match the year total from the API. VR 2025: 7,345 of 7,345.
 - Reasonableness check: VR's large call 2025 (medicine and health) gives exactly 1,607 applications / 232 granted for decisions in October–November 2025. Ten more were granted in December 2025 (1,617 / 242 in total).
+
+## 0.3 – 2026-11-02
+
+- **Full fetch:** all applications with a decision 2016 to October 2026 from all four funders, 140,175 applications. Every funder and year matches the API's year total (44 of 44). Both reasonableness checks match exactly (VR's large call 2025 in medicine and health: 1,607 / 232 for decisions in October–November; Forte's project grants 2025: 1,019 / 73).
+- Checks changed: reference numbers that funders or applicants cite inside titles (e.g. "continuation of 2015-03059") are reported as information, not as errors. New check: no reference numbers or application titles in the published files in `results/`.
+- Known gap: 22 % of Formas grants (936 of 4,184, from 2019 onwards, mostly innovation and utilisation projects) have a funded-activity record without amounts. 1.8 % of Vinnova grants have the same problem.
+- Figures 03–06 now use all applications instead of the sample.

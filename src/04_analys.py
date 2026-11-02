@@ -122,7 +122,12 @@ def figur_population():
 
 def figurer_stickprov(con):
     n = con.execute("SELECT count(*) FROM ansokan").fetchone()[0]
-    under = f"Random sample, 50 applications per funder and year 2016–2026 (n = {n:,}). Indicative only."
+    stickprov = con.execute("SELECT bool_or(kallfil LIKE '%_sample%') FROM ansokan").fetchone()[0]
+    if stickprov:
+        under = f"Random sample, 50 applications per funder and year 2016–2026 (n = {n:,}). Indicative only."
+    else:
+        under = f"All applications with a decision 2016–Oct 2026 (n = {n:,})."
+    pre = "sample_" if stickprov else ""
 
     # Research area (first stated SSIF subject), share of applications and grant rate
     df = con.execute("""
@@ -133,7 +138,7 @@ def figurer_stickprov(con):
         FROM ansokan a LEFT JOIN amne m ON m.ansokan_id = a.ansokan_id AND m.ordning = 1
         GROUP BY 1, 2""").df()
     df = med_ci(df)
-    dolj_sma(df).to_csv(RES / "sample_grant_rate_ssif1_first_subject.csv", index=False)
+    dolj_sma(df).to_csv(RES / f"{pre}grant_rate_ssif1_first_subject.csv", index=False)
     omraden = ["Naturvetenskap", "Teknik", "Medicin och hälsovetenskap", "Lantbruksvetenskap och veterinärmedicin",
                "Samhällsvetenskap", "Humaniora och konst", "Missing"]
     eng = {"Naturvetenskap": "Natural sciences", "Teknik": "Engineering and technology",
@@ -161,7 +166,7 @@ def figurer_stickprov(con):
     ax.grid(axis="y", visible=False)
     ax.legend(ncol=3, loc="upper left", bbox_to_anchor=(0, -0.22), fontsize=8)
     titel(ax, "Research area of applications (SSIF level 1, first stated subject)", under)
-    spara(fig, "03_sample_research_area_share")
+    spara(fig, f"03_{pre}research_area_share")
 
     # Grant rate by research area, pooled over years
     fig, ax = plt.subplots(figsize=(8, 4.8))
@@ -185,7 +190,7 @@ def figurer_stickprov(con):
     ax.legend([uniq[n] for n in ordning], ordning, ncol=4, loc="upper left", bbox_to_anchor=(0, -0.12))
     titel(ax, "Grant rate by research area (SSIF level 1, first stated subject)",
           under + "\nFunder × area cells with fewer than 20 decisions are hidden.")
-    spara(fig, "04_sample_grant_rate_research_area")
+    spara(fig, f"04_{pre}grant_rate_research_area")
 
     # Gender of main applicant
     df = con.execute("""
@@ -194,7 +199,7 @@ def figurer_stickprov(con):
                count(*) FILTER (status = 'Beviljad') AS beviljade
         FROM ansokan WHERE sokande_kon IS NOT NULL GROUP BY 1, 2""").df()
     df = med_ci(df)
-    dolj_sma(df).to_csv(RES / "sample_grant_rate_gender.csv", index=False)
+    dolj_sma(df).to_csv(RES / f"{pre}grant_rate_gender.csv", index=False)
     fig, axs = plt.subplots(1, 2, figsize=(9, 3.8), gridspec_kw={"width_ratios": [1, 1.2]})
     ax = axs[0]
     andel = df.pivot(index="finansiar", columns="kon", values="ansokningar").reindex(FINANSIARER)
@@ -226,9 +231,9 @@ def figurer_stickprov(con):
     fig.suptitle("Gender of main applicant", x=0.01, ha="left", fontsize=12, fontweight="bold", color=TEXT)
     fig.text(0.01, 0.9, under, fontsize=9, color=TEXT2)
     fig.tight_layout(rect=(0, 0, 1, 0.9))
-    fig.savefig(FIG / "05_sample_gender.png")
+    fig.savefig(FIG / f"05_{pre}gender.png")
     plt.close(fig)
-    print("  05_sample_gender.png")
+    print(f"  05_{pre}gender.png")
 
     # Applicant organisations
     df = con.execute("""
@@ -238,7 +243,7 @@ def figurer_stickprov(con):
         GROUP BY 1, 2""").df()
     tot = con.execute("SELECT finansiar, count(*) n FROM ansokan GROUP BY 1").df().set_index("finansiar").n
     df["andel"] = df.apply(lambda r: r.ansokningar / tot[r.finansiar] * 100, axis=1)
-    df[df.ansokningar >= MIN_N].to_csv(RES / "sample_applicant_universities.csv", index=False)
+    df[df.ansokningar >= MIN_N].to_csv(RES / f"{pre}applicant_universities.csv", index=False)
     topp = df.groupby("namn").ansokningar.sum().sort_values(ascending=False).head(12).index
     fig, ax = plt.subplots(figsize=(8, 5.2))
     for i, fin in enumerate(FINANSIARER):
@@ -251,7 +256,7 @@ def figurer_stickprov(con):
     ax.grid(axis="y", visible=False)
     ax.legend(ncol=4, loc="upper left", bbox_to_anchor=(0, -0.09))
     titel(ax, "Applicant universities (coordinating organisation)", under)
-    spara(fig, "06_sample_universities")
+    spara(fig, f"06_{pre}universities")
 
 
 def main():
