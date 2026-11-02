@@ -50,3 +50,8 @@
 - New `src/00_kpi.py`: consumer price index (KPI, 1980=100) from Statistics Sweden as annual averages (`config/kpi.csv`), for fixed 2025 prices. 2026 uses the 2025 index.
 - New grant-type classification in the database (`ansokan.bidragstyp`, `ansokan.karriarfas`), with rules in `config/bidragsform_kategori.csv` and `config/oppna_utlysningar.csv`: project grants in the open call vs targeted calls, career grants by stage (postdoc, early, mid, senior), research environments, networks/conferences, innovation, infrastructure, communication, and Vinnova programmes.
 - New `src/04c_belopp_och_typer.py`: granted funds per decision year and per payment year in current and fixed prices; size of open-call project grants per grant and per funding year; grant rate, size, share of funds and sex differences per grant type; interdisciplinarity (subjects across groups or areas) with a within-call odds ratio; competition per call and applications per grant. Figures 11–18.
+
+## 0.7 – 2026-11-02
+
+- Dashboard: four new tabs (Funds, Grant types, Interdisciplinarity, Competition) with a searchable, sortable table of all calls, and a method note on grant types and fixed prices. New export files `funds_time.csv`, `grant_types.csv`, `interdisciplinarity.csv` and `calls.csv` in `results/dashboard/`.
+- Dashboard: the Trends tab now works on its own. You choose what to follow (funders, areas, sex, universities, subject groups), a default set is shown at once, and groups are added from a list or removed with ×. Clicking a row under Compare still adds it.

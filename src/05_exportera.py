@@ -100,12 +100,72 @@ def main():
                       "or": r.or_inom_utlysning, "lag": r.lag, "hog": r.hog, "p": r.p, "n": r.n})
     pd.DataFrame(rader).round(4).to_csv(UT / "sex_or.csv", index=False)
 
+    exportera_tillagg(res)
+
     sv = pd.read_csv(CONFIG / "ssif2025.csv", dtype=str).query("niva in ['1', '3']")
     en = pd.read_csv(CONFIG / "ssif2025_en.csv", dtype=str).set_index("kod").namn_en
     sv["en"] = sv.kod.map(en)
     assert sv.en.notna().all(), "missing English names"
     sv.rename(columns={"namn": "sv"})[["kod", "niva", "sv", "en"]].to_csv(UT / "labels.csv", index=False)
     print("sex_or.csv, labels.csv written")
+
+
+def exportera_tillagg(res):
+    """Files for the funds, grant-type, interdisciplinarity and competition views (from 04c and the database)."""
+    # Funds over time: committed per decision year, paid out per year, typical open-call project grant
+    beslut = pd.read_csv(res / "funds_per_decision_year.csv")
+    utbet = pd.read_csv(res / "funds_per_payment_year.csv")
+    storlek = pd.read_csv(res / "grant_size_open_project_grants.csv")
+    rader = []
+    for r in beslut.itertuples():
+        rader += [{"finansiar": r.finansiar, "ar": r.ar, "matt": "committed", "n": r.beviljade,
+                   "lopande": round(r.msek, 1), "fast": round(r.msek_2025, 1)}]
+    for r in utbet[(utbet.ar >= 2016) & (utbet.ar <= 2026)].itertuples():
+        rader += [{"finansiar": r.finansiar, "ar": r.ar, "matt": "paid", "n": None,
+                   "lopande": round(r.msek, 1), "fast": round(r.msek_2025, 1)}]
+    for r in storlek[storlek.n >= 20].itertuples():
+        rader += [{"finansiar": r.finansiar, "ar": r.ar, "matt": "median_grant", "n": r.n,
+                   "lopande": round(r.median_msek, 3), "fast": round(r.median_msek_real, 3)},
+                  {"finansiar": r.finansiar, "ar": r.ar, "matt": "median_grant_year", "n": r.n,
+                   "lopande": None, "fast": round(r.median_per_ar_real, 3)}]
+    tid = pd.DataFrame(rader)
+    tid["n"] = tid.n.astype("Int64")
+    tid.to_csv(UT / "funds_time.csv", index=False)
+
+    con = duckdb.connect(str(DB), read_only=True)
+    typer = con.execute("""
+        SELECT coalesce(finansiar, '*') AS finansiar, coalesce(beslutsar::VARCHAR, '*') AS ar,
+               coalesce(CASE sokande_kon WHEN 'Kvinna' THEN 'K' WHEN 'Man' THEN 'M' ELSE '_unknown' END, '*') AS kon,
+               coalesce(bidragstyp, '*') AS bidragstyp,
+               count(*) AS n, count(*) FILTER (status = 'Beviljad') AS bev,
+               round(sum(beviljat_belopp_totalt) / 1e6, 1) AS msek,
+               round(median(beviljat_belopp_totalt) / 1e6, 3) AS median_msek
+        FROM ansokan WHERE status IN ('Beviljad', 'Avslagen')
+        GROUP BY CUBE (finansiar, beslutsar, CASE sokande_kon WHEN 'Kvinna' THEN 'K' WHEN 'Man' THEN 'M' ELSE '_unknown' END, bidragstyp)
+        HAVING count(*) >= 5""").df()
+    typer.loc[typer.bev < 5, "median_msek"] = None
+    typer.to_csv(UT / "grant_types.csv", index=False)
+
+    tvar = con.execute("""
+        WITH a AS (
+            SELECT a.finansiar, a.beslutsar, (a.status = 'Beviljad')::INT AS bev,
+                   CASE WHEN count(DISTINCT m.ssif_niva1) > 1 THEN 'areas'
+                        WHEN count(DISTINCT m.ssif_niva3) > 1 THEN 'groups'
+                        WHEN count(m.ssif_niva3) > 1 THEN 'subjects' ELSE 'one' END AS typ
+            FROM ansokan a JOIN amne m USING (ansokan_id)
+            WHERE a.status IN ('Beviljad', 'Avslagen') GROUP BY a.ansokan_id, 1, 2, 3)
+        SELECT coalesce(finansiar, '*') AS finansiar, coalesce(beslutsar::VARCHAR, '*') AS ar, typ,
+               count(*) AS n, sum(bev) AS bev
+        FROM a GROUP BY CUBE (finansiar, beslutsar), typ HAVING count(*) >= 5""").df()
+    tvar.to_csv(UT / "interdisciplinarity.csv", index=False)
+    con.close()
+
+    calls = pd.read_csv(res / "calls.csv")
+    calls = calls[calls.beslutade >= MIN_N][["finansiar", "ar", "utlysning", "bidragstyp", "beslutade", "beviljade", "msek"]]
+    calls["msek"] = calls.msek.round(1)
+    calls.to_csv(UT / "calls.csv", index=False)
+    print(f"funds_time.csv {len(tid)}, grant_types.csv {len(typer)}, interdisciplinarity.csv {len(tvar)}, "
+          f"calls.csv {len(calls)} rows")
 
 
 if __name__ == "__main__":
