@@ -77,6 +77,7 @@ def main():
     a["A_termer"] = [t for t, _ in traff]
     a["A_antal"] = [n for _, n in traff]
     a["TK"] = a["T"] | a["K"]
+    a["TKS"] = a["T"] | a["K"] | a["S"]
     a["TKSU"] = a["T"] | a["K"] | a["S"] | a["U"]
 
     bev = a[(a.status == "Beviljad") & a.har_abstract]
@@ -88,7 +89,7 @@ def main():
         for min_n in (1, 2):
             ref = g.A_antal >= min_n
             rad = {"finansiar": fin, "abstract_min_mentions": min_n, "granted_with_abstract": len(g), "ai_by_abstract": int(ref.sum())}
-            for sig in ("T", "TK", "TKSU"):
+            for sig in ("T", "TK", "TKS", "TKSU"):
                 hit = g[sig]
                 rad[f"found_{sig}"] = int((ref & hit).sum())
                 rad[f"recall_{sig}"] = (ref & hit).sum() / ref.sum() if ref.sum() else None
@@ -117,7 +118,7 @@ def main():
 
     pd.set_option("display.width", 250)
     print("\nRecall of title (T), title+keywords (TK) and all signals (TKSU) against strong AI terms in the abstract:")
-    print(res[["finansiar", "abstract_min_mentions", "granted_with_abstract", "ai_by_abstract", "recall_T", "recall_TK", "recall_TKSU",
+    print(res[["finansiar", "abstract_min_mentions", "granted_with_abstract", "ai_by_abstract", "recall_T", "recall_TK", "recall_TKS", "recall_TKSU",
                "missed_TKSU", "missed_TKSU_caught_by_weak_title_term", "signal_TKSU", "signal_TKSU_abstract_silent"]].round(3).to_string(index=False))
     print("\nTerms in the abstracts of missed applications:")
     print(termtab.to_string(index=False))

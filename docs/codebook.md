@@ -166,6 +166,10 @@ Granted applications: AI signals in title, keywords, SSIF subject and call compa
 | `recall_TK` | found_TK / ai_by_abstract. |
 | `signal_TK` | Applications with an AI title or keyword. |
 | `signal_TK_abstract_silent` | Of these, no AI term in the abstract. |
+| `found_TKS` | Found by title, keywords or SSIF subject (no call title). |
+| `recall_TKS` | found_TKS / ai_by_abstract. |
+| `signal_TKS` | Applications with a title, keyword or SSIF signal. |
+| `signal_TKS_abstract_silent` | Of these, no AI term in the abstract. |
 | `found_TKSU` | Found by title, keywords, SSIF subject 10210 (or 2011: 10207/10208) or an AI call. |
 | `recall_TKSU` | found_TKSU / ai_by_abstract. |
 | `signal_TKSU` | Applications with any of the four signals. |
