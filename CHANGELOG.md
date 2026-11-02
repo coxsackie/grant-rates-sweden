@@ -59,3 +59,7 @@
 ## 0.8 – 2026-11-02
 
 - Sex differences: the within-call comparison is now stratified by call × decision year × grant form (one call, such as VR's large call, holds several grant forms). The adjusted model uses grant type (`bidragstyp`) instead of `stodform`. New per research area: an adjusted odds ratio (logistic regression on decision year and grant type) beside the within-call one. The results changed only marginally.
+
+## 0.9 – 2026-11-02
+
+- Method text clarified, in the dashboard (both languages) and in a new `docs/method.md`: how subject groups and research areas follow from the SSIF code, how SSIF 2011 codes are translated, the two counting methods with a worked example, and the four classes of subject breadth.

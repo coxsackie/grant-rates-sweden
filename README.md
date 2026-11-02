@@ -15,7 +15,7 @@ The main contribution is the **grant rate per research area** (SSIF, the Swedish
 
 All data come from the open APIs of GDP (*Gemensamma dataprojektet*, a shared open data standard used by the four funders, version 2.0). Specification: <https://github.com/Gemensamma-data-projektet-GDP/Dokumentation>. You need your own free API keys from <https://gdphub.se>.
 
-**The row-level data are never published.** This repository contains code, documentation and aggregated results. Anyone can recreate the database with their own keys; see [docs/reproduce.md](docs/reproduce.md).
+**The row-level data are never published.** This repository contains code, documentation and aggregated results. Anyone can recreate the database with their own keys; see [docs/reproduce.md](docs/reproduce.md). The method is described in [docs/method.md](docs/method.md).
 
 ## Privacy rules
 
