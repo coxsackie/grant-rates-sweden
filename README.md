@@ -20,7 +20,7 @@ All data come from the open APIs of GDP (*Gemensamma dataprojektet*, a shared op
 ## Privacy rules
 
 - No personal data are stored, except the gender of the main applicant.
-- Reference numbers (*diarienummer*) are not stored; each application gets a random UUID.
+- The application's reference number (*diarienummer*) is stored in the local database only, never in published results. Tables are joined on a random UUID. Because the reference number can be traced back to the applicant through the API, the local database counts as pseudonymised personal data under the GDPR (EU General Data Protection Regulation).
 - Organisation numbers are only stored for universities and public bodies. For organisation types that may be private persons (sole traders, "non-profit associations, foundations, natural persons etc.") neither name nor number is stored.
 - Published tables suppress cells with fewer than 5 applications.
 
@@ -30,6 +30,7 @@ All removal happens in memory, before anything is written to disk. `src/03_kontr
 
 | Step | Script | Output |
 |---|---|---|
+| 0 | `src/00_ssif.py` | SSIF 2025 code table from SCB (`config/ssif2025.csv`) |
 | 1 | `src/01_hamta.py` | cleaned JSON lines in `../anslag-privat/raw/` |
 | 1b | `src/01b_rakna_status.py` | exact counts per funder, year and status (`checks/antal_per_status.csv`) |
 | 2 | `src/02_bygg_databas.py` | DuckDB database `../anslag-privat/db/anslag.duckdb` |
@@ -40,7 +41,7 @@ All removal happens in memory, before anything is written to disk. `src/03_kontr
 
 - Decision year 2016 is incomplete; complete years are 2017 onwards.
 - Withdrawn applications, applications rejected on formal grounds and declined grants are not in the APIs, so counts are slightly lower than the funders' own statistics.
-- Research subjects are self-reported by applicants (up to three). VR has translated older applications from SSIF 2011 where possible.
+- Research subjects are self-reported by applicants (up to three). Codes still in SSIF 2011 are recoded to SSIF 2025 with SCB's translation key. When a 2011 subject was split across several 2025 subjects, the 5-digit code is left empty and only the area and, where unambiguous, the group are kept. If one of the new subjects lies in the original group, that group is used (for example, 30302 public health, global health, social medicine and epidemiology → group 303).
 - Vinnova does not report `bidragsform` (grant type); Vinnova's programmes are stored instead.
 
 ## Status

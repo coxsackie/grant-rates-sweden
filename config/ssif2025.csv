@@ -1,0 +1,346 @@
+kod,niva,namn
+1,1,Naturvetenskap
+101,3,Matematik
+10101,5,Matematisk analys
+10102,5,Geometri
+10103,5,Algebra och logik
+10104,5,Diskret matematik
+10105,5,Beräkningsmatematik
+10106,5,Sannolikhetsteori och statistik
+10199,5,Annan matematik
+102,3,Data- och informationsvetenskap (Datateknik)
+10201,5,Datavetenskap (datalogi)
+10202,5,"Systemvetenskap, informationssystem och informatik"
+10203,5,Bioinformatik (beräkningsbiologi)
+10204,5,Människa-datorinteraktion (interaktionsdesign)
+10205,5,Programvaruteknik
+10206,5,Datorteknik
+10207,5,Datorgrafik och datorseende
+10208,5,Språkbehandling och datorlingvistik
+10210,5,Artificiell intelligens
+10211,5,"Säkerhet, integritet och kryptologi"
+10212,5,Algoritmer
+10213,5,Formella metoder
+10214,5,"Nätverks-, parallell- och distribuerad beräkning"
+10299,5,Annan data- och informationsvetenskap
+103,3,Fysik
+10301,5,Subatomär fysik
+10302,5,Atom- och molekylfysik och optik
+10303,5,"Fusion, plasma och rymdfysik"
+10304,5,Den kondenserade materiens fysik
+10305,5,"Astronomi, astrofysik och kosmologi"
+10307,5,Biofysik
+10308,5,Statistisk fysik och komplexa system
+10399,5,Annan fysik
+104,3,Kemi
+10401,5,Analytisk kemi
+10402,5,Fysikalisk kemi
+10403,5,Materialkemi
+10404,5,Oorganisk kemi
+10405,5,Organisk kemi
+10406,5,Polymerkemi
+10407,5,Teoretisk kemi
+10408,5,Biokemi
+10499,5,Annan kemi
+105,3,Geovetenskap och relaterad miljövetenskap
+10501,5,Klimatvetenskap
+10502,5,Miljövetenskap
+10503,5,Multidisciplinär geovetenskap
+10504,5,Geologi
+10505,5,Geofysik
+10506,5,Geokemi
+10507,5,Naturgeografi
+10508,5,Meteorologi och atmosfärsvetenskap
+10509,5,"Oceanografi, hydrologi och vattenresurser"
+10510,5,Paleontologi och paleoekologi
+10599,5,Annan geovetenskap
+106,3,Biologi
+10601,5,Strukturbiologi
+10604,5,Cellbiologi
+10605,5,Immunologi
+10606,5,Mikrobiologi
+10607,5,Botanik
+10608,5,Zoologi
+10609,5,Genetik och genomik
+10610,5,Bioinformatik och beräkningsbiologi
+10611,5,Ekologi
+10612,5,Biologisk systematik
+10613,5,Etologi
+10614,5,Utvecklingsbiologi
+10615,5,Evolutionsbiologi
+10616,5,Molekylärbiologi
+10699,5,Annan biologi
+107,3,Annan naturvetenskap
+10799,5,Annan naturvetenskap
+2,1,Teknik
+201,3,Samhällsbyggnadsteknik
+20101,5,Arkitekturteknik
+20102,5,Byggprocess och förvaltning
+20103,5,Husbyggnad
+20104,5,Infrastrukturteknik
+20105,5,Transportteknik och logistik
+20106,5,Geoteknik och teknisk geologi
+20107,5,Vattenteknik
+20109,5,Byggkonstruktion
+20110,5,Byggnadsmaterial
+20199,5,Annan samhällsbyggnadsteknik
+202,3,Elektroteknik och elektronik
+20201,5,Robotik och automation
+20202,5,Reglerteknik
+20203,5,Kommunikationssystem
+20204,5,Telekommunikation
+20205,5,Signalbehandling
+20206,5,Datorsystem
+20207,5,Inbäddad systemteknik
+20208,5,Datorseende och lärande system
+20209,5,Elkraftsystem och -komponenter
+20299,5,Annan elektroteknik och elektronik
+203,3,Maskinteknik
+20301,5,Teknisk mekanik
+20302,5,Farkost och rymdteknik
+20304,5,Energiteknik
+20305,5,Tillförlitlighets- och kvalitetsteknik
+20306,5,Strömningsmekanik
+20307,5,"Produktionsteknik, arbetsvetenskap och ergonomi"
+20309,5,Solid- och strukturmekanik
+20310,5,Industriell ekonomi
+20399,5,Annan maskinteknik
+204,3,Kemiteknik
+20402,5,Yt- och korrosionsteknik
+20403,5,Polymerteknologi
+20405,5,Katalytiska processer
+20406,5,Separationsprocesser
+20407,5,Livsmedelsprocessteknik
+20499,5,Annan kemiteknik
+205,3,Materialteknik
+20501,5,Keramiska och pulvermetallurgiska material
+20502,5,Kompositmaterial och kompositteknik
+20503,5,"Pappers-, massa-  och fiberteknik"
+20504,5,"Textil-, gummi- och polymermaterial"
+20505,5,"Bearbetnings-, yt- och fogningsteknik"
+20506,5,Metallurgi och metalliska material
+20599,5,Annan materialteknik
+206,3,Medicinteknik
+20601,5,Medicinsk laboratorieteknik
+20602,5,Medicinsk materialteknik
+20603,5,Medicinsk bildvetenskap
+20604,5,Medicinsk instrumentering
+20605,5,Medicinsk modellering och simulering
+20606,5,Medicinteknisk informatik
+20699,5,Annan medicinteknik
+207,3,Naturresursteknik
+20702,5,Energisystem
+20703,5,Jordobservationsteknik
+20704,5,Mineral- och gruvteknik
+20705,5,Marinteknik
+20707,5,Miljöteknik och miljöledning
+20799,5,Annan naturresursteknik
+208,3,Miljöbioteknik
+20801,5,Biosanering
+20802,5,Diagnostisk bioteknologi
+20803,5,Vattenbehandlingsbioteknik
+20899,5,Annan miljöbioteknik
+209,3,Industriell bioteknik
+20901,5,Bioprocessteknik
+20902,5,Biokemikalier
+20903,5,Biomaterial
+20904,5,Bioenergi
+20905,5,Läkemedel- och medicinsk processbioteknik
+20906,5,Biokatalys och enzymteknik
+20909,5,Livsmedelsbioteknik
+20999,5,Annan industriell bioteknik
+210,3,Nanoteknik
+21002,5,Nanoteknisk elektronik
+21003,5,Nanoteknisk materialvetenskap
+21004,5,Nanotekniska energitillämpningar
+21005,5,Nanotekniska livsvetenskaper och medicin
+21099,5,Annan nanoteknik
+211,3,Annan teknik
+21199,5,Annan teknik
+3,1,Medicin och hälsovetenskap
+301,3,Medicinska och farmaceutiska grundvetenskaper
+30101,5,Farmaceutiska vetenskaper
+30102,5,Farmakologi och toxikologi
+30103,5,Läkemedelskemi
+30104,5,Samhällsfarmaci och klinisk farmaci
+30105,5,Neurovetenskaper
+30106,5,Fysiologi och anatomi
+30107,5,Medicinsk genetik och genomik
+30108,5,Cell- och molekylärbiologi
+30109,5,Mikrobiologi inom det medicinska området
+30110,5,Immunologi inom det medicinska området
+30111,5,Medicinska biovetenskaper
+30112,5,Basal cancerforskning
+30113,5,Medicinsk bioinformatik och systembiologi
+30114,5,Evolution och utvecklingsgenetik
+30115,5,Medicinsk epigenetik och epigenomik
+30116,5,Epidemiologi
+30117,5,Medicinsk informatik
+30118,5,Medicinsk biostatistik
+30199,5,Andra medicinska och farmaceutiska grundvetenskaper
+302,3,Klinisk medicin
+30201,5,Anestesi och intensivvård
+30202,5,Hematologi
+30203,5,Cancer och onkologi
+30204,5,Dermatologi och venereologi
+30205,5,Endokrinologi och diabetes
+30206,5,Kardiologi och kardiovaskulära sjukdomar
+30207,5,Neurologi
+30208,5,Radiologi och bildbehandling
+30209,5,Infektionsmedicin
+30211,5,Ortopedi
+30212,5,Kirurgi
+30213,5,Gastroenterologi och hepatologi
+30215,5,Psykiatri
+30216,5,Odontologi
+30217,5,Oftalmologi
+30218,5,Oto-rhino-laryngologi
+30219,5,Lungmedicin och allergi
+30220,5,"Gynekologi, obstetrik och reproduktionsmedicin"
+30221,5,Pediatrik
+30222,5,Geriatrik
+30223,5,Klinisk laboratoriemedicin
+30224,5,Allmänmedicin
+30225,5,Reumatologi
+30226,5,Autoimmunitet och inflammation
+30227,5,Internmedicin
+30228,5,Urologi
+30229,5,Njurmedicin
+30230,5,Förlossnings- och mödravård
+30299,5,Annan klinisk medicin
+303,3,Hälsovetenskap
+30301,5,"Hälso- och sjukvårdsorganisation, hälsopolitik och hälsoekonomi"
+30303,5,Arbetsmedicin och miljömedicin
+30304,5,Näringslära och dietkunskap
+30305,5,Omvårdnad
+30306,5,Arbetsterapi
+30307,5,Fysioterapi
+30308,5,Idrottsvetenskap och fitness
+30309,5,Beroendelära och missbruk
+30310,5,Medicinsk etik
+30311,5,"Folkhälsovetenskap, global hälsa och socialmedicin"
+30312,5,Palliativ medicin och palliativ vård
+30313,5,Oral hälsa
+30314,5,Rehabiliteringsmedicin
+30399,5,Annan hälsovetenskap
+304,3,Medicinsk bioteknologi
+30401,5,"Medicinsk bioteknologi (inriktn. mot cellbiologi (inkl. stamcellsbiologi), molekylärbiologi, mikrobiologi, biokemi eller biofarmaci)"
+30402,5,Biomedicinsk laboratorievetenskap/teknologi
+30403,5,Biomaterialvetenskap
+30499,5,Annan medicinsk bioteknologi
+305,3,Annan medicin och hälsovetenskap
+30501,5,Rättsmedicin
+30502,5,"Gerontologi, medicinsk/hälsovetenskaplig inriktning"
+30599,5,Övrig annan medicin och hälsovetenskap
+4,1,Lantbruksvetenskap och veterinärmedicin
+401,3,"Jordbruk, skogsbruk och fiske"
+40101,5,Jordbruksvetenskap
+40102,5,Trädgårdsvetenskap/hortikultur
+40103,5,Livsmedelsvetenskap
+40104,5,Skogsvetenskap
+40105,5,Trävetenskap
+40106,5,Markvetenskap
+40107,5,Fisk- och akvakulturforskning
+402,3,Husdjursvetenskap
+40201,5,Husdjursvetenskap
+403,3,Veterinärmedicin
+40301,5,Medicinsk biovetenskap
+40302,5,Patobiologi
+40303,5,Klinisk vetenskap
+40399,5,Annan veterinärmedicin
+404,3,Bioteknologi med applikationer på växter och djur
+40401,5,Växtbioteknologi
+40402,5,Genetik och förädling inom lantbruksvetenskap
+405,3,Annan lantbruksvetenskap
+40502,5,Vilt- och fiskeförvaltning
+40504,5,Miljö- och naturvårdsvetenskap
+40505,5,Landskapsarkitektur
+40506,5,Jordbruksekonomi och landsbygdsutveckling
+40507,5,Miljöekonomi och förvaltning
+40599,5,Övrig annan lantbruksvetenskap
+5,1,Samhällsvetenskap
+501,3,Psykologi
+50101,5,Psykologi  (exklusive tillämpad psykologi)
+50102,5,Tillämpad psykologi
+502,3,Ekonomi och näringsliv
+50201,5,Nationalekonomi
+50202,5,Företagsekonomi
+50203,5,Ekonomisk historia
+503,3,Utbildningsvetenskap
+50301,5,Pedagogik
+50302,5,Didaktik
+50304,5,Pedagogiskt arbete
+50399,5,Annan utbildningsvetenskaplig forskning
+504,3,Sociologi
+50401,5,"Sociologi (exklusive socialt arbete, socialantropologi, demografi och kriminologi)"
+50402,5,Socialt arbete
+50404,5,Socialantropologi
+50405,5,Demografi
+50406,5,Kriminologi
+505,3,Juridik
+50501,5,Juridik
+50503,5,Annan rättsvetenskaplig forskning
+506,3,Statsvetenskap
+50601,5,Statsvetenskap (exklusive freds- och konfliktforskning)
+50604,5,Freds- och konfliktforskning
+507,3,Social och ekonomisk geografi
+50701,5,Kulturgeografi
+50702,5,Ekonomisk geografi
+50703,5,Andra geografiska studier
+508,3,"Medie-, kommunikations-, och informationsvetenskaper"
+50801,5,Medie- och kommunikationsvetenskap
+50804,5,"Systemvetenskap, informationssystem och informatik med samhällsvetenskaplig inriktning"
+50805,5,Biblioteks-och informationsvetenskap
+509,3,Annan samhällsvetenskap
+50902,5,Genusstudier
+50903,5,Arbetslivsstudier
+50904,5,Internationell migration och etniska relationer (IMER)
+50905,5,Studier av offentlig förvaltning
+50906,5,Utvecklingsstudier
+50907,5,Statistik inom samhällsvetenskap
+50908,5,Samhällsvetenskapliga hälso- och koststudier
+50909,5,Miljövetenskapliga studier inom samhällsvetenskap
+50910,5,Barn- och ungdomsvetenskap
+50911,5,"Krigs-, kris-, säkerhetsvetenskaper"
+50912,5,Teknik och samhälle
+50999,5,Övrig annan samhällsvetenskap
+6,1,Humaniora och konst
+601,3,Historia och arkeologi
+60101,5,Historia
+60102,5,Teknik- och miljöhistoria
+60103,5,Arkeologi
+60104,5,Idé- och lärdomshistoria
+60105,5,Antikvetenskap
+602,3,Språk och litteratur
+60201,5,Jämförande språkvetenskap och allmän lingvistik
+60202,5,Studier av enskilda språk
+60203,5,Litteraturvetenskap
+60204,5,Litteraturstudier
+60205,5,Filologi
+60206,5,Översättningsvetenskap
+60207,5,Retorik
+603,3,"Filosofi, etik och religion"
+60301,5,Filosofi
+60302,5,Etik
+60303,5,Religionsvetenskap
+60304,5,Religionshistoria
+60306,5,Estetik
+604,3,Konst
+60407,5,Konstvetenskap
+60408,5,Musikvetenskap
+60409,5,Teatervetenskap
+60410,5,Filmvetenskap
+60411,5,Fri Konst
+60412,5,Musik
+60413,5,Litterär gestaltning
+60414,5,Scenkonst
+60415,5,Arkitektur
+60416,5,Design
+60417,5,Film
+60418,5,Konsthantverk
+60419,5,Fotografi
+605,3,Annan humaniora och konst
+60502,5,Kulturstudier
+60503,5,Etnologi
+60504,5,Tvärdiciplinära studier i humaniora och konst
+60599,5,Övrig annan humaniora

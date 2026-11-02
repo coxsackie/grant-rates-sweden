@@ -34,6 +34,7 @@
 5. **Build, check, analyse.**
 
    ```bash
+   .venv/bin/python src/00_ssif.py      # once: SSIF 2025 code table from SCB
    .venv/bin/python src/02_bygg_databas.py
    .venv/bin/python src/03_kontroller.py
    .venv/bin/python src/04_analys.py
@@ -43,6 +44,6 @@
 
 - Authentication header: `Authorization: <key>` (not `Ocp-Apim-Subscription-Key`).
 - Paging with `limit` (max 1000 works) and `offset`; total count in the response header `x-totalrecords`.
-- Granted amounts per year come from `/finansieradeaktiviteter?diarienummer=<reference number>`.
+- Granted amounts per year and receiving organisation come from `/finansieradeaktiviteter`, matched on the reference number. Sample runs query one reference number at a time; full runs load all funded activities for the funder first (about 1000 per call).
 - The string "Ej öppna data" ("not open data") means withheld and is stored as missing.
-- Vinnova's API also contains decisions from about 2009 onwards; this project uses 2016 onwards.
+- Vinnova's API also contains decisions from 2010 onwards (2010 looks incomplete); VR, Forte and Formas start in 2016. This project uses 2016 onwards.

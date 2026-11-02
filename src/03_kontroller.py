@@ -2,7 +2,7 @@
 
 1. Fetched counts against x-totalrecords (log)
 2. Reasonableness check against funders' own totals (needs a full fetch of 2025)
-3. No person fields other than sokande_kon, no reference numbers (pattern \\d{4}-\\d{5})
+3. No person fields other than sokande_kon; reference numbers (pattern \\d{4}-\\d{5}) only in the field diarienummer
 4. Share of applications without gender, per funder and year
 5. No organisation numbers or names for organisation types that may be private persons
 """
@@ -19,11 +19,11 @@ RAW = PRIVAT / "raw"
 DB = PRIVAT / "db" / "anslag.duckdb"
 
 TILLATNA_NYCKLAR = {
-    "ansokan_id", "finansiar", "status", "beslut", "titel", "titel_eng", "sokt_belopp", "sokt_belopp_valuta",
+    "ansokan_id", "diarienummer", "finansiar", "status", "beslut", "titel", "titel_eng", "sokt_belopp", "sokt_belopp_valuta",
     "sokande_kon", "forskningsamnen", "nyckelord", "bidragsform", "stodform", "utlysning_titel", "program",
     "kategori_finansiar", "organisationer", "beviljat_belopp",
 }
-FORBJUDNA = {"personer", "namn_person", "ORCID", "orcid", "arbetsgivare", "diarienummer", "beskrivning", "beskrivningEng"}
+FORBJUDNA = {"personer", "namn_person", "ORCID", "orcid", "arbetsgivare", "beskrivning", "beskrivningEng"}
 DIARIENR = re.compile(r"\b\d{4}-\d{5}\b")
 PERSONNR = re.compile(r"\b(\d{2})?\d{2}(0[1-9]|1[0-2])\d{2}[-+]?\d{4}\b")
 ORGNR_TILLATET = {"Universitet och högskolor", "Offentlig förvaltning", "Övriga offentliga organisationer"}
@@ -72,10 +72,11 @@ def kontrollera_raw():
             n += 1
             toppnycklar |= set(a)
             alla_nycklar(a, nycklar)
-            diarie += any(DIARIENR.search(s) for s in alla_strangar(a))
+            utan_dnr = {k: v for k, v in a.items() if k != "diarienummer"}
+            diarie += any(DIARIENR.search(s) for s in alla_strangar(utan_dnr))
     rapport(toppnycklar <= TILLATNA_NYCKLAR, f"{n} applications, only allowed top-level fields")
     rapport(not (nycklar & FORBJUDNA), f"no forbidden fields ({', '.join(sorted(nycklar & FORBJUDNA)) or 'none found'})")
-    rapport(diarie == 0, f"applications with a string matching \\d{{4}}-\\d{{5}}: {diarie}")
+    rapport(diarie == 0, f"reference-number pattern outside the diarienummer field: {diarie}")
 
 
 def main():

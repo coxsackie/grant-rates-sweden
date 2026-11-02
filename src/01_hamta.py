@@ -1,8 +1,8 @@
 """Step 1: fetch applications from the GDP APIs and write cleaned JSON lines.
 
-Personal data, reference numbers (diarienummer) and protected organisation
-details are removed in memory, before anything is written to disk
-(see "Grundregler för data" in CLAUDE.md).
+Personal data and protected organisation details are removed in memory,
+before anything is written to disk (see "Grundregler för data" in CLAUDE.md).
+The application's reference number (diarienummer) is kept.
 
 Usage:
     python src/01_hamta.py --finansiar VR --fran 2016 --till 2026 --sample 50
@@ -126,6 +126,7 @@ def rensa(a, finansiar, finansiering):
     bf = a.get("bidragsform") or {}
     return {
         "ansokan_id": str(uuid.uuid4()),
+        "diarienummer": tom(a.get("diarienummer")),
         "finansiar": finansiar,
         "status": tom(a.get("status")),
         "beslut": beslut,
@@ -146,20 +147,46 @@ def rensa(a, finansiar, finansiering):
     }
 
 
-def finansiering_for(finansiar, diarienummer, statistik):
-    """Granted amount per year from /finansieradeaktiviteter, matched on diarienummer in memory."""
-    js, _ = hamta(finansiar, "/finansieradeaktiviteter", {"diarienummer": diarienummer, "limit": 10})
-    traffar = [x for x in js if x.get("diarienummer") == diarienummer]
+def ladda_finansierade(finansiar):
+    """All funded activities for a funder, keyed on diarienummer (used for full fetches)."""
+    cache, offset, total = defaultdict(list), 0, 1
+    while offset < total:
+        js, total = hamta(finansiar, "/finansieradeaktiviteter", {"limit": 1000, "offset": offset})
+        if not js:
+            break
+        for x in js:
+            cache[x.get("diarienummer")].append(x)
+        offset += len(js)
+    print(f"  {sum(map(len, cache.values()))} funded activities loaded", flush=True)
+    return cache
+
+
+def finansiering_for(finansiar, diarienummer, statistik, cache=None):
+    """Granted amount per year and receiving organisation from /finansieradeaktiviteter."""
+    if cache is None:
+        js, _ = hamta(finansiar, "/finansieradeaktiviteter", {"diarienummer": diarienummer, "limit": 10})
+        traffar = [x for x in js if x.get("diarienummer") == diarienummer]
+    else:
+        traffar = cache.get(diarienummer, [])
     statistik["fa_traff" if traffar else "fa_saknas"] += 1
-    per_ar = defaultdict(float)
+    per_ar_org = defaultdict(float)
+    orgs = {}
     for x in traffar:
         for f in x.get("beslutadFinansiering") or []:
-            if f.get("ar") is not None and f.get("belopp") is not None:
-                per_ar[int(f["ar"])] += float(f["belopp"])
-    return [{"ar": ar, "belopp": b} for ar, b in sorted(per_ar.items())]
+            belopp = tom(f.get("belopp"))
+            if f.get("ar") is None or belopp is None:
+                continue
+            o = rensa_organisation(f.get("finansieradOrganisation") or {})
+            nyckel_org = (o["namn"], o["organisationsnummer"], o["typ"])
+            orgs[nyckel_org] = o
+            per_ar_org[(int(f["ar"]), nyckel_org)] += float(belopp)
+    if traffar and not per_ar_org:
+        statistik["fa_utan_belopp"] += 1
+    return [{"ar": ar, "belopp": b, "organisation": orgs[k]["namn"], "organisationsnummer": orgs[k]["organisationsnummer"],
+             "organisation_typ": orgs[k]["typ"]} for (ar, k), b in sorted(per_ar_org.items(), key=lambda t: t[0][0])]
 
 
-def bearbeta(finansiar, ratt, statistik, sedda):
+def bearbeta(finansiar, ratt, statistik, sedda, cache=None):
     ut = []
     for a in ratt:
         d = a.get("diarienummer")
@@ -167,7 +194,7 @@ def bearbeta(finansiar, ratt, statistik, sedda):
             statistik["dubblett"] += 1
             continue
         sedda.add(d)
-        fin = finansiering_for(finansiar, d, statistik) if a.get("status") == "Beviljad" else []
+        fin = finansiering_for(finansiar, d, statistik, cache) if a.get("status") == "Beviljad" else []
         ut.append(rensa(a, finansiar, fin))
     return ut
 
@@ -184,12 +211,13 @@ def kodversion():
 
 
 def logga(rad):
-    ny = not LOGG.exists()
-    with open(LOGG, "a", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rad))
-        if ny:
-            w.writeheader()
-        w.writerow(rad)
+    """Append a row; if the columns changed, rewrite the log with the union of columns."""
+    rader = list(csv.DictReader(open(LOGG, newline=""))) if LOGG.exists() else []
+    falt = list(dict.fromkeys([*(rader[0] if rader else {}), *rad]))
+    with open(LOGG, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=falt, restval="")
+        w.writeheader()
+        w.writerows(rader + [rad])
 
 
 def perioder(fran, till, sample):
@@ -218,6 +246,7 @@ def main():
     idag = dt.date.today().isoformat()
     rng = random.Random(f"{args.seed}-{args.finansiar}")
     version = kodversion()
+    cache = None if args.sample else ladda_finansierade(args.finansiar)
 
     for fran, till, etikett in perioder(args.fran, args.till, args.sample):
         typ = f"sample{args.sample}" if args.sample else "full"
@@ -243,7 +272,7 @@ def main():
                 ratt, _ = hamta(args.finansiar, "/ansokningar", {**bas, "limit": 1000, "offset": offset})
                 if not ratt:
                     break
-                poster += bearbeta(args.finansiar, ratt, statistik, sedda)
+                poster += bearbeta(args.finansiar, ratt, statistik, sedda, cache)
                 offset += len(ratt)
         tmp = fil.with_suffix(".tmp")
         with open(tmp, "w", encoding="utf-8") as f:
@@ -254,9 +283,10 @@ def main():
                "antal_hamtade": len(poster), "x_totalrecords": total,
                "beviljade": sum(p["status"] == "Beviljad" for p in poster),
                "fa_traff": statistik["fa_traff"], "fa_saknas": statistik["fa_saknas"],
+               "fa_utan_belopp": statistik["fa_utan_belopp"],
                "dubbletter": statistik["dubblett"], "kodversion": version}
         logga(rad)
-        print(f"{etikett}: {len(poster)} of {total} (granted {rad['beviljade']}, amounts missing {rad['fa_saknas']})", flush=True)
+        print(f"{etikett}: {len(poster)} of {total} (granted {rad['beviljade']}, not found {rad['fa_saknas']}, no amounts {rad['fa_utan_belopp']})", flush=True)
 
 
 if __name__ == "__main__":

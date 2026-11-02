@@ -12,3 +12,13 @@
 - First data: a random sample of 50 applications per funder and decision year, 2016–2026 (10 random blocks of 5 per year). Sample figures are indicative only.
 - Fixed: sample blocks near the end of a year could return fewer than 5 applications (Forte 2018 gave 47). Block starts now stop one block before the end.
 - First figures in `results/figures/`: figures 01–02 use exact counts for all applications; figures 03–06 use the sample and are indicative only.
+
+## 0.2 – 2026-11-02
+
+- **Rule change (decided by the project owner):** the application's reference number (*diarienummer*) is now stored in the local database, in the field `diarienummer` only. The local database therefore counts as pseudonymised personal data. Reference numbers are never published. The checks now verify that the reference-number pattern appears in no other field.
+- Granted amounts are stored per year **and receiving organisation** (`beviljat_belopp.organisation`), so funds per university are exact even when a grant is shared.
+- Full fetches load all funded activities for the funder in bulk instead of one call per granted application.
+- New `src/00_ssif.py`: SSIF 2025 code table built from SCB's translation key SSIF 2011–2025 (SCB publishes no separate code list). Subjects are recoded to SSIF 2025; the original code and name are kept. About 12 % of subjects in the sample were SSIF 2011 codes.
+- Data model changes: `beslutsdatum` is a date; `sokt_belopp_valuta` added; the funder's own categorisation is a separate table `kategori_finansiar` (one row per category); `amne` has official names at all three levels.
+- The fetch log records funded activities that were found but had no amounts (`fa_utan_belopp`).
+- Vinnova's API holds decisions from 2010; VR, Forte and Formas from 2016.

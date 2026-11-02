@@ -3,6 +3,10 @@
 The database is rebuilt from scratch on every run. If the same funder and period
 has been fetched on several dates, the most recent file is used.
 
+Research subjects are recoded to SSIF 2025 with SCB's key (config/, see src/00_ssif.py).
+Codes from SSIF 2011 that map to several SSIF 2025 subjects keep only the levels
+that are unambiguous (area and, where possible, group).
+
 Usage:
     python src/02_bygg_databas.py            # all raw files
     python src/02_bygg_databas.py --typ sample50
@@ -10,6 +14,7 @@ Usage:
 import argparse
 import json
 import re
+from collections import defaultdict
 from pathlib import Path
 
 import duckdb
@@ -20,11 +25,8 @@ PRIVAT = PROJEKT.parent / "anslag-privat"
 RAW = PRIVAT / "raw"
 DB = PRIVAT / "db" / "anslag.duckdb"
 LOGG = PROJEKT / "checks" / "korning_log.csv"
+CONFIG = PROJEKT / "config"
 
-SSIF_NIVA1 = {
-    "1": "Naturvetenskap", "2": "Teknik", "3": "Medicin och hälsovetenskap",
-    "4": "Lantbruksvetenskap och veterinärmedicin", "5": "Samhällsvetenskap", "6": "Humaniora och konst",
-}
 FILNAMN = re.compile(r"^(\d{4}-\d{2}-\d{2})_([A-Z]+)_([a-z0-9]+)_([\d-]+)\.jsonl$")
 # Applicant organisation: the coordinating organisation (see CLAUDE.md, "Lärosäten").
 SOKANDE_ROLL = {"SökandeKoordinator", "Koordinator"}
@@ -41,12 +43,43 @@ def senaste_filer(typ):
     return list(valda.values())
 
 
+def ladda_ssif():
+    namn = pd.read_csv(CONFIG / "ssif2025.csv", dtype=str).set_index("kod").namn.to_dict()
+    nyckel = defaultdict(set)
+    for r in pd.read_csv(CONFIG / "ssif2011_till_2025.csv", dtype=str).itertuples():
+        if isinstance(r.ssif2025, str):
+            nyckel[r.ssif2011].add(r.ssif2025)
+    return namn, nyckel
+
+
+def omkoda(kod, namn, nyckel):
+    """Return (ssif2025 code or None, level-3 code or None, level-1 code or None, recoded?)."""
+    if not kod:
+        return None, None, None, False
+    if kod in namn:
+        return kod, kod[:3] if len(kod) >= 3 else None, kod[:1], False
+    mal = {m for m in nyckel.get(kod, ()) if len(m) == len(kod)}
+    if len(mal) == 1:
+        m = mal.pop()
+        return m, m[:3] if len(m) >= 3 else None, m[:1], True
+    grupper = {m[:3] for m in mal}
+    if len(grupper) == 1:
+        return None, grupper.pop(), kod[:1], True
+    # Split across groups, or merged without a listed target: keep the original group
+    # if it still exists in SSIF 2025 and is one of the targets (or there are no targets).
+    egen = kod[:3]
+    if egen in namn and (egen in grupper or not grupper):
+        return None, egen, kod[:1], True
+    return None, None, kod[:1], True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--typ", default=None, help="only files of this type, e.g. sample50 or full")
     args = ap.parse_args()
+    ssif_namn, ssif_nyckel = ladda_ssif()
 
-    ansokan, amne, org, belopp, nyckelord, program = [], [], [], [], [], []
+    ansokan, amne, org, belopp, nyckelord, program, kategori = [], [], [], [], [], [], []
     filer = senaste_filer(args.typ)
     for fil in filer:
         for rad in open(fil, encoding="utf-8"):
@@ -56,43 +89,56 @@ def main():
             datum = datum[:10] if datum else None
             beviljat = sum(b["belopp"] for b in a["beviljat_belopp"]) if a["beviljat_belopp"] else None
             ansokan.append({
-                "ansokan_id": aid, "finansiar": a["finansiar"], "beslutsdatum": datum,
-                "beslutsar": int(datum[:4]) if datum else None, "status": a["status"],
+                "ansokan_id": aid, "diarienummer": a.get("diarienummer"), "finansiar": a["finansiar"],
+                "beslutsdatum": datum, "beslutsar": int(datum[:4]) if datum else None, "status": a["status"],
                 "sokande_kon": a["sokande_kon"], "sokt_belopp": a["sokt_belopp"],
+                "sokt_belopp_valuta": a.get("sokt_belopp_valuta"),
                 "beviljat_belopp_totalt": beviljat, "bidragsform": a["bidragsform"], "stodform": a["stodform"],
                 "utlysning_titel": a["utlysning_titel"],
-                "kategori_finansiar": "; ".join(a["kategori_finansiar"]) or None,
                 "titel": a["titel"], "titel_eng": a["titel_eng"], "kallfil": fil.name,
             })
             for i, s in enumerate(a["forskningsamnen"], 1):
-                kod = (s.get("kod") or "").strip() or None
+                original = (s.get("kod") or "").strip() or None
+                kod, niva3, niva1, omkodad = omkoda(original, ssif_namn, ssif_nyckel)
                 amne.append({"ansokan_id": aid, "ordning": i, "antal_amnen": len(a["forskningsamnen"]),
-                             "ssif_kod": kod, "ssif_namn": s.get("namn"),
-                             "ssif_niva1": kod[:1] if kod else None,
-                             "ssif_niva1_namn": SSIF_NIVA1.get(kod[:1]) if kod else None,
-                             "ssif_niva3": kod[:3] if kod and len(kod) >= 3 else None})
+                             "ssif_kod_original": original, "ssif_namn_original": s.get("namn"),
+                             "omkodad_fran_2011": omkodad,
+                             "ssif_kod": kod, "ssif_namn": ssif_namn.get(kod),
+                             "ssif_niva3": niva3, "ssif_niva3_namn": ssif_namn.get(niva3),
+                             "ssif_niva1": niva1, "ssif_niva1_namn": ssif_namn.get(niva1)})
             for o in a["organisationer"]:
                 org.append({"ansokan_id": aid, **o, "sokande_org": o["roll"] in SOKANDE_ROLL})
             for b in a["beviljat_belopp"]:
-                belopp.append({"ansokan_id": aid, "ar": b["ar"], "belopp": b["belopp"]})
+                belopp.append({"ansokan_id": aid, "ar": b["ar"], "belopp": b["belopp"],
+                               "organisation": b.get("organisation"),
+                               "organisationsnummer": b.get("organisationsnummer"),
+                               "organisation_typ": b.get("organisation_typ")})
             nyckelord += [{"ansokan_id": aid, "nyckelord": n} for n in a["nyckelord"]]
             program += [{"ansokan_id": aid, "program": p} for p in a["program"]]
+            kategori += [{"ansokan_id": aid, "kategori": k} for k in a["kategori_finansiar"]]
 
     DB.parent.mkdir(parents=True, exist_ok=True)
     DB.unlink(missing_ok=True)
     con = duckdb.connect(str(DB))
-    tabeller = {"ansokan": ansokan, "amne": amne, "organisation": org,
-                "beviljat_belopp": belopp, "nyckelord": nyckelord, "program": program}
+    tabeller = {"ansokan": ansokan, "amne": amne, "organisation": org, "beviljat_belopp": belopp,
+                "nyckelord": nyckelord, "program": program, "kategori_finansiar": kategori}
     for namn, rader in tabeller.items():
         df = pd.DataFrame(rader)  # noqa: F841 (read by DuckDB below)
         if rader:
             con.execute(f"CREATE TABLE {namn} AS SELECT * FROM df")
+    con.execute("ALTER TABLE ansokan ALTER beslutsdatum TYPE DATE")
     if LOGG.exists():
-        con.execute(f"CREATE TABLE korning AS SELECT row_number() OVER () AS lopnr, * FROM read_csv_auto('{LOGG}', types={{'period': 'VARCHAR'}})")
+        con.execute(f"CREATE TABLE korning AS SELECT row_number() OVER () AS lopnr, * "
+                    f"FROM read_csv_auto('{LOGG}', types={{'period': 'VARCHAR'}})")
     con.close()
     print(f"{len(filer)} files -> {DB}")
     for namn, rader in tabeller.items():
-        print(f"  {namn:16s} {len(rader):7d} rows")
+        print(f"  {namn:18s} {len(rader):7d} rows")
+    if amne:
+        a = pd.DataFrame(amne)
+        print(f"  subjects recoded from SSIF 2011: {a.omkodad_fran_2011.mean():.1%}; "
+              f"without 5-digit SSIF 2025 code: {a.ssif_kod.isna().mean():.1%}; "
+              f"without group: {a.ssif_niva3.isna().mean():.1%}")
 
 
 if __name__ == "__main__":
