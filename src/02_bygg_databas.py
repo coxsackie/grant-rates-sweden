@@ -81,9 +81,16 @@ def main():
 
     ansokan, amne, org, belopp, nyckelord, program, kategori = [], [], [], [], [], [], []
     filer = senaste_filer(args.typ)
+    sedda, dubbletter = set(), 0
     for fil in filer:
         for rad in open(fil, encoding="utf-8"):
             a = json.loads(rad)
+            # Adjacent periods overlap by one day (see 01_hamta.perioder); keep the first copy.
+            nyckel_dnr = (a["finansiar"], a.get("diarienummer"))
+            if a.get("diarienummer") and nyckel_dnr in sedda:
+                dubbletter += 1
+                continue
+            sedda.add(nyckel_dnr)
             aid = a["ansokan_id"]
             datum = max((b["datum"] for b in a["beslut"] if b.get("datum")), default=None)
             datum = datum[:10] if datum else None
@@ -131,7 +138,7 @@ def main():
         con.execute(f"CREATE TABLE korning AS SELECT row_number() OVER () AS lopnr, * "
                     f"FROM read_csv_auto('{LOGG}', types={{'period': 'VARCHAR'}})")
     con.close()
-    print(f"{len(filer)} files -> {DB}")
+    print(f"{len(filer)} files -> {DB} ({dubbletter} duplicates from overlapping periods removed)")
     for namn, rader in tabeller.items():
         print(f"  {namn:18s} {len(rader):7d} rows")
     if amne:

@@ -221,13 +221,16 @@ def logga(rad):
 
 
 def perioder(fran, till, sample):
+    """(from, to, label). The API treats tillBeslutDatum as exclusive (decisions on that
+    day are left out), so each period ends on the first day of the next period.
+    Possible overlaps are removed on diarienummer when the database is built."""
     if sample:
-        return [(f"{y}-01-01", f"{y}-12-31", str(y)) for y in range(fran, till + 1)]
+        return [(f"{y}-01-01", f"{y + 1}-01-01", str(y)) for y in range(fran, till + 1)]
     ut = []
     for y in range(fran, till + 1):
         for m in range(1, 13):
             start = dt.date(y, m, 1)
-            slut = (dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1))
+            slut = dt.date(y + (m == 12), m % 12 + 1, 1)
             ut.append((start.isoformat(), slut.isoformat(), f"{y}-{m:02d}"))
     return ut
 

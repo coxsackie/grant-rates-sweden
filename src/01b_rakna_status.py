@@ -30,7 +30,7 @@ def main():
     rader = []
     for fin in hamta_mod.BAS_URL:
         for ar in range(args.fran, args.till + 1):
-            bas = {"franBeslutDatum": f"{ar}-01-01", "tillBeslutDatum": f"{ar}-12-31", "limit": 1}
+            bas = {"franBeslutDatum": f"{ar}-01-01", "tillBeslutDatum": f"{ar + 1}-01-01", "limit": 1}
             rad = {"finansiar": fin, "beslutsar": ar}
             for s in STATUS:
                 _, rad[s] = hamta_mod.hamta(fin, "/ansokningar", {**bas, "status": s})

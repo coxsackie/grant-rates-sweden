@@ -22,3 +22,6 @@
 - Data model changes: `beslutsdatum` is a date; `sokt_belopp_valuta` added; the funder's own categorisation is a separate table `kategori_finansiar` (one row per category); `amne` has official names at all three levels.
 - The fetch log records funded activities that were found but had no amounts (`fa_utan_belopp`).
 - Vinnova's API holds decisions from 2010; VR, Forte and Formas from 2016.
+- **Bug fix:** the API treats `tillBeslutDatum` as exclusive, so decisions on the last day of a period were left out (113 VR applications decided on 31 January 2025). Periods now end on the first day of the next period, and overlaps are removed on the reference number. The earlier sample also missed decisions made on 31 December.
+- New check: every fully fetched year must match the year total from the API. VR 2025: 7,345 of 7,345.
+- Reasonableness check: VR's large call 2025 (medicine and health) gives exactly 1,607 applications / 232 granted for decisions in October–November 2025. Ten more were granted in December 2025 (1,617 / 242 in total).

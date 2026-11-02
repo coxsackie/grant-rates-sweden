@@ -95,6 +95,20 @@ def main():
     if not [f for f in fel if "expected" in f]:
         rapport(True, "every period has the expected number of applications")
 
+    print("\n[1b] Full years against the year totals in checks/antal_per_status.csv")
+    ANTAL = PROJEKT / "checks" / "antal_per_status.csv"
+    hela = con.execute("SELECT finansiar, left(period, 4)::INT AS ar FROM korning WHERE typ = 'full' "
+                       "GROUP BY 1, 2 HAVING count(DISTINCT period) = 12").fetchall()
+    if not hela or not ANTAL.exists():
+        print("  SKIP no complete years fetched")
+    for fin, ar in hela:
+        tot = con.execute(f"SELECT totalt FROM read_csv_auto('{ANTAL}') WHERE finansiar = ? AND beslutsar = ?",
+                          [fin, ar]).fetchone()
+        n = con.execute("SELECT count(*) FROM ansokan WHERE finansiar = ? AND kallfil LIKE ?",
+                        [fin, f"%_{fin}_full_{ar}-%"]).fetchone()[0]
+        if tot:
+            rapport(n == tot[0], f"{fin} {ar}: {n} applications, year total {tot[0]}")
+
     print("\n[2] Reasonableness check")
     for fin, titel, n_facit, b_facit in FACIT:
         full = con.execute("SELECT count(*) FROM korning WHERE finansiar=? AND typ='full' AND period LIKE '2025-%'",
@@ -102,9 +116,15 @@ def main():
         if full < 12:
             print(f"  SKIP {fin} '{titel}': needs a full fetch of decision year 2025")
             continue
+        # The reference figures were taken with decisions in October-November 2025.
+        n, b = con.execute("SELECT count(*), count(*) FILTER (status='Beviljad') FROM ansokan WHERE finansiar=? "
+                           "AND utlysning_titel=? AND beslutsdatum BETWEEN '2025-10-01' AND '2025-11-30'",
+                           [fin, titel]).fetchone()
+        rapport((n, b) == (n_facit, b_facit), f"{fin} '{titel}', decisions Oct-Nov 2025: {n} applications / "
+                f"{b} granted (expected {n_facit} / {b_facit})")
         n, b = con.execute("SELECT count(*), count(*) FILTER (status='Beviljad') FROM ansokan "
                            "WHERE finansiar=? AND utlysning_titel=?", [fin, titel]).fetchone()
-        rapport((n, b) == (n_facit, b_facit), f"{fin} '{titel}': {n} applications / {b} granted (expected {n_facit} / {b_facit})")
+        print(f"  INFO all decisions for this call: {n} applications / {b} granted")
 
     kontrollera_raw()
     print("\n[3] Database: no reference numbers in text columns")
