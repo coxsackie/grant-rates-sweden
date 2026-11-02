@@ -1,0 +1,64 @@
+fil,kolumn,beskrivning,description
+cube.csv,finansiar,"Finansiär: VR, FORTE, FORMAS eller VINNOVA ('*' = alla)","Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all)"
+cube.csv,ar,Ansökans beslutsår (senaste datum i beslut[]); '*' = alla år,Decision year of the application (latest date in beslut[]); '*' = all years
+cube.csv,larosate,Koordinerande sökande lärosäte; '_other' = övriga organisationer; '*' = alla,Coordinating applicant university (canonical name); '_other' = other organisations; '*' = all
+cube.csv,kon,"Huvudsökandes kön: K = kvinna, M = man, _unknown = okänt, '*' = alla","Main applicant's sex: K = woman, M = man, _unknown, '*' = all"
+cube.csv,omrade,SSIF 2025-forskningsområde (första siffran i ämneskoden); '_none' = inget ämne; '*' = alla,SSIF 2025 research area (first digit of the subject code); '_none' = no subject; '*' = all
+cube.csv,grupp,SSIF 2025-ämnesgrupp (tre första siffrorna); '_none' = inget ämne; '*' = alla,SSIF 2025 subject group (first three digits); '_none' = no subject; '*' = all
+cube.csv,n,"Beslutade ansökningar, räknat efter första ämne (tom om < 5)","Decided applications, first-subject count (blank if < 5)"
+cube.csv,bev,"Beviljade ansökningar, första ämne","Granted applications, first-subject count"
+cube.csv,nf,"Beslutade ansökningar, fraktionerad räkning (summa av 1/n)","Decided applications, fractional count (sum of 1/n)"
+cube.csv,bevf,"Beviljade ansökningar, fraktionerad räkning","Granted applications, fractional count"
+cube.csv,msek,"Beviljade miljoner kronor (hela perioden), vikter efter första ämne","Granted SEK millions (whole grant period), first-subject weights"
+cube.csv,msekf,"Beviljade miljoner kronor, fraktionerade vikter","Granted SEK millions, fractional weights"
+cube.csv,(file),Aggregerad kub: varje kombination av finansiär × år × lärosäte × kön × område × grupp ('*' = alla). Celler med < 5 ansökningar borttagna.,Aggregate cube: every combination of funder × year × university × sex × area × group ('*' = all). Cells with < 5 applications removed.
+funds.csv,larosate,Mottagande lärosäte,Receiving university
+funds.csv,finansiar,"Finansiär: VR, FORTE, FORMAS eller VINNOVA ('*' = alla)","Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all)"
+funds.csv,ar,Ansökans beslutsår (senaste datum i beslut[]); '*' = alla år,Decision year of the application (latest date in beslut[]); '*' = all years
+funds.csv,bidrag,Antal bidrag,Number of grants
+funds.csv,msek,"Beviljat belopp, miljoner kronor, löpande priser, hela bidragsperioden","Granted amount, SEK millions, current prices, whole grant period"
+funds.csv,(file),"Beviljade miljoner kronor per mottagande lärosäte, finansiär och beslutsår (celler med < 5 bidrag tomma).","Granted SEK millions per receiving university, funder and decision year (cells with < 5 grants blank)."
+funds_time.csv,finansiar,"Finansiär: VR, FORTE, FORMAS eller VINNOVA ('*' = alla)","Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all)"
+funds_time.csv,ar,Ansökans beslutsår (senaste datum i beslut[]); '*' = alla år,Decision year of the application (latest date in beslut[]); '*' = all years
+funds_time.csv,matt,"Mått: committed (per beslutsår), paid (per utbetalningsår), median_grant (typiskt bidrag), median_grant_year (per bidragsår)","Measure: committed (per decision year), paid (per payment year), median_grant, median_grant_year (per year of funding)"
+funds_time.csv,n,Antal bidrag bakom värdet,Number of grants behind the value
+funds_time.csv,lopande,"Miljoner kronor, löpande priser","SEK millions, current prices"
+funds_time.csv,fast,"Miljoner kronor, fast pris 2025 (KPI)","SEK millions, fixed 2025 prices (CPI)"
+funds_time.csv,(file),"Medel över tid per finansiär och år, per mått.","Funds over time per funder and year, by measure."
+grant_types.csv,finansiar,"Finansiär: VR, FORTE, FORMAS eller VINNOVA ('*' = alla)","Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all)"
+grant_types.csv,ar,Ansökans beslutsår (senaste datum i beslut[]); '*' = alla år,Decision year of the application (latest date in beslut[]); '*' = all years
+grant_types.csv,kon,"Huvudsökandes kön: K = kvinna, M = man, _unknown = okänt, '*' = alla","Main applicant's sex: K = woman, M = man, _unknown, '*' = all"
+grant_types.csv,bidragstyp,"Bidragstyp: projekt_oppen, projekt_riktad, karriar_postdok, karriar_tidig, karriar_mellan, karriar_senior, miljo, samverkan, innovation, infrastruktur, kommunikation, vinnova (se config/bidragsform_kategori.csv)","Grant type: projekt_oppen, projekt_riktad, karriar_postdok, karriar_tidig, karriar_mellan, karriar_senior, miljo, samverkan, innovation, infrastruktur, kommunikation, vinnova (see config/bidragsform_kategori.csv)"
+grant_types.csv,n,Beslutade ansökningar,Decided applications
+grant_types.csv,bev,Beviljade ansökningar,Granted applications
+grant_types.csv,msek,"Beviljat belopp, miljoner kronor, löpande priser, hela bidragsperioden","Granted amount, SEK millions, current prices, whole grant period"
+grant_types.csv,median_msek,"Median beviljat belopp, miljoner kronor (tom om < 5 bidrag)","Median granted amount, SEK millions (blank if < 5 grants)"
+grant_types.csv,(file),Ansökningar per finansiär × år × kön × bidragstyp ('*' = alla); celler < 5 borttagna.,Applications per funder × year × sex × grant type ('*' = all); cells < 5 removed.
+interdisciplinarity.csv,finansiar,"Finansiär: VR, FORTE, FORMAS eller VINNOVA ('*' = alla)","Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all)"
+interdisciplinarity.csv,ar,Ansökans beslutsår (senaste datum i beslut[]); '*' = alla år,Decision year of the application (latest date in beslut[]); '*' = all years
+interdisciplinarity.csv,typ,"Bredd: one (ett ämne), subjects (samma grupp), groups (samma område), areas (flera områden)","Breadth: one, subjects (same group), groups (same area), areas (several areas)"
+interdisciplinarity.csv,n,Beslutade ansökningar,Decided applications
+interdisciplinarity.csv,bev,Beviljade ansökningar,Granted applications
+interdisciplinarity.csv,(file),Ansökningar per finansiär × år × ämnesbredd ('*' = alla).,Applications per funder × year × breadth of subjects ('*' = all).
+calls.csv,finansiar,"Finansiär: VR, FORTE, FORMAS eller VINNOVA ('*' = alla)","Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all)"
+calls.csv,ar,Ansökans beslutsår (senaste datum i beslut[]); '*' = alla år,Decision year of the application (latest date in beslut[]); '*' = all years
+calls.csv,utlysning,Utlysningens titel enligt finansiären (blanksteg normaliserade),Call title as given by the funder (whitespace normalised)
+calls.csv,bidragstyp,"Bidragstyp: projekt_oppen, projekt_riktad, karriar_postdok, karriar_tidig, karriar_mellan, karriar_senior, miljo, samverkan, innovation, infrastruktur, kommunikation, vinnova (se config/bidragsform_kategori.csv)","Grant type: projekt_oppen, projekt_riktad, karriar_postdok, karriar_tidig, karriar_mellan, karriar_senior, miljo, samverkan, innovation, infrastruktur, kommunikation, vinnova (see config/bidragsform_kategori.csv)"
+calls.csv,beslutade,Beslutade ansökningar (beviljade + avslagna),Decided applications (granted + rejected)
+calls.csv,beviljade,Beviljade ansökningar,Granted applications
+calls.csv,msek,"Beviljat belopp, miljoner kronor, löpande priser, hela bidragsperioden","Granted amount, SEK millions, current prices, whole grant period"
+calls.csv,(file),Varje utlysning och beslutsår med minst 5 beslutade ansökningar.,Every call title and decision year with ≥ 5 decided applications.
+sex_or.csv,finansiar,"Finansiär: VR, FORTE, FORMAS eller VINNOVA ('*' = alla)","Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all)"
+sex_or.csv,omrade,Forskningsområdets kod; '*' = alla,Research area code; '*' = all areas
+sex_or.csv,metod,"crude (okorrigerad), within_call (Mantel–Haenszel: utlysning × år × bidragsform) eller adjusted (logistisk regression)","crude, within_call (Mantel–Haenszel: call × year × grant form) or adjusted (logistic regression)"
+sex_or.csv,or,Oddskvot; > 1 gynnar kvinnor,Odds ratio; > 1 favours women
+sex_or.csv,lag,Nedre 95 % KI,Lower 95 % CI
+sex_or.csv,hog,Övre 95 % KI,Upper 95 % CI
+sex_or.csv,p,Tvåsidigt p-värde,Two-sided p-value
+sex_or.csv,n,Beslutade ansökningar,Decided applications
+sex_or.csv,(file),Oddskvoter kvinnor mot män per finansiär (område '*' = totalt) och forskningsområde.,Odds ratios women vs men per funder ('*' area = overall) and research area.
+labels.csv,kod,SSIF-kod (1 eller 3 siffror),SSIF code (1 or 3 digits)
+labels.csv,niva,"1 = område, 3 = grupp","1 = area, 3 = group"
+labels.csv,sv,Svenskt namn (SCB),Swedish name (Statistics Sweden)
+labels.csv,en,Engelskt namn (projektets översättning),English name (project translation)
+labels.csv,(file),Namn på SSIF 2025-områden och ämnesgrupper.,Names of SSIF 2025 research areas and subject groups.

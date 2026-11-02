@@ -15,7 +15,9 @@ The main contribution is the **grant rate per research area** (SSIF, the Swedish
 
 All data come from the open APIs of GDP (*Gemensamma dataprojektet*, a shared open data standard used by the four funders, version 2.0). Specification: <https://github.com/Gemensamma-data-projektet-GDP/Dokumentation>. You need your own free API keys from <https://gdphub.se>.
 
-**The row-level data are never published.** This repository contains code, documentation and aggregated results. Anyone can recreate the database with their own keys; see [docs/reproduce.md](docs/reproduce.md). The method is described in [docs/method.md](docs/method.md).
+**The row-level data are never published.** This repository contains code, documentation and aggregated results. Anyone can recreate the database with their own keys; see [docs/reproduce.md](docs/reproduce.md). The method is described in [docs/method.md](docs/method.md); every technical step needed to replicate the results is in [docs/technical.md](docs/technical.md), and the metadata for every variable in [docs/codebook.md](docs/codebook.md).
+
+To rerun everything: `pip install -r requirements.txt`, put your keys in `../anslag-privat/.env`, then `./run_all.sh`.
 
 ## Privacy rules
 
@@ -35,7 +37,9 @@ All removal happens in memory, before anything is written to disk. `src/03_kontr
 | 1b | `src/01b_rakna_status.py` | exact counts per funder, year and status (`checks/antal_per_status.csv`) |
 | 2 | `src/02_bygg_databas.py` | DuckDB database `../anslag-privat/db/anslag.duckdb` |
 | 3 | `src/03_kontroller.py` | checks (counts only) |
-| 4 | `src/04_analys.py` | `results/*.csv`, `results/figures/*.png` |
+| 4 | `src/04_analys.py`, `src/04b_konsskillnader.py`, `src/04c_belopp_och_typer.py` | `results/*.csv`, `results/figures/*.png` |
+| 5 | `src/05_exportera.py` | aggregated files for the dashboard, `results/dashboard/` |
+| 6 | `src/06_kodbok.py` | `docs/codebook.md`, `results/dashboard/codebook.csv` |
 
 ## Known limitations
 

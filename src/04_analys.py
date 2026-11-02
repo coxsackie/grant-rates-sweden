@@ -139,7 +139,7 @@ def figurer_stickprov(con):
         FROM ansokan a LEFT JOIN amne m ON m.ansokan_id = a.ansokan_id AND m.ordning = 1
         GROUP BY 1, 2""").df()
     df = med_ci(df)
-    dolj_sma(df).to_csv(RES / f"{pre}grant_rate_ssif1_first_subject.csv", index=False)
+    dolj_sma(df).sort_values(["finansiar", "omrade"]).to_csv(RES / f"{pre}grant_rate_ssif1_first_subject.csv", index=False)
     omraden = ["Naturvetenskap", "Teknik", "Medicin och hälsovetenskap", "Lantbruksvetenskap och veterinärmedicin",
                "Samhällsvetenskap", "Humaniora och konst", "Missing"]
     eng = {"Naturvetenskap": "Natural sciences", "Teknik": "Engineering and technology",
@@ -200,7 +200,7 @@ def figurer_stickprov(con):
                count(*) FILTER (status = 'Beviljad') AS beviljade
         FROM ansokan WHERE sokande_kon IS NOT NULL GROUP BY 1, 2""").df()
     df = med_ci(df)
-    dolj_sma(df).to_csv(RES / f"{pre}grant_rate_gender.csv", index=False)
+    dolj_sma(df).sort_values(["finansiar", "kon"]).to_csv(RES / f"{pre}grant_rate_gender.csv", index=False)
     fig, axs = plt.subplots(1, 2, figsize=(9, 3.8), gridspec_kw={"width_ratios": [1, 1.2]})
     ax = axs[0]
     andel = df.pivot(index="finansiar", columns="kon", values="ansokningar").reindex(FINANSIARER)
@@ -244,7 +244,7 @@ def figurer_stickprov(con):
         GROUP BY 1, 2""").df()
     tot = con.execute("SELECT finansiar, count(*) n FROM ansokan GROUP BY 1").df().set_index("finansiar").n
     df["andel"] = df.apply(lambda r: r.ansokningar / tot[r.finansiar] * 100, axis=1)
-    df[df.ansokningar >= MIN_N].to_csv(RES / f"{pre}applicant_universities.csv", index=False)
+    df[df.ansokningar >= MIN_N].sort_values(["finansiar", "namn"]).to_csv(RES / f"{pre}applicant_universities.csv", index=False)
     topp = df.groupby("namn").ansokningar.sum().sort_values(ascending=False).head(12).index
     fig, ax = plt.subplots(figsize=(8, 5.2))
     for i, fin in enumerate(FINANSIARER):

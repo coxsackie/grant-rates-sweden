@@ -65,7 +65,7 @@ def main():
     kub.loc[kub.nf < MIN_N, ["nf", "bevf", "msekf"]] = None
     for c in ("n", "bev"):
         kub[c] = kub[c].astype("Int64")
-    kub.to_csv(UT / "cube.csv", index=False)
+    kub.sort_values(["finansiar", "ar", "larosate", "kon", "omrade", "grupp"]).to_csv(UT / "cube.csv", index=False)
     print(f"cube.csv: {len(kub):,} rows ({fore - len(kub):,} cells under {MIN_N} dropped), "
           f"{(UT / 'cube.csv').stat().st_size / 1e6:.1f} MB")
 
@@ -146,7 +146,7 @@ def exportera_tillagg(res):
         GROUP BY CUBE (finansiar, beslutsar, CASE sokande_kon WHEN 'Kvinna' THEN 'K' WHEN 'Man' THEN 'M' ELSE '_unknown' END, bidragstyp)
         HAVING count(*) >= 5""").df()
     typer.loc[typer.bev < 5, "median_msek"] = None
-    typer.to_csv(UT / "grant_types.csv", index=False)
+    typer.sort_values(["finansiar", "ar", "kon", "bidragstyp"]).to_csv(UT / "grant_types.csv", index=False)
 
     tvar = con.execute("""
         WITH a AS (
@@ -159,7 +159,7 @@ def exportera_tillagg(res):
         SELECT coalesce(finansiar, '*') AS finansiar, coalesce(beslutsar::VARCHAR, '*') AS ar, typ,
                count(*) AS n, sum(bev) AS bev
         FROM a GROUP BY CUBE (finansiar, beslutsar), typ HAVING count(*) >= 5""").df()
-    tvar.to_csv(UT / "interdisciplinarity.csv", index=False)
+    tvar.sort_values(["finansiar", "ar", "typ"]).to_csv(UT / "interdisciplinarity.csv", index=False)
     con.close()
 
     calls = pd.read_csv(res / "calls.csv")

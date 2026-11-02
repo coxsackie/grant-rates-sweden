@@ -309,7 +309,7 @@ def konkurrens(con):
         FROM ansokan WHERE status IN ('Beviljad', 'Avslagen') GROUP BY 1, 2, 3""").df()
     df["beviljandegrad"] = df.beviljade / df.beslutade
     df["sokande_per_bidrag"] = df.beslutade / df.beviljade.replace(0, np.nan)
-    pub = df[df.beslutade >= A.MIN_N].sort_values(["finansiar", "ar", "beslutade"], ascending=[True, True, False])
+    pub = df[df.beslutade >= A.MIN_N].sort_values(["finansiar", "ar", "beslutade", "utlysning"], ascending=[True, True, False, True])
     pub.round(4).to_csv(A.RES / "calls.csv", index=False)
 
     # Share of applications that go to calls with low grant rates

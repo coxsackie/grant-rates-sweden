@@ -63,3 +63,10 @@
 ## 0.9 – 2026-11-02
 
 - Method text clarified, in the dashboard (both languages) and in a new `docs/method.md`: how subject groups and research areas follow from the SSIF code, how SSIF 2011 codes are translated, the two counting methods with a worked example, and the four classes of subject breadth.
+
+## 1.0 – 2026-11-02
+
+- Replication package: `requirements.txt` with pinned package versions, `run_all.sh` that runs the whole chain (with `--no-fetch` to rebuild from existing raw files), `docs/technical.md` with every technical step, rule and statistical method, and `src/06_kodbok.py` that generates `docs/codebook.md` (all database tables and published files, with types and fill rates) and stops if any column lacks a description.
+- Result files are now written in a fixed row order, so two runs on the same raw files give byte-identical files. A full rerun without fetching reproduced every result value.
+- The privacy check now also covers files in `results/dashboard/`.
+- Dashboard: new tab Technical method, with the chain, the fetching rules, derived variables, statistics and the codebook of the page's data files in Swedish and English.
