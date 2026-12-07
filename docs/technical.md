@@ -28,6 +28,7 @@ python3 -m venv .venv
 | 1b | `src/01b_rakna_status.py` | GDP APIs (counts only) | `checks/antal_per_status.csv` |
 | 2 | `src/02_bygg_databas.py` | `raw/`, `config/` | `db/anslag.duckdb` |
 | 3 | `src/03_kontroller.py` | database, `raw/`, `results/` | printed report; exit code 1 on failure |
+| 3c | `src/03c_andringar_per_ar.py` | the two latest raw fetches | `checks/andringar/*.csv`: changed fields per funder and decision year (counts only) |
 | 3b | `src/03b_jamfor_versioner.py` | database, `checks/versioner/` | snapshot per funder and year; report of changes since the previous fetch; exit code 1 if older years changed more than 1 % |
 | 4 | `src/04_analys.py` | database, `checks/antal_per_status.csv` | `results/*.csv`, figures 01–06, 09–10 |
 | 4b | `src/04b_konsskillnader.py` | database | sex-difference tables, figures 07–08 |
@@ -37,7 +38,7 @@ python3 -m venv .venv
 | – | `web/bygg_testsida.py` | `web/page/`, `results/dashboard/` | `web/build/test.html`, a local test page of the dashboard |
 | 9 | `src/09_rensa_radata.py --ta-bort` | `raw/` | removes full fetches older than the two latest |
 
-**Reproducibility.** The analyses are deterministic given the raw files. The APIs change as funders add decisions and correct records, so a new fetch can give slightly different numbers; the raw files carry their fetch date in the name, and `checks/korning_log.csv` records the API's own count and the Git commit for every fetched period. The results in this repository were fetched on **2 November 2026**. `ansokan_id` is a random UUID and differs between builds; nothing depends on it except joins.
+**Reproducibility.** The analyses are deterministic given the raw files. The APIs change as funders add decisions and correct records, so a new fetch can give slightly different numbers; the raw files carry their fetch date in the name, and `checks/korning_log.csv` records the API's own count and the Git commit for every fetched period. The results in this repository were fetched on **7 December 2026**. `ansokan_id` is a random UUID and differs between builds; nothing depends on it except joins.
 
 ## 2. Data source: the GDP APIs (version 2.0)
 

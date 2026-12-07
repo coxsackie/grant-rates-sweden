@@ -54,4 +54,4 @@ All removal happens in memory, before anything is written to disk. `src/03_kontr
 
 ## Status
 
-Version 1.3: all 140,175 applications with a decision 2016 to October 2026 fetched and checked, with a bilingual dashboard in six tabs (Overview, Grant rates, The money, Competition, University, About the data). See [CHANGELOG.md](CHANGELOG.md).
+Version 1.4: all 142,823 applications with a decision from 2016 to 7 December 2026 (fetched 7 December 2026) checked, with a bilingual dashboard in six tabs (Overview, Grant rates, The money, Competition, University, About the data). See [CHANGELOG.md](CHANGELOG.md).

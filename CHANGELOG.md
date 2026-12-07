@@ -110,3 +110,10 @@ Dashboard rebuilt in six tabs instead of eleven, so each question is answered in
 - `funds_time.csv` now also holds the price index (`matt = 'kpi'`), used for the inflation chart.
 - The page is published as separate files (style sheet and eight scripts) because it outgrew the size limit for one file.
 - 8 new tests: the Byar interval against exact Poisson limits, internal consistency of `university_expected.csv`, and an independent recomputation of expected grants for one university. 74 tests pass.
+
+## 1.4 – 2026-12-07
+
+- **New data:** fetched again on 7 December 2026. 142,823 decided applications (+2,648 since 2 November, all decided in 2026: VR +1,386, Vinnova +922, Formas +195, Forte +149). Older years are unchanged in count, apart from 1–2 removed applications at VR and Formas.
+- **Regular updates:** the dashboard's dates, years and shares now come from `results/dashboard/meta.csv`, so an update needs no hand edits. `src/03b_jamfor_versioner.py` compares each fetch with the previous one per funder and year and warns if older years change. `src/03c_andringar_per_ar.py` counts which fields changed, per decision year, to decide how far back a quick update must go. `src/09_rensa_radata.py` keeps the two latest fetches. See "Regular updates" in `docs/reproduce.md`.
+- The dashboard's source is now in `web/page/`, with a local test page (`web/bygg_testsida.py`). An anonymous visitor counter (GoatCounter, no cookies) is prepared in `web/goatcounter.html` for the standalone GitHub version.
+- **Found:** Vinnova returns the research subjects of an application in a different order from one fetch to the next (13,005 of 18,402 Vinnova applications with several subjects changed order between 2 November and 7 December; at the other funders 31 in all). For Vinnova the "first subject" is therefore not the applicant's first choice. Fractional counts are not affected.

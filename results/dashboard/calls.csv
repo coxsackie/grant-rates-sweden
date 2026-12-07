@@ -137,7 +137,7 @@ FORMAS,2022,Årliga öppna utlysningen 2021,karriar_tidig,9,9,32.9
 FORMAS,2022,Joint Call FACCE-SuSCrops: Agrobiodiversity 2022,projekt_riktad,8,2,
 FORMAS,2022,Smart Built Environment Strategiska projekt 2022,innovation,6,6,
 FORMAS,2022,Tandem Forest Values 2022,projekt_riktad,6,6,15.0
-FORMAS,2023,Årliga öppna utlysningen 2023 ,projekt_oppen,1246,182,604.9
+FORMAS,2023,Årliga öppna utlysningen 2023 ,projekt_oppen,1245,181,600.9
 FORMAS,2023,"Extremväder: effekter, åtgärder och lösningar för ett långsiktigt, hållbart och resilient samhälle 2023",projekt_riktad,167,14,83.8
 FORMAS,2023,Hållbar klimatomställning i en föränderlig värld 2023,projekt_riktad,115,12,118.7
 FORMAS,2023,Formas kommunikationsutlysning 2022,kommunikation,101,11,
@@ -202,10 +202,13 @@ FORMAS,2026,"Utforska – nytänkande forskning för miljö, areella näringar o
 FORMAS,2026,Karriärstöd för forskare tidigt i karriären 2026,karriar_mellan,660,56,318.1
 FORMAS,2026,Kunskapsöversikter för klimatomställning,projekt_riktad,177,23,88.3
 FORMAS,2026,"Klimatförändringarnas påverkan på hälsa i Sverige – risker, sårbarheter, möjligheter och synergier",projekt_riktad,97,12,103.4
+FORMAS,2026,Företagsnära forskning för samhällsnyttig omställning i livsmedelssektorn,projekt_riktad,70,11,
 FORMAS,2026,Trygga rum 2025,innovation,67,13,
+FORMAS,2026,"Skogen och människan: Mot en mer robust kunskapsgrund om hälsa, välbefinnande och enskilda skogsägare 2026",projekt_riktad,58,9,80.4
 FORMAS,2026,Idéutveckling – framtidens forskning för djurens skydd och välbefinnande 2026,innovation,57,12,34.2
 FORMAS,2026,Impact Innovation: Geografiska omställningslabb - Innovationsprojekt,innovation,57,32,
 FORMAS,2026,Blå transformation - kust och hav 2025,innovation,53,8,
+FORMAS,2026,"Biodiversa+: Restoration of ecosystem functioning, integrity and connectivity (BiodivConnect) 2026",projekt_riktad,45,19,59.3
 FORMAS,2026,Vägval för klimatomställning,miljo,41,6,
 FORMAS,2026,Biosociety Idéprövning 2026,innovation,38,25,
 FORMAS,2026,Robust och resilient infrastruktur och bebyggelse,miljo,37,3,
@@ -213,6 +216,9 @@ FORMAS,2026,Samverkansdriven innovation för framtidens livsmedel 2025,innovatio
 FORMAS,2026,Biosociety - Fossilfri och resilient biobaserad produktion​,innovation,25,16,
 FORMAS,2026,Impact Innovation: Policylabb inom Water Wise Societies 2025 för Hållbart vatten för alla,innovation,23,7,
 FORMAS,2026,Alm och ask – naturrestaurering med motståndskraftiga träd 2026,projekt_riktad,9,3,
+FORMAS,2026,DUT: Utlysning 2025,innovation,9,9,
+FORMAS,2026,SBEP JTC 2025: Hållbar blå ekonomi,projekt_riktad,8,4,
+FORMAS,2026,Smart Built Environment Strategiska projekt 2026,innovation,5,5,
 FORTE,2016,Programbidrag inom strategiska forskningsområden 2016,miljo,103,23,428.5
 FORTE,2016,Internationella bidrag 2016,samverkan,53,17,3.8
 FORTE,2016,Arbetsmiljö i kvinnodominerade sektorer 2016,projekt_riktad,41,10,38.8
@@ -320,13 +326,16 @@ FORTE,2025,Allvarliga psykiska sjukdomar 2025,miljo,7,3,
 FORTE,2025,Internationell utlysning för forskningsprojekt inom JPND 2025,projekt_riktad,7,2,
 FORTE,2025,Återgång i arbete 2025,miljo,7,3,
 FORTE,2025,Vård och omsorg för personer med demenssjukdom 2025,miljo,6,2,
-FORTE,2026,Projektbidrag 2026,projekt_oppen,1096,71,345.0
-FORTE,2026,Etableringsbidrag 2026,karriar_tidig,324,29,104.0
-FORTE,2026,Samverkan i praktiken för psykisk hälsa 2026,projekt_riktad,205,30,148.6
+FORTE,2026,Projektbidrag 2026,projekt_oppen,1096,71,344.6
+FORTE,2026,Etableringsbidrag 2026,karriar_tidig,324,29,104.2
+FORTE,2026,Samverkan i praktiken för psykisk hälsa 2026,projekt_riktad,208,30,148.7
 FORTE,2026,Tillämpad välfärdsforskning - hållbar socialtjänst 2026 ,projekt_riktad,161,26,105.7
+FORTE,2026,Fritidens verksamheter och miljöer - barns uppväxtvillkor och hälsoutveckling 2026,projekt_riktad,113,21,103.3
 FORTE,2026,Konferensbidrag 2026,samverkan,74,22,6.2
 FORTE,2026,Gästforskarbidrag USA 2026,samverkan,24,7,10.7
 FORTE,2026,Nyttiggörande av arbetslivsforskning 2026,innovation,20,7,7.5
+FORTE,2026,Framtidens vårdsystem 2026,projekt_riktad,19,6,22.4
+FORTE,2026,Hjärnhälsa 2026,projekt_riktad,17,6,22.5
 VINNOVA,2016,Nivå 1 - Innovationsprojekt i företag våren 2016,vinnova,374,58,26.7
 VINNOVA,2016,Utmaningsdriven innovation - Steg 1 Initiering 2016 (vår),vinnova,168,36,17.3
 VINNOVA,2016,Nivå 2 - Innovationsprojekt i företag våren 2016,vinnova,156,26,36.7
@@ -340,7 +349,7 @@ VINNOVA,2016,Medtech4Health: Innovatörer i vård och omsorg 2016,vinnova,64,6,4
 VINNOVA,2016,Biologiska läkemedel 2016,vinnova,49,11,45.2
 VINNOVA,2016,FRÖN Utveckling våren 2016,vinnova,49,11,14.2
 VINNOVA,2016,Resebidrag EUREKA och Eurostars 2016-2017,vinnova,49,39,0.3
-VINNOVA,2016,FRÖN Planering våren 2016,vinnova,45,8,2.5
+VINNOVA,2016,FRÖN Planering våren 2016,vinnova,45,8,2.9
 VINNOVA,2016,Förstudier inför innovationsprojekt inom BioInnovation - 2016,vinnova,44,30,0.9
 VINNOVA,2016,Klimatsmart protein - 2016,vinnova,43,15,6.9
 VINNOVA,2016,Innovationer för ett hållbart samhälle: miljö och transport 2016 - fullskalig ansökan,vinnova,41,19,69.7
@@ -355,7 +364,7 @@ VINNOVA,2016,Medtech4Health: Klinisk verifiering av nya medicintekniska produkte
 VINNOVA,2016,Inkubationsstöd - Verifiering Erfarenhetsutbyte höst 2016,vinnova,34,8,2.4
 VINNOVA,2016,"Spjutspetsprojekt för framtidens digitaliserade industri, planeringsprojekt",vinnova,34,13,6.4
 VINNOVA,2016,Innovate Passion Ansökningsomgång 1,vinnova,33,13,3.9
-VINNOVA,2016,Utmaningsdriven innovation - Steg 2 Samverkansprojekt 2016 (vår),vinnova,33,9,76.7
+VINNOVA,2016,Utmaningsdriven innovation - Steg 2 Samverkansprojekt 2016 (vår),vinnova,33,9,76.8
 VINNOVA,2016,Bygginnovationen 2016-2018 - utlysning,vinnova,32,25,4.4
 VINNOVA,2016,Inkubationsstöd - Verifiering Erfarenhetsutbyte 2016,vinnova,30,21,5.8
 VINNOVA,2016,Kompetenscentrum 2017- Riktad utlysning,vinnova,29,5,175.0
@@ -370,7 +379,7 @@ VINNOVA,2016,Nationell individrörlighet för innovation 2016 3,vinnova,25,9,2.0
 VINNOVA,2016,VINNMER Marie Curie Incoming 2016-03-16,vinnova,25,12,17.4
 VINNOVA,2016,Strategiska innovationsprogrammet InfraSweden2030 - Tillståndsbedömning och underhåll av transportinfrastrukturen,vinnova,24,12,12.6
 VINNOVA,2016,Strategiska innovationsprogrammet Produktion2030 Våren 2016,vinnova,24,8,32.0
-VINNOVA,2016,Utmaningsdriven innovation - Steg 2 Samverkansprojekt 2016 (höst),vinnova,22,7,58.8
+VINNOVA,2016,Utmaningsdriven innovation - Steg 2 Samverkansprojekt 2016 (höst),vinnova,22,7,59.6
 VINNOVA,2016,Verklighetslabb Pilot,vinnova,22,22,6.2
 VINNOVA,2016,"SIP IoT - Utlysning 4 Våren 2016, IoT för innovativ samhällsutveckling",vinnova,21,8,10.6
 VINNOVA,2016,Strategiska innovationsprogrammet för Lättvikt - ht 2016,vinnova,21,7,18.1
@@ -489,7 +498,7 @@ VINNOVA,2017,Materialbaserad konkurrenskraft våren 2017,vinnova,25,11,18.5
 VINNOVA,2017,"Spjutspetsprojekt för framtidens digitaliserade industri, spjutspetsprojekt",vinnova,25,6,22.2
 VINNOVA,2017,Öppen Innovation i industrin 2017,vinnova,25,5,9.7
 VINNOVA,2017,Datadrivna labb 2017,vinnova,24,5,6.9
-VINNOVA,2017,FRÖN fortsättning,vinnova,22,15,12.8
+VINNOVA,2017,FRÖN fortsättning,vinnova,22,15,13.1
 VINNOVA,2017,Tematiska insatser 2017,vinnova,22,22,70.9
 VINNOVA,2017,Utmaningsdriven innovation - Steg 2 Samverkansprojekt 2017 (höst),vinnova,22,8,58.1
 VINNOVA,2017,FFI - Hållbar produktion - 20161213,vinnova,20,6,25.1
@@ -543,7 +552,7 @@ VINNOVA,2017,"Elektronik, mjukvara och kommunikation - FFI - 2017-06-13",vinnova
 VINNOVA,2017,"FFI - Elektronik, mjukvara och kommunikation 20161213",vinnova,7,6,33.1
 VINNOVA,2017,Innovair/SMF - 2017,vinnova,7,6,1.3
 VINNOVA,2017,SIP-IoT Internet of Things våren 2017,vinnova,7,4,
-VINNOVA,2017,Strategiska innovationsprogrammet Drive Sweden - Egna satsningar 2017,vinnova,7,7,17.5
+VINNOVA,2017,Strategiska innovationsprogrammet Drive Sweden - Egna satsningar 2017,vinnova,7,7,17.9
 VINNOVA,2017,Strategiska innovationsprogrammet Produktion2030 Våren 2017:1,vinnova,7,2,
 VINNOVA,2017,Särskild medfinansiering till kollektivtrafikens arbete med nya biljettprodukter anpassat för Kombinerad Mobilitet som tjänst - 2017,vinnova,7,7,10.5
 VINNOVA,2017,Trafiksäkerhet och automatiserade fordon - FFI - 2017-06-13,vinnova,7,5,22.9
@@ -607,7 +616,7 @@ VINNOVA,2018,Individrörlighet för innovation och samhällsnytta 2018:2,vinnova
 VINNOVA,2018,SIP PiiA Sommaren 2018 - Genomförbarhetsstudier,vinnova,25,11,4.4
 VINNOVA,2018,Smartare Elektroniksystem. Genomförbarhetsstudier 2018,vinnova,25,9,2.8
 VINNOVA,2018,Innovationsprojekt för digitalisering av svensk processindustri,vinnova,24,7,23.8
-VINNOVA,2018,Materialbaserad konkurrenskraft våren 2018,vinnova,24,13,18.7
+VINNOVA,2018,Materialbaserad konkurrenskraft våren 2018,vinnova,24,13,19.2
 VINNOVA,2018,Internet of Things för innovativ samhällsutveckling 2018,vinnova,22,9,69.2
 VINNOVA,2018,Metalliska material: Industrialisering av additiv tillverkning för metalliska material - hösten 2017,vinnova,22,9,41.1
 VINNOVA,2018,Resurs- och kostnadseffektiv metallindustri,vinnova,22,7,25.6
@@ -688,7 +697,7 @@ VINNOVA,2019,Resebidrag 2019,vinnova,141,134,2.6
 VINNOVA,2019,Swelife och Medtech4Health - Samverkansprojekt för bättre hälsa våren 2019,vinnova,122,16,36.8
 VINNOVA,2019,Innovationer för ett hållbart samhälle (IHS) - för en klimatneutral framtid,vinnova,118,15,75.3
 VINNOVA,2019,Starta er AI-resa!,vinnova,118,31,14.8
-VINNOVA,2019,Innovativa Startups steg 2 - våren 2019,vinnova,99,30,25.9
+VINNOVA,2019,Innovativa Startups steg 2 - våren 2019,vinnova,99,30,26.1
 VINNOVA,2019,Innovationer för ökad jämställdhet och jämlikhet - Förberedelseprojekt,vinnova,91,18,6.8
 VINNOVA,2019,Banbrytande idéer inom industriell utveckling - Hållbar industri,vinnova,89,21,10.2
 VINNOVA,2019,Ökad resurseffektivitet genom cirkulär ekonomi,vinnova,68,19,8.2
@@ -796,7 +805,7 @@ VINNOVA,2020,Innovationsprojekt i små och medelstora företag - hösten 2019,vi
 VINNOVA,2020,Civic tech: Digitala tjänster för stärkt förtroende mellan medborgare och offentlig sektor,vinnova,148,14,23.6
 VINNOVA,2020,Medtech4Health: Kompetensförstärkning i småföretag - 2020,vinnova,141,21,3.7
 VINNOVA,2020,Swelife och Medtech4Health - Samverkansprojekt för bättre hälsa hösten 2019,vinnova,130,15,31.9
-VINNOVA,2020,Innovativa Startups steg 2 våren 2020,vinnova,115,35,31.1
+VINNOVA,2020,Innovativa Startups steg 2 våren 2020,vinnova,115,35,31.2
 VINNOVA,2020,Innovativa Startups steg 2 hösten 2020,vinnova,84,25,22.4
 VINNOVA,2020,Testbäddar för samhällets utmaningar - förberedelseprojekt 2020,vinnova,82,14,6.3
 VINNOVA,2020,AI i klimatets tjänst,vinnova,63,9,55.5
@@ -883,7 +892,7 @@ VINNOVA,2020,InfraSweden2030 - Enskilda projekt 2020,vinnova,5,5,1.2
 VINNOVA,2020,Vinter - en plattform för säker delning och användning av data om diabetes,vinnova,5,0,
 VINNOVA,2021,Innovativa Startups steg 1 våren 2021,vinnova,932,168,48.4
 VINNOVA,2021,Innovationsprojekt i små och medelstora företag 2020,vinnova,195,50,75.3
-VINNOVA,2021,Innovationsmiljöer inom precisionshälsa 2021,vinnova,140,9,263.1
+VINNOVA,2021,Innovationsmiljöer inom precisionshälsa 2021,vinnova,140,9,260.8
 VINNOVA,2021,Innovativa Startups steg 2 våren 2021,vinnova,139,35,31.1
 VINNOVA,2021,Civilsamhällets innovativa lösningar för ett hållbart samhälle,vinnova,125,20,34.9
 VINNOVA,2021,Omställning av en bransch eller ett samhällsfenomen i spåren av pandemin,vinnova,119,18,17.1
@@ -900,9 +909,9 @@ VINNOVA,2021,Leda och organisera för digital transformation - steg 1,vinnova,52
 VINNOVA,2021,Språngbräda till framtidens metalliska material - Steg 1,vinnova,51,15,9.9
 VINNOVA,2021,Framtidens attraktiva livsmiljöer - lärdomar från pandemin,vinnova,50,12,27.3
 VINNOVA,2021,Främja svenskt deltagande i Horisont Europa: planeringsprojekt inom Hållbar industri 2021,vinnova,48,23,9.5
-VINNOVA,2021,Ökad resurseffektivitet för en cirkulär industri,vinnova,47,18,68.7
+VINNOVA,2021,Ökad resurseffektivitet för en cirkulär industri,vinnova,47,18,70.2
 VINNOVA,2021,AI i klimatets tjänst - våren 2021,vinnova,45,8,47.1
-VINNOVA,2021,"Hållbarhets-, miljö- och klimatutmaningarna inom gruv- och metallindustrin",vinnova,44,16,22.1
+VINNOVA,2021,"Hållbarhets-, miljö- och klimatutmaningarna inom gruv- och metallindustrin",vinnova,44,16,22.0
 VINNOVA,2021,"SIP Produktion2030, utlysning 13",vinnova,44,8,33.6
 VINNOVA,2021,"Rörlighet för innovation, lärande och kunskapsutbyte 2021",vinnova,42,14,6.2
 VINNOVA,2021,Uppskalning för en hållbar industri,vinnova,42,13,76.8
@@ -925,10 +934,10 @@ VINNOVA,2021,"PiiA: Dataanalys i industriella värdekedjor, våren 2021",vinnova
 VINNOVA,2021,BioInnovation: Hypotesprövning steg 1 - Nyskapande projekt med högre risk,vinnova,24,12,5.3
 VINNOVA,2021,Cirkulär och klimatneutral industri - Från teori till praktik 2021,vinnova,24,10,9.9
 VINNOVA,2021,Trafiksäkerhet och automatiserade fordon - FFI -juni 2021,vinnova,24,9,18.0
-VINNOVA,2021,Utmaningsdriven innovation - Steg 2 Samverkansprojekt 2021 vår,vinnova,24,11,76.2
+VINNOVA,2021,Utmaningsdriven innovation - Steg 2 Samverkansprojekt 2021 vår,vinnova,24,11,76.5
 VINNOVA,2021,Metalliska material - Programövergripande utlysning 2021,vinnova,23,8,22.8
 VINNOVA,2021,"PiiA: Dataanalys i industriella värdekedjor, hösten 2020",vinnova,23,10,17.0
-VINNOVA,2021,Samarbete med Indien - företagsdrivna forsknings- och innovationsprojekt 2021,vinnova,22,6,11.5
+VINNOVA,2021,Samarbete med Indien - företagsdrivna forsknings- och innovationsprojekt 2021,vinnova,22,6,12.5
 VINNOVA,2021,Hållbar produktion - FFI - juni 2021,vinnova,21,9,34.5
 VINNOVA,2021,"SIP Produktion2030, utlysning 14",vinnova,21,10,42.5
 VINNOVA,2021,Klimatanpassning i den byggda miljön,vinnova,20,12,48.0
@@ -956,7 +965,7 @@ VINNOVA,2021,Riksmätplats FoU-projekt 2022,vinnova,14,5,6.3
 VINNOVA,2021,Bidrag till offentliga organisationer för att nyttja coworking och hybridarbete,vinnova,13,8,2.3
 VINNOVA,2021,Erbjudande att förmedla innovationscheckar till små och medelstora företag,vinnova,13,2,
 VINNOVA,2021,Affärsutvecklingsprogram för Startups och Scalers 2020-2021,vinnova,12,12,1.0
-VINNOVA,2021,"Elektronik, mjukvara och kommunikation - FFI - december 2020",vinnova,12,8,36.5
+VINNOVA,2021,"Elektronik, mjukvara och kommunikation - FFI - december 2020",vinnova,12,8,36.6
 VINNOVA,2021,Individrörlighet för tillämpad AI-forskning 2.0,vinnova,12,7,2.1
 VINNOVA,2021,Innovair/SMF våren 2021,vinnova,12,5,1.7
 VINNOVA,2021,"Strategiska innovationsprogrammet Drive Sweden: Innovationer för hållbar, säker och tillgänglig mobilitet för människor och gods.",vinnova,12,6,9.7
@@ -974,7 +983,7 @@ VINNOVA,2021,Enskilda projekt inom precisionshälsa 2021,vinnova,8,7,30.1
 VINNOVA,2021,Europeiska AI-projekt inom hälsa i samarbete med Indien,vinnova,8,2,
 VINNOVA,2021,Forest Value - Joint Call 2021,vinnova,8,8,29.4
 VINNOVA,2021,MSCA EF Seal of Excellence IF-2020,vinnova,8,8,11.3
-VINNOVA,2021,Projekt samprog Kompetensförsörjning och livslångt lärande 2021,vinnova,8,8,53.8
+VINNOVA,2021,Projekt samprog Kompetensförsörjning och livslångt lärande 2021,vinnova,8,8,54.6
 VINNOVA,2021,SIO Grafen - Hinder och utmaningar för grafeninnovationer,vinnova,8,5,7.2
 VINNOVA,2021,SIP LIGHTer SMF 2021,vinnova,8,8,2.2
 VINNOVA,2021,Utvecklingsprojekt i inkubatorer 2021 till 2024,vinnova,8,4,
@@ -983,7 +992,7 @@ VINNOVA,2021,AO för enskilda projekt inom området Ekosystem för innovativa f�
 VINNOVA,2021,Hypotesprövning steg 2 inom BioInnovation - vår 2021,vinnova,6,2,
 VINNOVA,2021,Kompetenscentrum stöd till SMF 2021-2022 inom området Hållbar industri,vinnova,6,6,3.4
 VINNOVA,2021,MSCA EF Seal of Excellence IF-2019,vinnova,6,6,8.6
-VINNOVA,2021,ECSEL 2020,vinnova,5,5,73.0
+VINNOVA,2021,ECSEL 2020,vinnova,5,5,73.4
 VINNOVA,2021,Innovair/SMF hösten 2021,vinnova,5,4,
 VINNOVA,2021,Kompetensförsörjning - särskilda satsningar 2021,vinnova,5,5,19.1
 VINNOVA,2021,Regeringsuppdrag sammanhållen datainfrastruktur,vinnova,5,5,13.6
@@ -999,11 +1008,11 @@ VINNOVA,2022,Framtidsprototyper - Genomförande 2022,vinnova,73,11,9.8
 VINNOVA,2022,Avancerad och innovativ AI,vinnova,70,5,28.5
 VINNOVA,2022,Resurseffektiv och hållbar produktion inom gruv- och metallutvinnigsindustrin,vinnova,68,21,65.7
 VINNOVA,2022,Medtech4Health: Kompetensförstärkning i småföretag 2022,vinnova,64,20,3.7
-VINNOVA,2022,Swelife och Medtech4Health - Samverkansprojekt för bättre hälsa hösten 2021,vinnova,61,14,33.2
+VINNOVA,2022,Swelife och Medtech4Health - Samverkansprojekt för bättre hälsa hösten 2021,vinnova,61,14,33.8
 VINNOVA,2022,Civilsamhällets lösningar för klimatomställning,vinnova,49,17,23.0
 VINNOVA,2022,BioInnovation: Hypotesprövning steg 1 - Nyskapande projekt med högre risk,vinnova,45,28,11.7
 VINNOVA,2022,Förberedelseprojekt inför internationell ansökan inom hälsa och mat,vinnova,39,10,2.6
-VINNOVA,2022,Internationell samverkansutlysning inom ERA PerMed 2022: individanpassad prevention,vinnova,38,10,29.4
+VINNOVA,2022,Internationell samverkansutlysning inom ERA PerMed 2022: individanpassad prevention,vinnova,38,10,29.2
 VINNOVA,2022,Smartare elektroniksystem: Forsknings- och Innovationsprojekt 2022,vinnova,38,10,31.5
 VINNOVA,2022,InfraSweden2030: Lösningar för snabbare omställning till hållbar transportinfrastruktur,vinnova,37,10,20.3
 VINNOVA,2022,"Rörlighet för innovation, lärande och kunskapsutbyte 2022",vinnova,37,15,6.6
@@ -1024,7 +1033,7 @@ VINNOVA,2022,Smartare elektroniksystem: Genomförbarhetsstudier 2022,vinnova,20,
 VINNOVA,2022,Strategiska innovationsprogrammet Drive Sweden - Egna satsningar 2022,vinnova,20,20,26.6
 VINNOVA,2022,Bidrag till offentliga organisationer för att nyttja coworking och hybridarbete,vinnova,19,17,5.5
 VINNOVA,2022,Booster EIC Plug-In,vinnova,19,19,1.6
-VINNOVA,2022,"PiiA: Dataanalys i processindustriella värdekedjor, hösten 2021",vinnova,19,10,17.8
+VINNOVA,2022,"PiiA: Dataanalys i processindustriella värdekedjor, hösten 2021",vinnova,19,10,18.0
 VINNOVA,2022,Uppskalning för en hållbar industri 2022,vinnova,19,6,47.6
 VINNOVA,2022,Cirkularitet i industriell produktion inom Produktion2030,vinnova,18,11,8.3
 VINNOVA,2022,Språngbräda till framtidens metalliska material - Steg 2,vinnova,18,8,28.0
@@ -1036,7 +1045,7 @@ VINNOVA,2022,Trafiksäkerhet och automatiserade fordon - FFI - december 2021,vin
 VINNOVA,2022,"IoT för innovativ samhällsnytta, Prototyputvecklingsprojekt",vinnova,16,7,13.1
 VINNOVA,2022,LIGHTer Småföretag - hösten 2022,vinnova,16,12,4.2
 VINNOVA,2022,Trafiksäker automatisering - FFI - juni 2022,vinnova,16,6,36.3
-VINNOVA,2022,Eurostars höst 2021,vinnova,15,15,45.5
+VINNOVA,2022,Eurostars höst 2021,vinnova,15,15,45.9
 VINNOVA,2022,Flygteknisk forskning i små och medelstora företag,vinnova,15,6,2.5
 VINNOVA,2022,"PiiA: Dataanalys i processindustriella värdekedjor, våren 2022",vinnova,15,8,17.8
 VINNOVA,2022,"Undersök möjligheterna för samarbete med Israel inom AI, cybersäkerhet, mobilitet, miljöteknik och hälsa 2022",vinnova,15,7,0.4
@@ -1073,7 +1082,7 @@ VINNOVA,2022,Framtidens vardagsmat - svensk förädling av växtbaserade råvaro
 VINNOVA,2022,InfraSweden2030 - Enskilda projekt 2022,vinnova,8,8,3.1
 VINNOVA,2022,MSCA EF Seal of Excellence PF-2021,vinnova,8,8,1.3
 VINNOVA,2022,SIP LIGHTer SMF 2022,vinnova,8,8,1.8
-VINNOVA,2022,"Swelife, strategiska projekt 2022",vinnova,8,7,25.8
+VINNOVA,2022,"Swelife, strategiska projekt 2022",vinnova,8,7,25.7
 VINNOVA,2022,Attrahera integrera och behålla internationell spetskompetens 2022,vinnova,7,6,1.7
 VINNOVA,2022,Checkar för innovationsupphandling 2022 - grön omställning,vinnova,7,5,0.8
 VINNOVA,2022,Fossilfria mobila arbetsmaskiner - 2022,vinnova,7,7,17.3
@@ -1106,10 +1115,10 @@ VINNOVA,2023,Innovativa Impact Startups hösten 2023,vinnova,422,76,21.9
 VINNOVA,2023,Framväxande tekniklösningar steg 1 2023,vinnova,181,51,56.7
 VINNOVA,2023,Förberedelseprojekt inför internationell ansökan inom hälsa och mat 2023,vinnova,121,39,11.0
 VINNOVA,2023,Medtech4Health: Kompetensförstärkning i småföretag 2023,vinnova,104,26,5.1
-VINNOVA,2023,Acceleration av deeptech-företag 2023,vinnova,99,21,62.6
+VINNOVA,2023,Acceleration av deeptech-företag 2023,vinnova,99,21,62.7
 VINNOVA,2023,Impact Innovation: Var med och utveckla framtidens strategiska innovationsprogram,vinnova,98,23,33.3
 VINNOVA,2023,Innovativa Startups steg 2 våren 2023,vinnova,95,29,25.8
-VINNOVA,2023,Innovationer för hållbar mobilitet - För en klimatneutral framtid - våren 2023,vinnova,72,20,68.2
+VINNOVA,2023,Innovationer för hållbar mobilitet - För en klimatneutral framtid - våren 2023,vinnova,72,20,68.1
 VINNOVA,2023,Swelife och Medtech4Health - Samverkansprojekt för bättre hälsa hösten 2022,vinnova,68,17,35.0
 VINNOVA,2023,Bygg för framtiden! Innovation för en hållbar bygg- och anläggningssektor,vinnova,65,16,69.6
 VINNOVA,2023,Avancerad och innovativ digitalisering 2023 - andra utlysning,vinnova,55,13,52.9
@@ -1117,12 +1126,12 @@ VINNOVA,2023,Vinnova har beslutat att inte finansiera några projekt i utlysning
 VINNOVA,2023,"AI för avancerad digitalisering, 2",vinnova,48,13,55.7
 VINNOVA,2023,Medtech4Health: Innovatörer i vård och omsorg 2022,vinnova,48,7,5.1
 VINNOVA,2023,Stärkt svensk flygteknisk forskning och utveckling - 2023,vinnova,47,26,32.2
-VINNOVA,2023,Avancerad och innovativ digitalisering 2023 - första utlysning,vinnova,46,15,81.8
+VINNOVA,2023,Avancerad och innovativ digitalisering 2023 - första utlysning,vinnova,46,15,81.7
 VINNOVA,2023,"Ökad resurseffektivitet, industrins bidrag till en cirkulär ekonomi",vinnova,45,12,46.5
 VINNOVA,2023,BioInnovation Hypotesprövning steg 1 - Nyskapande projekt med hög risk,vinnova,43,12,5.5
 VINNOVA,2023,Starta er AI-resa: För organisatoriskt lärande och praktisk användning av artificiell intelligens i kommuner och civilsamhälle 2023,vinnova,40,11,6.3
 VINNOVA,2023,Future Mobility - innovationssamarbeten mellan Sverige och USA,vinnova,38,9,7.5
-VINNOVA,2023,Säkra hållbar metall- och mineralförsörjning,vinnova,38,13,23.5
+VINNOVA,2023,Säkra hållbar metall- och mineralförsörjning,vinnova,38,13,23.7
 VINNOVA,2023,Uppskalning av AI-lösningar hos kommuner och civilsamhälle,vinnova,36,6,5.2
 VINNOVA,2023,Smartare elektroniksystem: Forsknings- och Innovationsprojekt 2023,vinnova,34,10,27.6
 VINNOVA,2023,Kompetenscentrum inom Hållbar industri och Digital omställning 2024,vinnova,33,11,386.5
@@ -1152,20 +1161,20 @@ VINNOVA,2023,Accelerera omställningen till hållbara vägtransporter - hösten 
 VINNOVA,2023,NFFP - fortsättning av doktorandprojekt - 2023,vinnova,19,19,21.8
 VINNOVA,2023,Policy och styrmedel för en hållbar industri,vinnova,19,12,9.7
 VINNOVA,2023,Planeringsbidrag för samarbeten med Kanada,vinnova,18,10,1.0
-VINNOVA,2023,Trafiksäker automatisering - FFI - våren 2023,vinnova,18,6,41.9
+VINNOVA,2023,Trafiksäker automatisering - FFI - våren 2023,vinnova,18,6,41.8
 VINNOVA,2023,Innovationer för ett hållbart mobilitetssystem - enskilda ansökningar - 2023,vinnova,17,17,61.9
 VINNOVA,2023,"IoT för innovativ samhällsnytta, Genomförandeprojekt 2022",vinnova,17,4,
 VINNOVA,2023,"IoT för innovativ samhällsnytta, Prototyputvecklingsprojekt 2022",vinnova,17,7,14.0
 VINNOVA,2023,Accelerate Swedish partnership - FFI - år 2023,vinnova,16,16,13.2
 VINNOVA,2023,LIGHTer småföretag 2023,vinnova,16,12,6.3
-VINNOVA,2023,PiiA: Framtidens processindustri-Datadriven och hållbar - hösten 2022,vinnova,16,6,19.9
+VINNOVA,2023,PiiA: Framtidens processindustri-Datadriven och hållbar - hösten 2022,vinnova,16,6,21.2
 VINNOVA,2023,"Produktpass för avancerad digitalisering, 2",vinnova,16,6,10.5
 VINNOVA,2023,Resebidrag Israel 2023,vinnova,16,13,0.0
 VINNOVA,2023,SIP InfraSweden - hösten 2022: Anpassning av transportinfrastrukturen för att möta klimatförändringar,vinnova,16,7,11.7
-VINNOVA,2023,Uppskalning för en hållbar industri 2023,vinnova,16,5,44.3
+VINNOVA,2023,Uppskalning för en hållbar industri 2023,vinnova,16,5,44.1
 VINNOVA,2023,Ett nytt recept för matsystemet - Utvecklade prototyper för ett hållbart och hälsosamt matsystem,vinnova,15,9,2.7
 VINNOVA,2023,Utmaningsdriven innovation - Steg 3 Implementering 2022 - höst,vinnova,15,3,
-VINNOVA,2023,"Datadrivna labb för avancerad digitalisering, 2",vinnova,14,8,31.9
+VINNOVA,2023,"Datadrivna labb för avancerad digitalisering, 2",vinnova,14,8,31.7
 VINNOVA,2023,Eurostars höst 2022,vinnova,14,14,53.2
 VINNOVA,2023,Kemi från biobaserad råvara,vinnova,14,6,19.6
 VINNOVA,2023,Trafiksäker automatisering - FFI - hösten 2023,vinnova,14,9,41.3
@@ -1177,7 +1186,7 @@ VINNOVA,2023,"Globala samarbeten, särskilda insatser 2023",vinnova,13,13,19.5
 VINNOVA,2023,"Individrörlighet för tillämpad AI, automation och datadelning 2023",vinnova,13,10,2.8
 VINNOVA,2023,Strategiska innovationsprogrammet Drive Sweden - Egna satsningar 2023,vinnova,13,13,17.3
 VINNOVA,2023,Technical and social innovations for sustainable minerals and metals supply,vinnova,13,9,13.0
-VINNOVA,2023,Utvecklingsprojekt i inkubatorer 2022 till 2024,vinnova,13,10,7.1
+VINNOVA,2023,Utvecklingsprojekt i inkubatorer 2022 till 2024,vinnova,13,10,7.7
 VINNOVA,2023,Strategiska innovationsprogrammet Drive Sweden - Säker och hållbar användning av små fordon med hjälp av digital teknik,vinnova,12,7,13.7
 VINNOVA,2023,Swedish Mining Innovation enskilda projekt 2023,vinnova,12,12,8.1
 VINNOVA,2023,Affärsutvecklingsprogram för Startups och Scalers2022-2023 NYA,vinnova,11,11,1.3
@@ -1189,7 +1198,7 @@ VINNOVA,2023,Hållbar hamn - Förberedelseprojekt för systemdemonstrator,vinnov
 VINNOVA,2023,"IoT för innovativ samhällsnytta, Förberedelseprojekt 2022",vinnova,10,6,1.8
 VINNOVA,2023,Resebidrag 2023 SIP SMI,vinnova,10,10,0.7
 VINNOVA,2023,Attrahera integrera och behålla internationell spetskompetens 2023 ht,vinnova,9,8,2.7
-VINNOVA,2023,Driving Urban Transitions (DUT) call 2022,vinnova,9,9,36.8
+VINNOVA,2023,Driving Urban Transitions (DUT) call 2022,vinnova,9,9,36.7
 VINNOVA,2023,"EUREKA Globalstars, samarbete med Brasilien (FAPESP)",vinnova,9,2,
 VINNOVA,2023,Enskilda ansökningar inom området precisionshälsa år 2023,vinnova,9,7,33.9
 VINNOVA,2023,Kompetenscentrum stöd till SME okt2022-dec2023 inom område Hållbar Industri,vinnova,9,9,3.5
@@ -1204,7 +1213,7 @@ VINNOVA,2023,SIP LIGHTer - Lättviktsteknologier för cirkulära värdekedjor,vi
 VINNOVA,2023,Eureka SMART Call 2023 - Nationell ansökan,vinnova,7,2,
 VINNOVA,2023,InfraSweden2030 - Enskilda projekt 2023,vinnova,7,7,3.4
 VINNOVA,2023,Internationell samverkan - Brasilien - Enskilda projekt - 2023,vinnova,7,7,7.6
-VINNOVA,2023,Key Digital Technologies JU - Europeiska samverkansprojekt inom elektroniska komponenter och system - Call 2022,vinnova,7,7,55.8
+VINNOVA,2023,Key Digital Technologies JU - Europeiska samverkansprojekt inom elektroniska komponenter och system - Call 2022,vinnova,7,7,55.0
 VINNOVA,2023,Produktion2030 Enskilda projekt 2021-2025,vinnova,7,7,18.2
 VINNOVA,2023,"Resebidrag, Kanada, Sweden Canada Innovation Days 2023, 2-6 oktober",vinnova,7,7,0.2
 VINNOVA,2023,"Swelife, strategiska projekt 2023",vinnova,7,6,39.3
@@ -1222,7 +1231,7 @@ VINNOVA,2023,Resebidrag 2022,vinnova,5,4,
 VINNOVA,2023,SIP InfraSweden - Internationaliseringsbidrag,vinnova,5,5,1.5
 VINNOVA,2023,SIP PiiA - Enskilda projekt 2023-2024,vinnova,5,5,18.2
 VINNOVA,2024,Planeringsbidrag inför internationell ansökan 2024,vinnova,291,96,31.0
-VINNOVA,2024,Acceleration av deeptechföretag 2024,vinnova,163,32,54.3
+VINNOVA,2024,Acceleration av deeptechföretag 2024,vinnova,163,32,54.6
 VINNOVA,2024,Resebidrag 2024,vinnova,138,132,2.4
 VINNOVA,2024,"Impact: Ökad resurseffektivitet och resiliens, etapp 1",vinnova,106,26,22.2
 VINNOVA,2024,Impact Innovation: Genomförbarhetsstudier inom tekniska insatsområden i programmet Metals and Minerals,vinnova,105,53,45.0
@@ -1243,19 +1252,19 @@ VINNOVA,2024,Impact Innovation Start/Scale: Ett erbjudande till små och medelst
 VINNOVA,2024,Impact Innovation: Samverkan för Hållbart vatten för alla inom programmet Water Wise Societies 2024,vinnova,55,20,9.6
 VINNOVA,2024,Framtidens precisionsmedicin,vinnova,53,6,95.0
 VINNOVA,2024,BioInnovation Hypotesprövning Steg 1 - 2024,vinnova,51,15,6.7
-VINNOVA,2024,Medtech4Health: Implementering av medicinteknik inom vård och omsorg 2024,vinnova,49,12,15.7
+VINNOVA,2024,Medtech4Health: Implementering av medicinteknik inom vård och omsorg 2024,vinnova,49,12,15.6
 VINNOVA,2024,Impact Innovation: Samverkan för främjande och förebyggande insatser inom SustainGov 2024,vinnova,48,21,9.2
 VINNOVA,2024,"Ett nytt recept för matsystemet: Innovationspotten - Experimentera, laborera och utforska",vinnova,41,19,9.8
 VINNOVA,2024,"Samarbete med Indien inom hälsa med fokus på AI-baserad digitalisering, biodesign eller cirkulär ekonomi",vinnova,40,5,14.0
-VINNOVA,2024,Framväxande tekniklösningar inom kvantteknik och syntetisk biologi 2024,vinnova,39,17,19.6
+VINNOVA,2024,Framväxande tekniklösningar inom kvantteknik och syntetisk biologi 2024,vinnova,39,17,19.7
 VINNOVA,2024,"Planeringsbidrag för samarbeten med små, smarta länder, Singapore eller Israel.",vinnova,39,24,2.3
-VINNOVA,2024,Stängt erbjudande - Internationell individrörlighet för banbrytande teknik 2024,vinnova,35,22,4.2
+VINNOVA,2024,Stängt erbjudande - Internationell individrörlighet för banbrytande teknik 2024,vinnova,35,22,4.3
 VINNOVA,2024,Europeiskt samarbete accelererar utveckling av precisionsmedicin (EP PerMed JTC2024),vinnova,33,0,
 VINNOVA,2024,Future Mobility - innovationssamarbeten mellan Sverige och USA,vinnova,33,6,3.5
 VINNOVA,2024,Gemensamma AI-förmågor i kommuner och civilsamhälle,vinnova,32,8,13.0
 VINNOVA,2024,Hållbar tillverkning av läkemedel och medicintekniska produkter - våren 2024,vinnova,32,15,14.2
-VINNOVA,2024,Reglering och banbrytande teknik,vinnova,31,10,9.5
-VINNOVA,2024,Test och demo av avancerad digitalisering i verklig miljö,vinnova,31,9,22.6
+VINNOVA,2024,Reglering och banbrytande teknik,vinnova,31,10,9.7
+VINNOVA,2024,Test och demo av avancerad digitalisering i verklig miljö,vinnova,31,9,22.4
 VINNOVA,2024,Matchning för innovation: affärsdrivet innovationssamarbete mellan kunskapsintensiva startupbolag och etablerade organisationer,vinnova,27,1,
 VINNOVA,2024,Cybersäkerhet för avancerad digitalisering 2024,vinnova,26,6,21.2
 VINNOVA,2024,Smartare elektroniksystem: Forsknings- och Innovationsprojekt 2024,vinnova,26,14,45.9
@@ -1271,7 +1280,7 @@ VINNOVA,2024,Impact Innovation - Systemdemonstratorer för framtidens hållbara 
 VINNOVA,2024,Validera forskning inom avancerad digitalisering i verklig miljö,vinnova,22,10,22.1
 VINNOVA,2024,Innovativa samarbeten med USA inom XR - steg 1,vinnova,21,13,1.9
 VINNOVA,2024,Nyttja infrastrukturer för att utveckla precisionsmedicin,vinnova,21,13,12.7
-VINNOVA,2024,Transport- och mobilitetstjänster - FFI - hösten 2024,vinnova,21,11,38.3
+VINNOVA,2024,Transport- och mobilitetstjänster - FFI - hösten 2024,vinnova,21,11,38.2
 VINNOVA,2024,Månskott genom syntetisk biologi,vinnova,20,7,5.9
 VINNOVA,2024,Samverkan kring kommersiella tillämpningar med grafen - hösten 2023,vinnova,20,5,9.1
 VINNOVA,2024,Trafiksäker automatisering - FFI - våren 2024,vinnova,20,10,40.7
@@ -1281,17 +1290,17 @@ VINNOVA,2024,Etablering av program inom Impact Innovation: finansiering av progr
 VINNOVA,2024,Impact Innovation: Genomförbarhetsstudier och forskningsprojekt inom sociala insatsområden i programmet Metals and Minerals,vinnova,18,11,9.4
 VINNOVA,2024,Trafiksäker automatisering - FFI - hösten 2024,vinnova,18,5,28.8
 VINNOVA,2024,Cirkularitet - FFI - våren 2024,vinnova,17,8,20.2
-VINNOVA,2024,Eurostars vår 2024,vinnova,17,17,54.3
+VINNOVA,2024,Eurostars vår 2024,vinnova,17,17,54.0
 VINNOVA,2024,Infrastruktur för Civil-militära synergier - Steg 1,vinnova,17,14,2.8
 VINNOVA,2024,SIP InfraSweden: Ökad cirkularitet för transportinfrastrukturen,vinnova,17,9,20.1
 VINNOVA,2024,Accelerate Swedish partnership - FFI - år 2024,vinnova,16,16,22.2
 VINNOVA,2024,IoT för innovativ samhällsnytta - genomförandeprojekt 2023,vinnova,16,5,16.7
 VINNOVA,2024,"SIP InfraSweden: Ökad cirkularitet för transportinfrastrukturen, utlysning 2",vinnova,16,5,9.3
 VINNOVA,2024,6G Internationellt forskning- och innovationssamarbete 2024,vinnova,15,9,15.7
-VINNOVA,2024,Eurostars hösten 2023,vinnova,15,15,54.0
+VINNOVA,2024,Eurostars hösten 2023,vinnova,15,15,53.5
 VINNOVA,2024,FFI Accelerera omställningen till hållbara vägtransporter - våren 2024,vinnova,15,5,55.6
 VINNOVA,2024,Strategiska innovationsprogrammet Drive Sweden - Egna satsningar 2024,vinnova,15,14,17.9
-VINNOVA,2024,FFI Accelerera omställningen till hållbara vägtransporter - hösten 2024,vinnova,13,7,124.3
+VINNOVA,2024,FFI Accelerera omställningen till hållbara vägtransporter - hösten 2024,vinnova,13,7,123.0
 VINNOVA,2024,"Globala samarbeten, särskilda insatser 2024",vinnova,13,12,9.4
 VINNOVA,2024,"Internationell samverkan för innovationer med aktörer i Brasilien, i samverkan med EMBRAPII",vinnova,13,5,14.5
 VINNOVA,2024,AO för strategiska satsningar inom Ekosystem för innovativa företag 2024,vinnova,12,12,33.7
@@ -1336,14 +1345,14 @@ VINNOVA,2025,Innovativa Startups 2025,vinnova,1038,104,49.8
 VINNOVA,2025,Planeringsbidrag inför internationell ansökan 2025,vinnova,540,165,56.1
 VINNOVA,2025,Visioner för världsledande forskning och innovation inom strategiska teknikområden,vinnova,173,45,65.1
 VINNOVA,2025,Acceleration av civil-militära innovationer 2025,vinnova,122,30,29.4
-VINNOVA,2025,Avancerad digitalisering - Industriell behovsdriven innovation 2025,vinnova,122,38,296.5
+VINNOVA,2025,Avancerad digitalisering - Industriell behovsdriven innovation 2025,vinnova,122,38,296.0
 VINNOVA,2025,Resebidrag 2025,vinnova,119,112,1.7
 VINNOVA,2025,Medtech4Health: Kompetensförstärkning i småföretag 2025,vinnova,93,19,3.4
 VINNOVA,2025,"Avancerad digitalisering: Systemförändrande insatser, förstudieprojekt 2025",vinnova,77,19,18.5
 VINNOVA,2025,Impact Innovation: Forsknings- och utvecklingsprojekt inom tekniska insatsområden i programmet Swedish Metals and Minerals,vinnova,68,25,138.6
 VINNOVA,2025,Impact innovation: Delta i omställningslabb för framtidens attraktiva och tillgängliga livsmiljöer,vinnova,68,23,98.8
 VINNOVA,2025,"Fördjupade samarbeten med USA, Storbritannien och Singapore inom hälsa och Life Science",vinnova,67,22,21.8
-VINNOVA,2025,Medtech4Health: Implementering av medicintekniska lösningar inom vård och omsorg 2025,vinnova,59,9,8.8
+VINNOVA,2025,Medtech4Health: Implementering av medicintekniska lösningar inom vård och omsorg 2025,vinnova,59,9,8.3
 VINNOVA,2025,Avancerad digitalisering - Industriell behovsdriven innovation 2025 (omgång två),vinnova,55,9,117.8
 VINNOVA,2025,Behovsdriven försvarsinnovation för det transparenta slagfältet,vinnova,52,13,42.6
 VINNOVA,2025,Framtidsprototyper för en hållbar skogsvärdekedja,vinnova,50,10,6.4
@@ -1354,7 +1363,7 @@ VINNOVA,2025,Regler och styrmedel för banbrytande teknik,vinnova,38,10,9.9
 VINNOVA,2025,Stärkt svensk flygteknisk forskning och innovation - NFFP8: Utlysning 3,vinnova,38,8,35.1
 VINNOVA,2025,6G - Handledning av examensarbete,vinnova,36,30,2.7
 VINNOVA,2025,Internationellt samarbete inom farmakogenomik i precisionsmedicin,vinnova,33,7,25.0
-VINNOVA,2025,"Stöd till nystartade företag via kvalitetssäkrade inkubatorer, perioden 1 juli 2025 - 30 juni 2029",vinnova,31,31,449.9
+VINNOVA,2025,"Stöd till nystartade företag via kvalitetssäkrade inkubatorer, perioden 1 juli 2025 - 30 juni 2029",vinnova,31,31,489.9
 VINNOVA,2025,Acceleration av civil-militära innovationer 2025 - Steg 2,vinnova,30,30,4.5
 VINNOVA,2025,Impact Innovation: Omställningslabb inom Water Wise Societies 2025 för Hållbart vatten för alla,vinnova,30,9,111.9
 VINNOVA,2025,SIP InfraSweden: Lösningar för snabbare omställning till hållbar transportinfrastruktur,vinnova,30,6,8.5
@@ -1375,11 +1384,11 @@ VINNOVA,2025,Cirkularitet - FFI - våren 2025,vinnova,17,7,10.5
 VINNOVA,2025,Eurostars höst 2024,vinnova,17,17,61.7
 VINNOVA,2025,Impact Innovation: Forsknings- och utvecklingsprojekt inom sociala insatsområden i programmet Swedish Metals and Minerals,vinnova,17,10,29.0
 VINNOVA,2025,Impact Innovation: Samspelet samhälle och industri - Swedish Metals and Minerals,vinnova,17,8,23.9
-VINNOVA,2025,"Impact: Ökad resurseffektivitet och resiliens, etapp 2",vinnova,17,11,42.9
+VINNOVA,2025,"Impact: Ökad resurseffektivitet och resiliens, etapp 2",vinnova,17,11,42.7
 VINNOVA,2025,Eurostars vår 2025 Call 8 - sluten omgång,vinnova,15,15,65.3
 VINNOVA,2025,RMP FoU-projekt höst 2025,vinnova,15,6,5.9
 VINNOVA,2025,Utvecklingsprojekt i inkubatorer 2025,vinnova,15,7,3.9
-VINNOVA,2025,"Samverkansprojekt för civil-militära synergier, steg 2, 2025",vinnova,14,7,18.5
+VINNOVA,2025,"Samverkansprojekt för civil-militära synergier, steg 2, 2025",vinnova,14,7,18.3
 VINNOVA,2025,Trafiksäker automatisering - FFI - hösten 2025,vinnova,14,8,41.1
 VINNOVA,2025,Verifiering för tillväxt 2025,vinnova,14,14,90.3
 VINNOVA,2025,Impact Innovation: Labbsamordningsprojekt för omställningslabb inom ShiftSweden,vinnova,13,3,
@@ -1387,7 +1396,7 @@ VINNOVA,2025,Uppskalning för en hållbar batterivärdekedja,vinnova,13,7,86.4
 VINNOVA,2025,Impact Innovation: Samspelet människa och teknik - Swedish Metals and Minerals,vinnova,12,3,
 VINNOVA,2025,Innovativa samarbeten med USA inom XR - steg 2,vinnova,11,6,5.6
 VINNOVA,2025,Människocentrerad mobilitet steg 2,vinnova,11,5,13.0
-VINNOVA,2025,6G - Forskning och innovation 2025,vinnova,10,7,16.0
+VINNOVA,2025,6G - Forskning och innovation 2025,vinnova,10,7,15.9
 VINNOVA,2025,FFI Accelerera omställningen till hållbara vägtransporter - våren 2025,vinnova,10,5,47.5
 VINNOVA,2025,Internationella samarbeten för att utveckla nya terapier för sällsynta sjukdomar,vinnova,10,5,15.0
 VINNOVA,2025,Impact Innovation: Insatser inom kompetens för Net Zero Industry,vinnova,9,6,22.8
@@ -1403,7 +1412,7 @@ VINNOVA,2025,Kompetenscentrum- stöd till SMF 2025,vinnova,6,6,1.8
 VINNOVA,2025,SIO Grafen - Enskilda projekt 2025,vinnova,6,6,3.5
 VINNOVA,2025,Stärk din organisation med kompetens inom 6G från USA,vinnova,6,6,1.5
 VINNOVA,2025,6G - MSCA Postdoctoral Fellowships 2023-2025,vinnova,5,5,10.4
-VINNOVA,2025,Chips JU - Europeiska samverkansprojekt inom elektroniska komponenter och system - Calls 2024 - Nationell process,vinnova,5,5,59.1
+VINNOVA,2025,Chips JU - Europeiska samverkansprojekt inom elektroniska komponenter och system - Calls 2024 - Nationell process,vinnova,5,5,58.2
 VINNOVA,2025,Impact Innovation - Strategiska projekt,vinnova,5,2,
 VINNOVA,2025,Impact Innovation - Systemdemonstratorer för framtidens hållbara tillverkningsindustrier - steg 2,vinnova,5,4,
 VINNOVA,2025,Impact Innovation: Forskarskola för framtidens offentliga sektor,vinnova,5,1,
@@ -1411,12 +1420,15 @@ VINNOVA,2025,IoT Sverige - enskilda projekt 2025,vinnova,5,4,
 VINNOVA,2025,Produktion 2030 Enskilda projekt 2024-2025,vinnova,5,5,1.6
 VINNOVA,2025,REACH hösten 2025,vinnova,5,5,0.4
 VINNOVA,2025,TINC våren 2025,vinnova,5,4,
-VINNOVA,2026,Planeringsbidrag inför en internationell ansökan 2026,vinnova,259,78,28.3
-VINNOVA,2026,Resebidrag Vinnova 2026,vinnova,153,148,2.6
-VINNOVA,2026,Tillämpad AI för industrin genom avancerad digitalisering 2026,vinnova,129,20,117.5
+VINNOVA,2026,Planeringsbidrag inför en internationell ansökan 2026,vinnova,525,187,71.8
+VINNOVA,2026,Test och demo för Små och Medelstora företag 2026,vinnova,188,60,41.5
+VINNOVA,2026,Resebidrag Vinnova 2026,vinnova,167,161,2.6
+VINNOVA,2026,Tillämpad AI för industrin genom avancerad digitalisering 2026,vinnova,129,20,112.6
+VINNOVA,2026,Acceleration av civil-militära innovationer 2027,vinnova,112,0,
 VINNOVA,2026,Samverkansprojekt för hälsosamma och resilienta samhällen,vinnova,111,38,72.0
 VINNOVA,2026,Fördjupade internationella samarbeten för hälsosamma och resilienta samhällen,vinnova,110,50,23.9
 VINNOVA,2026,Impact Innovation: Förberedelseprojekt för en reformerad offentlig sektor 2026,vinnova,96,49,23.1
+VINNOVA,2026,Materialbaserad konkurrenskraft 2026,vinnova,91,27,87.2
 VINNOVA,2026,Europeiska samarbeten för hållbara matsystem - utlysning inom partnerskapet FutureFoodS 2024,vinnova,85,0,
 VINNOVA,2026,"Samarbeten med USA inom AI, digital infrastruktur och cybersäkerhet",vinnova,82,31,4.6
 VINNOVA,2026,"Medtech4Health: Kompetensförstärkning i småföretag, våren 2026",vinnova,77,24,4.4
@@ -1427,54 +1439,69 @@ VINNOVA,2026,"Hållbara cirkulära lösningar för skogsbaserade näringar, plas
 VINNOVA,2026,Morgondagens skyddsrum - prototyper för ett stärkt civilt försvar,vinnova,60,18,13.3
 VINNOVA,2026,Impact Innovation: Innovationer som kan förändra system - ”Hållbart vatten för alla 2050”,vinnova,58,13,82.8
 VINNOVA,2026,Impact Innovation: Genomförandeprojekt för en reformerad offentlig sektor 2026,vinnova,53,19,70.2
-VINNOVA,2026,Test och demo för Små och Medelstora företag 2026,vinnova,50,0,
-VINNOVA,2026,Utveckla och effektivisera arbetsmetoder och verktyg inom innovationsstödsystemet,vinnova,47,13,15.1
+VINNOVA,2026,Utveckla och effektivisera arbetsmetoder och verktyg inom innovationsstödsystemet,vinnova,48,14,24.1
 VINNOVA,2026,Samarbetsprojekt för små och medelstora företag Sverige-Tyskland år 2025,vinnova,45,5,13.9
 VINNOVA,2026,Ekosysteminsats - verifiering och validering för kommersialisering av kunskapsintensiva idéer,vinnova,44,30,14.3
 VINNOVA,2026,Stärkt svensk flygteknisk forskning och innovation genom internationell samverkan - 2026,vinnova,41,13,20.7
 VINNOVA,2026,Impact Innovation: Resilient metall- och mineralförsörjning för stärkt beredskap,vinnova,40,19,41.9
 VINNOVA,2026,Industriellt nyttiggörande av neutron- och synkrotronljusbaserade tekniker - Pilotprojekt och Utvecklingsprojekt 2026,vinnova,36,29,32.1
+VINNOVA,2026,Sluten AO 2026 inom Acceleration av deeptech-företag,vinnova,36,34,32.7
 VINNOVA,2026,Transport- och mobilitetslösningar - FFI - våren 2026,vinnova,35,16,44.0
+VINNOVA,2026,Cirkularitet FFI - hösten 2026,vinnova,33,9,28.6
 VINNOVA,2026,6G - Handledning av examensarbete,vinnova,31,18,1.7
 VINNOVA,2026,"Digital resiliens, AI och cybersäkerhet för konkurrenskraftig industri",vinnova,29,8,33.5
-VINNOVA,2026,Sluten AO 2026 inom Acceleration av deeptech-företag,vinnova,28,27,26.0
+VINNOVA,2026,Impact Innovation: Förstudier i Water Wise Societies 2026 Innovativa lösningar med kund,vinnova,28,11,4.9
+VINNOVA,2026,Plastlöften för en mer hållbar plastanvändning,vinnova,28,15,7.3
 VINNOVA,2026,"USA-samarbeten inom AI, digital infrastruktur och cybersäkerhet Steg 2",vinnova,28,17,16.5
 VINNOVA,2026,Digital infrastruktur och kommunikation genom avancerad digitalisering 2026,vinnova,27,6,40.6
 VINNOVA,2026,Affärsmodeller och lösningar för hållbar batteritillämpning,vinnova,26,14,48.0
+VINNOVA,2026,Stärkt ekosystem för civil-militär innovationssamverkan,vinnova,25,9,12.8
+VINNOVA,2026,Transport- och mobilitetslösningar - FFI - hösten 2026,vinnova,24,8,35.2
 VINNOVA,2026,Cirkularitet FFI - våren 2026,vinnova,23,16,42.7
+VINNOVA,2026,Internationellt samarbete: Informationsdriven precisionsmedicin för kroniska sjukdomar,vinnova,23,7,32.9
 VINNOVA,2026,"Delad, hållbar och säker AI-infrastruktur genom avancerad digitalisering",vinnova,22,4,
-VINNOVA,2026,Eureka Circular Value Creation 2025,vinnova,22,6,19.2
+VINNOVA,2026,Eureka Circular Value Creation 2025,vinnova,22,6,16.5
 VINNOVA,2026,Trafiksäker automatisering - FFI - våren 2026,vinnova,22,15,58.5
-VINNOVA,2026,Konferensmedverkan Mobile World Congress 2027,vinnova,21,16,0.9
-VINNOVA,2026,Stöd till små och medelstora företag för test och evaluering av tekniklösningar som bidrar till försvarsinnovation,vinnova,21,17,7.7
+VINNOVA,2026,Konferensmedverkan Mobile World Congress 2027,vinnova,21,16,0.8
+VINNOVA,2026,Stöd till små och medelstora företag för test och evaluering av tekniklösningar som bidrar till försvarsinnovation,vinnova,21,17,7.6
+VINNOVA,2026,FFI ASP - Accelerated Startup Partnership: ökad innovationssamverkan mellan uppstartsföretag och behovsägare - hösten 2026,vinnova,19,10,6.2
 VINNOVA,2026,InfraSweden - strategiska projekt 2026,vinnova,19,12,5.8
+VINNOVA,2026,Trafiksäker automatisering - hösten 2026,vinnova,18,5,30.3
 VINNOVA,2026,Eurostars höst 2025 Call 9 - sluten omgång,vinnova,17,17,54.7
 VINNOVA,2026,Nationell medfinansiering DIGITAL vår 2026,vinnova,17,17,76.5
 VINNOVA,2026,Eurostars våren 2026 call 10 - sluten omgång,vinnova,16,16,58.9
+VINNOVA,2026,Impact Innovation: Utveckling av internationella samarbeten inom metall- och mineralnäringen,vinnova,16,10,12.3
+VINNOVA,2026,"Samarbete med Brasilien inom hållbar gruvdrift, bioekonomi eller hållbara städer - Eureka nätverksprojekt",vinnova,16,8,23.2
 VINNOVA,2026,FFI ASP - Accelerated Startup Partnership: ökad innovationssamverkan mellan uppstartsföretag och behovsägare - 2026,vinnova,15,10,5.8
 VINNOVA,2026,"Forsknings- och innovationsutbyte mellan Sverige och södra Afrika inom gruv-, metall- och mineralområdet",vinnova,15,4,
 VINNOVA,2026,"Impact Innovations accelerationspott: Experimentera, laborera och utforska, våren 2026",vinnova,14,7,5.5
 VINNOVA,2026,Individrörlighet inom 6G för samarbeten med USA och Singapore,vinnova,13,11,2.1
 VINNOVA,2026,"Avancerad digitalisering: Systemförändrande insatser, Etapp 1 2025",vinnova,12,7,481.0
 VINNOVA,2026,"Ett nytt recept för matsystemet: Innovationspotten - Experimentera, laborera och utforska, våren 2026",vinnova,12,8,5.5
+VINNOVA,2026,"Ett nytt recept för matsystemet: Innovationspotten - Experimentera, pröva och vidareutveckla, hösten 2026",vinnova,11,6,6.0
+VINNOVA,2026,Impact innovation: Utbildningssamverkan för en konkurrenskraftig och resilient tillverkningsindustri med nettonoll utsläpp av växthusgaser,vinnova,11,5,34.5
 VINNOVA,2026,Individrörlighet - Samarbeta med USA inom avancerad digitalisering,vinnova,11,7,1.3
 VINNOVA,2026,Riksmätplatsen FoU-projekt våren 2026,vinnova,11,7,8.6
 VINNOVA,2026,Strategiska projekt inom Framväxande teknik och företag 2026,vinnova,11,9,3.3
+VINNOVA,2026,Accelera FFI förberedelseprojekt - hösten 2026,vinnova,10,7,5.7
 VINNOVA,2026,Industriell flexibel energistyrning,vinnova,10,6,30.9
 VINNOVA,2026,Samarbete med Indien - företagsdrivna forsknings- och innovationsprojekt 2025,vinnova,10,4,
-VINNOVA,2026,6G - MSCA Postdoctoral Fellowships 2023-2025,vinnova,9,9,17.3
-VINNOVA,2026,FFI ASP - Accelerated Startup Partnership: ökad innovationssamverkan mellan uppstartsföretag och behovsägare - hösten 2026,vinnova,9,5,2.9
+VINNOVA,2026,Samverkan kring analysmetodik och dataflöden i batterivärdekedjan,vinnova,10,7,61.7
+VINNOVA,2026,6G - MSCA Postdoctoral Fellowships 2023-2025,vinnova,9,9,16.5
 VINNOVA,2026,Framtidsprototyper för en hållbar skogsvärdekedja Steg 2,vinnova,9,6,2.4
+VINNOVA,2026,Impact Innovation: Förstudier i Water Wise Societies 2026 Industrisamverkan för hållbart vatten,vinnova,9,5,2.7
 VINNOVA,2026,Impact innovation: personrörlighet för kompetensutbyte och samverkan för nettonoll industri,vinnova,9,6,3.0
-VINNOVA,2026,"Samarbete med Brasilien inom hållbar gruvdrift, bioekonomi eller hållbara städer - Eureka nätverksprojekt",vinnova,9,3,
+VINNOVA,2026,"Impact innovation: personrörlighet för kompetensutbyte och samverkan för nettonoll industri, höst 2026",vinnova,9,7,3.4
 VINNOVA,2026,Uppskalning för en hållbar batterivärdekedja 2026,vinnova,9,5,48.4
+VINNOVA,2026,Impact Innovation: Förändringsallianser för en reformerad offentlig sektor 2026,vinnova,8,2,
 VINNOVA,2026,Utveckla rymdsektorn med AI och edge learning genom ESA Phi-Lab Sweden,vinnova,8,2,
 VINNOVA,2026,EUREKA gemensam utlysning för forsknings- och utvecklingsprojekt - hållbara städer,vinnova,7,0,
-VINNOVA,2026,Internationellt samarbete: Informationsdriven precisionsmedicin för kroniska sjukdomar,vinnova,7,7,32.9
+VINNOVA,2026,Policy och strategi för hållbara och konkurrenskraftiga batterivärdekedjor,vinnova,7,6,7.8
 VINNOVA,2026,Accelera FFI förberedelseprojekt - våren 2026,vinnova,6,4,
+VINNOVA,2026,Kompetenscentrum- stöd till SMF 2026,vinnova,6,6,1.6
 VINNOVA,2026,Medtech4Health: Enskilda ansökningar 2026,vinnova,6,6,4.9
 VINNOVA,2026,Näringslivssamarbeten för grön industriproduktion,vinnova,6,4,
-VINNOVA,2026,Accelera FFI förberedelseprojekt - hösten 2026,vinnova,5,2,
+VINNOVA,2026,Chips JU - Europeiska samverkansprojekt inom elektroniska komponenter och system - Calls 2025 - Nationell process,vinnova,5,5,56.0
 VINNOVA,2026,Innovativa arbetssätt i statsförvaltningen för systemförnyelse,vinnova,5,1,
 VINNOVA,2026,Resilient 6G - innovationssamarbete med Finland,vinnova,5,1,
 VR,2016,Forskningsbidrag Stora utlysningen 2016 (Naturvetenskap och teknikvetenskap) ,projekt_oppen,1758,332,1092.2
@@ -1620,7 +1647,7 @@ VR,2021,Bidrag till forskning om post-covid 2021 (Vetenskapsrådet),projekt_rikt
 VR,2021,Forskningssamarbete Röntgen-Ångström Cluster 2021 (Naturvetenskap och teknikvetenskap),projekt_riktad,46,8,59.8
 VR,2021,Bidrag till kliniska studier inom behandlingsforskning 2021 (Klinisk behandlingsforskning),miljo,37,10,177.3
 VR,2021,Bidrag till investeringar i forskningsinfrastruktur 2021 (Vetenskapsrådet),infrastruktur,35,24,362.1
-VR,2021,Bidrag till forskningsinfrastruktur av nationellt intresse 2021 (Vetenskapsrådet),infrastruktur,34,32,1411.4
+VR,2021,Bidrag till forskningsinfrastruktur av nationellt intresse 2021 (Vetenskapsrådet),infrastruktur,34,32,1412.0
 VR,2021,Bidrag till tvärvetenskapliga forskningsmiljöer 2021 (Vetenskapsrådet) ,miljo,34,6,174.5
 VR,2021,Forskarskolor inom utbildningsvetenskap 2021 (Utbildningsvetenskap),miljo,30,12,417.4
 VR,2021,Projektbidrag JPND 2021 (Medicin och Hälsa),projekt_riktad,25,7,17.2
@@ -1640,7 +1667,7 @@ VR,2021,Projektbidrag EJP Rare diseases 2019 (Vetenskapsrådet),projekt_riktad,6
 VR,2021,"Gästforskarprogram Klimat och miljö 2020 (Vetenskapsrådet, Formas, Energimyndigheten)",samverkan,5,1,
 VR,2021,Tidskriftsbidrag 2020 (Humaniora och samhällsvetenskap) ,infrastruktur,5,5,4.0
 VR,2022,Forskningsbidrag Stora utlysningen 2022 (Naturvetenskap och teknikvetenskap),projekt_oppen,1528,319,1180.0
-VR,2022,Forskningsbidrag Stora utlysningen 2022 (Medicin och hälsa),karriar_mellan,1244,277,1218.1
+VR,2022,Forskningsbidrag Stora utlysningen 2022 (Medicin och hälsa),karriar_mellan,1243,276,1212.1
 VR,2022,Forskningsbidrag Stora utlysningen 2022 (Humaniora och samhällsvetenskap),projekt_oppen,897,97,512.2
 VR,2022,Forskningsbidrag Stora utlysningen 2022 (Utbildningsvetenskap),projekt_oppen,273,42,179.2
 VR,2022,Forskningsbidrag Stora utlysningen 2022 (Utvecklingsforskning),karriar_tidig,239,58,201.6
@@ -1685,7 +1712,7 @@ VR,2023,Tidskriftsbidrag 2023 (Humaniora och samhällsvetenskap),infrastruktur,5
 VR,2023,Rådsprofessor inom medicin och hälsa 2023 (Medicin och hälsa),karriar_senior,54,4,
 VR,2023,Bidrag för planering av klinisk studie inom behandlingsforskning 2023 (Klinisk behandlingsforskning) ,projekt_riktad,34,14,15.9
 VR,2023,Bidrag till forskares kommunikation inom konstnärlig forskning 2023 (Konstnärlig forskning),kommunikation,24,2,
-VR,2023,Bidrag till forskningsinfrastruktur av nationellt intresse 2023 (Vetenskapsrådet),infrastruktur,24,21,888.5
+VR,2023,Bidrag till forskningsinfrastruktur av nationellt intresse 2023 (Vetenskapsrådet),infrastruktur,24,21,959.4
 VR,2023,Bidrag till klinisk studie inom behandlingsforskning 2023 (Klinisk behandlingsforskning),miljo,21,12,173.9
 VR,2023,Projektbidrag JPND 2023 (Medicin och Hälsa),projekt_riktad,18,4,
 VR,2023,Exploratory workshops inom konstnärlig forskning 2023 (Konstnärlig forskning),samverkan,15,2,
@@ -1695,7 +1722,7 @@ VR,2023,Projektbidrag JPIAMR 2023 (Medicin och hälsa),projekt_riktad,8,6,18.6
 VR,2023,Projektbidrag FLAG-ERA III 2023 (Naturvetenskap och teknikvetenskap),projekt_riktad,7,2,
 VR,2023,Forskningsbidrag Stora utlysningen 2022 (Naturvetenskap och teknikvetenskap),projekt_oppen,6,6,22.4
 VR,2023,Gästprofessorer 2023 (Vetenskapsrådet),samverkan,6,2,
-VR,2024,Forskningsbidrag Stora utlysningen 2024 (Naturvetenskap och teknikvetenskap),karriar_tidig,1682,304,1269.6
+VR,2024,Forskningsbidrag Stora utlysningen 2024 (Naturvetenskap och teknikvetenskap),projekt_oppen,1681,303,1265.5
 VR,2024,Forskningsbidrag Stora utlysningen 2024 (Medicin och hälsa),projekt_oppen,1433,237,1226.5
 VR,2024,Forskningsbidrag Stora utlysningen 2024 (Humaniora och samhällsvetenskap),projekt_oppen,1050,95,461.8
 VR,2024,Forskningsbidrag Stora utlysningen 2024 (Utbildningsvetenskap),projekt_oppen,340,38,169.1
@@ -1710,7 +1737,7 @@ VR,2024,Internationell postdok 1 2024 (Humaniora och Samhällsvetenskap),karriar
 VR,2024,Internationell postdok 2 2024 (Naturvetenskap och Teknikvetenskap),karriar_postdok,59,10,36.0
 VR,2024,Internationell postdok 1 2024 (Naturvetenskap och Teknikvetenskap),karriar_postdok,55,11,39.6
 VR,2024,Bidrag till forskningsmiljö för registerbaserad forskning 2024 (Vetenskapsrådet),miljo,47,5,67.4
-VR,2024,Internationell postdok 1 2024 (Medicin och hälsa),karriar_postdok,41,9,35.7
+VR,2024,Internationell postdok 1 2024 (Medicin och hälsa),karriar_postdok,40,8,31.8
 VR,2024,Bidrag för planering av klinisk studie inom behandlingsforskning 2024 (Klinisk behandlingsforskning),projekt_riktad,33,19,22.3
 VR,2024,Internationell postdok 2 2024 (Medicin och hälsa),karriar_postdok,33,4,
 VR,2024,Bidrag till tvärvetenskapliga forskningsmiljöer 2024 (Vetenskapsrådet),miljo,27,8,234.4
@@ -1760,18 +1787,40 @@ VR,2025,Samarbete med ISIS om instrumentering/metodik för ESS 2025 (Vetenskapsr
 VR,2025,Gästprofessorer och gästforskare 2025 (Humaniora och samhällsvetenskap),samverkan,9,3,
 VR,2025,Forskarskolor inom gruv- och mineralområdet 2025 (Vetenskapsrådet),miljo,5,2,
 VR,2026,Forskningsbidrag Stora utlysningen 2026 (Naturvetenskap och teknikvetenskap),projekt_oppen,2010,287,1260.0
-VR,2026,Forskningsbidrag Stora utlysningen 2026 (Medicin och hälsa),karriar_mellan,1663,229,1175.6
-VR,2026,Forskningsbidrag Stora utlysningen 2026 (Humaniora och samhällsvetenskap),projekt_oppen,1201,95,457.0
-VR,2026,Forskningsbidrag Stora utlysningen 2026 (Utbildningsvetenskap),projekt_oppen,353,32,155.2
-VR,2026,Bidrag till excellenscenter 2026 (Vetenskapsrådet),infrastruktur,127,0,
+VR,2026,Forskningsbidrag Stora utlysningen 2026 (Medicin och hälsa),karriar_mellan,1655,225,1150.2
+VR,2026,Forskningsbidrag Stora utlysningen 2026 (Humaniora och samhällsvetenskap),projekt_oppen,1200,95,456.7
+VR,2026,Forskningsbidrag Stora utlysningen 2026 (Utbildningsvetenskap),projekt_oppen,353,33,157.9
+VR,2026,Projektbidrag för forskning inom migration och integration 2026 (Humaniora och samhällsvetenskap),projekt_riktad,184,14,69.6
+VR,2026,"Projektbidrag för forskning om demokrati, samhällelig motståndskraft och reformprocesser 2026 (Humaniora och samhällsvetenskap)",projekt_riktad,175,13,63.9
+VR,2026,Bidrag till excellenscenter 2026 (Vetenskapsrådet),infrastruktur,161,10,400.0
+VR,2026,"Projektbidrag för forskning om rasism samt Förintelsen, Förintelsens offer och antisemitism 2026 (Humaniora och samhällsvetenskap)",projekt_riktad,123,17,83.3
 VR,2026,Internationell postdok 1 2026 (Humaniora och samhällsvetenskap),karriar_postdok,115,9,35.7
+VR,2026,Projektbidrag inom primärvården 2026 (Medicin och hälsa),projekt_riktad,108,30,152.2
 VR,2026,Bidrag för strategisk rekrytering av biträdande lektorer 1 2026 (Vetenskapsrådet),karriar_senior,107,22,330.0
 VR,2026,Forskningsbidrag Stora utlysningen 2026 (Konstnärlig forskning),projekt_oppen,103,9,39.9
+VR,2026,Projektbidrag för forskning om antimikrobiell resistens 2026 (Medicin och hälsa),projekt_riktad,94,21,85.0
+VR,2026,"Projektbidrag för forskning om våld i nära relationer, hedersrelaterat våld eller människohandel 2026 (Humaniora och samhällsvetenskap)",projekt_riktad,91,13,61.0
 VR,2026,Internationell postdok 1 2026 (Naturvetenskap och teknikvetenskap),karriar_postdok,76,12,47.2
+VR,2026,Forskningssamarbete Kina-Sverige 2026 (Vetenskapsrådet),samverkan,74,10,5.0
+VR,2026,Projektbidrag för planering av klinisk studie inom behandlingsforskning 2026 (Klinisk behandlingsforskning),projekt_riktad,67,15,17.6
+VR,2026,Excellenskluster för banbrytade teknik 2026 (Teknikvetenskap),okand,65,5,2088.3
+VR,2026,Forskarskola inom humaniora och samhällsvetenskap 2026 (Humaniora och samhällsvetenskap),miljo,59,3,
 VR,2026,Forskningssamarbete Röntgen-Ångström Cluster 2025 (Vetenskapsrådet),projekt_riktad,59,7,49.2
+VR,2026,Bidrag för tillgängliggörande av infrastruktur 2026 (Vetenskapsrådet),infrastruktur,55,8,70.0
 VR,2026,Forskningssamarbete Sydkorea-Sverige 2026 (Vetenskapsrådet),projekt_riktad,53,4,
 VR,2026,Internationell postdok 1 2026 (Medicin och hälsa),karriar_postdok,41,5,20.0
+VR,2026,Bidrag för att rekrytera internationell gästforskare 2026 (Vetenskapsrådet),samverkan,33,8,16.0
+VR,2026,Bidrag till klinisk studie inom behandlingsforskning 2026 (Klinisk behandlingsforskning),miljo,32,12,226.1
+VR,2026,Akutbidrag hantavirus eller ebolavirus 2026 (Medicin och hälsa),projekt_riktad,28,7,12.0
+VR,2026,Proof-of-concept inom infektionsområdet 2026 (Medicin och hälsa),innovation,24,9,17.9
+VR,2026,Projektbidrag BrainHealth 2026 (Vetenskapsrådet),projekt_riktad,22,7,18.7
 VR,2026,Projektbidrag Quant-ERA III 2025 (Naturvetenskap och teknikvetenskap),projekt_riktad,22,3,
-VR,2026,Bidrag för att rekrytera internationell gästforskare 2026 (Vetenskapsrådet),samverkan,15,5,10.0
+VR,2026,Projektbidrag EP PerMed 2025 (Medicin och hälsa),projekt_riktad,19,6,14.6
+VR,2026,Projektbidrag OHAMR 2025 (Medicin och hälsa),projekt_riktad,19,8,32.0
+VR,2026,Projektbidrag ERDERA 2025 (Medicin och hälsa),projekt_riktad,13,4,
+VR,2026,Forskningsbidrag för sektorsövergripande samverkan 2026,projekt_riktad,12,3,
+VR,2026,Forskarskola för forskning om brottslighet 2026 (Humaniora och samhällsvetenskap),miljo,8,2,
 VR,2026,Gästprofessorer 2026 (Humaniora och samhällsvetenskap),samverkan,7,2,
+VR,2026,Projektbidrag ERA4Health 2025 (Klinisk behandlingsforskning),projekt_riktad,6,3,
+VR,2026,Centrumstöd inom antibiotikaresistens 2026 (Medicin och hälsa),infrastruktur,5,3,
 VR,2026,Gästprofessorer 2026 (Naturvetenskap och teknikvetenskap),samverkan,5,1,
