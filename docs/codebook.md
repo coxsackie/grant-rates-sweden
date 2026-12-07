@@ -230,7 +230,7 @@ Funds over time per funder and year, by measure.
 |---|---|
 | `finansiar` | Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all) |
 | `ar` | Decision year of the application (latest date in beslut[]); '*' = all years |
-| `matt` | Measure: committed (per decision year), paid (per payment year), median_grant, median_grant_year (per year of funding) |
+| `matt` | Measure: committed (per decision year), paid (per payment year), median_grant, median_grant_year (per year of funding), kpi (consumer price index, 1980 = 100, in lopande) |
 | `n` | Number of grants behind the value |
 | `lopande` | SEK millions, current prices |
 | `fast` | SEK millions, fixed 2025 prices (CPI) |
@@ -287,6 +287,22 @@ Odds ratios women vs men per funder ('*' area = overall) and research area.
 | `hog` | Upper 95 % CI |
 | `p` | Two-sided p-value |
 | `n` | Decided applications |
+
+### `results/dashboard/university_expected.csv`
+
+Actual and expected grants per university (indirect standardisation: each application gets the grant rate of its call, decision year and grant form). Per university x funder and university x year ('*' = all); at least 20 applications.
+
+| Column | Description |
+|---|---|
+| `larosate` | Coordinating applicant university |
+| `finansiar` | Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all) |
+| `ar` | Decision year of the application (latest date in beslut[]); '*' = all years |
+| `n` | Decided applications |
+| `bev` | Granted applications (actual) |
+| `forvantat` | Expected number of grants |
+| `kvot` | Actual / expected; above 1 = granted more often than expected |
+| `kvot_lag` | Lower 95 % limit (Byar) |
+| `kvot_hog` | Upper 95 % limit (Byar) |
 
 ### `results/funds_per_decision_year.csv`
 

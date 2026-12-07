@@ -229,3 +229,35 @@ def test_price_index_uses_full_years_only():
     full = kpi[kpi.manader == 12].set_index("ar").kpi
     assert f(2030) == pytest.approx(full[2025] / full.iloc[-1])
     assert f(2019) == pytest.approx(full[2025] / full[2019])
+
+
+def test_university_expected_consistent():
+    ue = pd.read_csv(DASH / "university_expected.csv", keep_default_na=False)
+    assert (ue.n >= 20).all()
+    k = ue.kvot.astype(float)
+    assert np.allclose(k, ue.bev / ue.forvantat.astype(float), atol=2e-3)
+    assert (ue.kvot_lag.astype(float) <= k + 1e-9).all() and (k <= ue.kvot_hog.astype(float) + 1e-9).all()
+    # A university's total over all years equals the sum of its years (no year is below 20 for big ones)
+    gu = ue[(ue.larosate == "Göteborgs universitet") & (ue.finansiar == "*")]
+    years = gu[gu.ar != "*"]
+    tot = gu[gu.ar == "*"].iloc[0]
+    assert years.n.sum() == tot.n and years.bev.sum() == tot.bev
+    assert years.forvantat.astype(float).sum() == pytest.approx(float(tot.forvantat), abs=0.1)
+
+
+def test_university_expected_recomputed(con):
+    """Recompute expected grants for one university independently, in pandas."""
+    a = con.execute("SELECT ansokan_id, finansiar, beslutsar, utlysning_titel, bidragsform, status "
+                    "FROM ansokan WHERE status IN ('Beviljad','Avslagen')").df()
+    a["bev"] = (a.status == "Beviljad").astype(int)
+    a["call"] = a.utlysning_titel.fillna("").str.strip().str.replace(r"\s+", " ", regex=True)
+    a["form"] = a.bidragsform.fillna("-")
+    a["p"] = a.groupby(["finansiar", "beslutsar", "call", "form"], dropna=False).bev.transform("mean")
+    ids = con.execute("SELECT DISTINCT o.ansokan_id FROM organisation o JOIN larosate l "
+                      "ON l.organisationsnummer = o.organisationsnummer "
+                      "WHERE o.sokande_org AND l.namn = 'Chalmers Tekniska Högskola AB'").df().ansokan_id
+    g = a[a.ansokan_id.isin(ids)]
+    ue = pd.read_csv(DASH / "university_expected.csv", keep_default_na=False)
+    row = ue[(ue.larosate == "Chalmers Tekniska Högskola AB") & (ue.finansiar == "*") & (ue.ar == "*")].iloc[0]
+    assert len(g) == row.n and g.bev.sum() == row.bev
+    assert g.p.sum() == pytest.approx(float(row.forvantat), abs=0.05)

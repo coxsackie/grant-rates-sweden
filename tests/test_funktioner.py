@@ -103,3 +103,14 @@ def test_ssif_recoding(bygg):
 def test_grant_type(bygg, fin, form, utlysning, vantat):
     kat, oppna = bygg.ladda_bidragstyper()
     assert bygg.bidragstyp(fin, form, utlysning, kat, oppna)[0] == vantat
+
+
+# Byar is accurate from about 5 observed grants; below that its lower limit is too low (conservative).
+@pytest.mark.parametrize("o,e", [(0, 3.0), (5, 4.0), (10, 8.0), (21, 37.78), (504, 439.26), (1662, 1569.64)])
+def test_byar_close_to_exact_poisson(exportera, o, e):
+    from scipy.stats import chi2
+    lo, hi = exportera.byar(o, e)
+    ex_lo = 0.0 if o == 0 else chi2.ppf(0.025, 2 * o) / 2
+    ex_hi = chi2.ppf(0.975, 2 * (o + 1)) / 2
+    assert lo * e == pytest.approx(ex_lo, rel=0.02, abs=1e-6)
+    assert hi * e == pytest.approx(ex_hi, rel=0.02)

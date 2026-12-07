@@ -64,6 +64,14 @@ Sex refers to the main applicant. Odds ratios (women vs men) are given crude, wi
 
 Amounts are decided for the whole grant period, in current prices. Fixed 2025 prices use Statistics Sweden's consumer price index as annual averages (`config/kpi.csv`, built by `src/00_kpi.py`); 2026 uses the 2025 index. For 22 % of Formas grants (from 2019) the API gives no amount, so Formas funds are underestimated.
 
+## Expected grant rate per university
+
+Universities apply to different calls, and competition differs a lot between calls, so a raw grant rate says little about how well a university does. The expected grant rate gives each application the grant rate of everyone who applied in the same call, decision year and grant form. Summed over a university's applications this gives the number of grants it would get if it did as well as everyone else in the same calls. The ratio of actual to expected grants is above 1 when the university is granted more often than others in the same calls, and below 1 when less often. It is shown with a 95 % interval (Byar's approximation to the Poisson distribution) for universities and years with at least 20 applications. The university is the coordinating applicant organisation.
+
+## Funds against inflation
+
+The dashboard compares funds granted per year in current prices with the consumer price index. Both are shown as three-year moving averages, indexed to 2017–2019 = 100, because large calls that only run some years make single years jump. When the funds line is below the price line, the money buys less than in 2017–2019. Research costs are mostly salaries, so a labour cost index might show a somewhat different picture.
+
 ## Privacy and publication
 
 Published tables and the dashboard use aggregated files only. Cells with fewer than 5 applications are removed, and amounts resting on fewer than 5 grants are blanked. Removed cells can in some cases be worked out by subtracting published cells from a total; there is no secondary suppression yet.

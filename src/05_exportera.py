@@ -11,9 +11,12 @@ results/dashboard/sex_or.csv
     Odds ratios women vs men per funder, overall and per research area (from 04b_konsskillnader.py).
 results/dashboard/labels.csv
     Swedish and English names of research areas and subject groups.
+results/dashboard/university_expected.csv
+    Observed and expected grants per university (indirect standardisation on call x year x grant form).
 
 No reference numbers, titles or other row-level fields are exported.
 """
+import math
 from pathlib import Path
 
 import duckdb
@@ -110,6 +113,7 @@ def main():
     pd.DataFrame(rader).round(4).to_csv(UT / "sex_or.csv", index=False)
 
     exportera_tillagg(res)
+    exportera_forvantat()
 
     sv = pd.read_csv(CONFIG / "ssif2025.csv", dtype=str).query("niva in ['1', '3']")
     en = pd.read_csv(CONFIG / "ssif2025_en.csv", dtype=str).set_index("kod").namn_en
@@ -137,6 +141,10 @@ def exportera_tillagg(res):
                    "lopande": round(r.median_msek, 3), "fast": round(r.median_msek_real, 3)},
                   {"finansiar": r.finansiar, "ar": r.ar, "matt": "median_grant_year", "n": r.n,
                    "lopande": None, "fast": round(r.median_per_ar_real, 3)}]
+    # The consumer price index itself, for comparing funds with prices (full years only)
+    kpi = pd.read_csv(CONFIG / "kpi.csv").query("manader == 12 and ar >= 2016")
+    rader += [{"finansiar": "*", "ar": r.ar, "matt": "kpi", "n": None, "lopande": r.kpi, "fast": None}
+              for r in kpi.itertuples()]
     tid = pd.DataFrame(rader)
     tid["n"] = tid.n.astype("Int64")
     tid.to_csv(UT / "funds_time.csv", index=False)
@@ -176,6 +184,53 @@ def exportera_tillagg(res):
     calls.to_csv(UT / "calls.csv", index=False)
     print(f"funds_time.csv {len(tid)}, grant_types.csv {len(typer)}, interdisciplinarity.csv {len(tvar)}, "
           f"calls.csv {len(calls)} rows")
+
+
+def byar(o, e, z=1.96):
+    """95 % interval for observed / expected, with Byar's approximation to the exact Poisson limits of o."""
+    if e <= 0:
+        return math.nan, math.nan
+    lo = 0.0 if o == 0 else o * (1 - 1 / (9 * o) - z / (3 * math.sqrt(o))) ** 3
+    hi = (o + 1) * (1 - 1 / (9 * (o + 1)) + z / (3 * math.sqrt(o + 1))) ** 3
+    return lo / e, hi / e
+
+
+def exportera_forvantat():
+    """Expected grant rate per university (indirect standardisation).
+
+    Each application gets the grant rate of everyone who applied in the same call, decision year and
+    grant form. A university's expected number of grants is the sum of those rates over its
+    applications; observed / expected above 1 means it is granted more often than its mix of calls
+    predicts. Per university and funder, and per university and year ('*' = all). At least 20 applications.
+    """
+    con = duckdb.connect(str(DB), read_only=True)
+    df = con.execute("""
+        WITH sok AS (
+            SELECT o.ansokan_id, any_value(l.namn) AS larosate
+            FROM organisation o JOIN larosate l ON l.organisationsnummer = o.organisationsnummer
+            WHERE o.sokande_org GROUP BY 1),
+        a AS (
+            SELECT a.ansokan_id, a.finansiar, a.beslutsar, (a.status = 'Beviljad')::INT AS bev,
+                   avg((a.status = 'Beviljad')::INT) OVER (PARTITION BY a.finansiar, a.beslutsar,
+                       regexp_replace(trim(a.utlysning_titel), '\\s+', ' ', 'g'), coalesce(a.bidragsform, '-')) AS p
+            FROM ansokan a WHERE a.status IN ('Beviljad', 'Avslagen'))
+        SELECT s.larosate, a.finansiar, a.beslutsar::VARCHAR AS ar, a.bev, a.p
+        FROM a JOIN sok s USING (ansokan_id)""").df()
+    con.close()
+    rader = []
+    for nycklar in (["larosate", "finansiar"], ["larosate"], ["larosate", "ar"]):
+        for k, g in df.groupby(nycklar):
+            d = dict(zip(nycklar, k if isinstance(k, tuple) else (k,)))
+            n, o, e = len(g), int(g.bev.sum()), float(g.p.sum())
+            if n < 20:
+                continue
+            lo, hi = byar(o, e)
+            rader.append({"larosate": d["larosate"], "finansiar": d.get("finansiar", "*"), "ar": d.get("ar", "*"),
+                          "n": n, "bev": o, "forvantat": round(e, 2), "kvot": round(o / e, 4) if e else None,
+                          "kvot_lag": round(lo, 4), "kvot_hog": round(hi, 4)})
+    ut = pd.DataFrame(rader).sort_values(["larosate", "finansiar", "ar"])
+    ut.to_csv(UT / "university_expected.csv", index=False)
+    print(f"university_expected.csv: {len(ut)} rows")
 
 
 if __name__ == "__main__":

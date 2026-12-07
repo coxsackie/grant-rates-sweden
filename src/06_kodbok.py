@@ -196,8 +196,8 @@ DASH = {
         "larosate": ("Receiving university", "Mottagande lärosäte"),
         "bidrag": ("Number of grants", "Antal bidrag")}),
     "results/dashboard/funds_time.csv": (("Funds over time per funder and year, by measure.", "Medel över tid per finansiär och år, per mått."), {
-        "matt": ("Measure: committed (per decision year), paid (per payment year), median_grant, median_grant_year (per year of funding)",
-                 "Mått: committed (per beslutsår), paid (per utbetalningsår), median_grant (typiskt bidrag), median_grant_year (per bidragsår)"),
+        "matt": ("Measure: committed (per decision year), paid (per payment year), median_grant, median_grant_year (per year of funding), kpi (consumer price index, 1980 = 100, in lopande)",
+                 "Mått: committed (per beslutsår), paid (per utbetalningsår), median_grant (typiskt bidrag), median_grant_year (per bidragsår), kpi (konsumentprisindex, 1980 = 100, i lopande)"),
         "n": ("Number of grants behind the value", "Antal bidrag bakom värdet"),
         "lopande": ("SEK millions, current prices", "Miljoner kronor, löpande priser"),
         "fast": ("SEK millions, fixed 2025 prices (CPI)", "Miljoner kronor, fast pris 2025 (KPI)")}),
@@ -217,6 +217,13 @@ DASH = {
         "or": ("Odds ratio; > 1 favours women", "Oddskvot; > 1 gynnar kvinnor"),
         "lag": ("Lower 95 % CI", "Nedre 95 % KI"), "hog": ("Upper 95 % CI", "Övre 95 % KI"),
         "n": ("Decided applications", "Beslutade ansökningar")}),
+    "results/dashboard/university_expected.csv": (("Actual and expected grants per university (indirect standardisation: each application gets the grant rate of its call, decision year and grant form). Per university x funder and university x year ('*' = all); at least 20 applications.",
+                                                   "Faktiskt och förväntat antal beviljade per lärosäte (indirekt standardisering: varje ansökan får beviljandegraden i sin utlysning, sitt beslutsår och sin bidragsform). Per lärosäte × finansiär och lärosäte × år ('*' = alla); minst 20 ansökningar."), {
+        "larosate": ("Coordinating applicant university", "Koordinerande sökande lärosäte"),
+        "n": ("Decided applications", "Beslutade ansökningar"), "bev": ("Granted applications (actual)", "Beviljade ansökningar (faktiskt)"),
+        "forvantat": ("Expected number of grants", "Förväntat antal beviljade"),
+        "kvot": ("Actual / expected; above 1 = granted more often than expected", "Faktiskt / förväntat; över 1 = beviljas oftare än väntat"),
+        "kvot_lag": ("Lower 95 % limit (Byar)", "Nedre 95 %-gräns (Byar)"), "kvot_hog": ("Upper 95 % limit (Byar)", "Övre 95 %-gräns (Byar)")}),
     "results/dashboard/labels.csv": (("Names of SSIF 2025 research areas and subject groups.", "Namn på SSIF 2025-områden och ämnesgrupper."), {
         "kod": ("SSIF code (1 or 3 digits)", "SSIF-kod (1 eller 3 siffror)"), "niva": ("1 = area, 3 = group", "1 = område, 3 = grupp"),
         "sv": ("Swedish name (Statistics Sweden)", "Svenskt namn (SCB)"), "en": ("English name (project translation)", "Engelskt namn (projektets översättning)")}),

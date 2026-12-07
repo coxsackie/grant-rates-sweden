@@ -1,0 +1,438 @@
+larosate,finansiar,ar,n,bev,forvantat,kvot,kvot_lag,kvot_hog
+Blekinge Tekniska Högskola,*,*,166,21,37.78,0.5558,0.3439,0.8497
+Blekinge Tekniska Högskola,*,2020,24,2,4.52,0.4426,0.0497,1.5981
+Blekinge Tekniska Högskola,*,2022,20,3,4.59,0.6533,0.1313,1.9089
+Blekinge Tekniska Högskola,*,2024,20,6,5.81,1.0324,0.377,2.2471
+Blekinge Tekniska Högskola,*,2025,21,3,4.91,0.6106,0.1227,1.7841
+Blekinge Tekniska Högskola,FORMAS,*,32,1,5.16,0.1937,0.0025,1.0778
+Blekinge Tekniska Högskola,VINNOVA,*,50,17,17.76,0.9571,0.5572,1.5324
+Blekinge Tekniska Högskola,VR,*,67,3,12.79,0.2345,0.0471,0.6853
+Chalmers Tekniska Högskola AB,*,*,4201,1155,1013.1,1.1401,1.0753,1.2078
+Chalmers Tekniska Högskola AB,*,2016,389,109,99.9,1.091,0.8958,1.3161
+Chalmers Tekniska Högskola AB,*,2017,474,143,130.36,1.097,0.9245,1.2922
+Chalmers Tekniska Högskola AB,*,2018,420,125,109.91,1.1373,0.9467,1.3551
+Chalmers Tekniska Högskola AB,*,2019,479,126,117.73,1.0702,0.8915,1.2743
+Chalmers Tekniska Högskola AB,*,2020,397,104,86.18,1.2067,0.986,1.4622
+Chalmers Tekniska Högskola AB,*,2021,385,125,99.0,1.2626,1.051,1.5044
+Chalmers Tekniska Högskola AB,*,2022,307,76,76.97,0.9874,0.778,1.2359
+Chalmers Tekniska Högskola AB,*,2023,340,93,83.83,1.1094,0.8954,1.3591
+Chalmers Tekniska Högskola AB,*,2024,294,79,72.07,1.0962,0.8678,1.3662
+Chalmers Tekniska Högskola AB,*,2025,387,101,78.66,1.2839,1.0458,1.5601
+Chalmers Tekniska Högskola AB,*,2026,329,74,58.49,1.2652,0.9934,1.5884
+Chalmers Tekniska Högskola AB,FORMAS,*,1071,192,176.89,1.0854,0.9373,1.2503
+Chalmers Tekniska Högskola AB,FORTE,*,47,3,7.48,0.4013,0.0806,1.1724
+Chalmers Tekniska Högskola AB,VINNOVA,*,873,456,389.48,1.1708,1.0658,1.2834
+Chalmers Tekniska Högskola AB,VR,*,2210,504,439.26,1.1474,1.0494,1.2521
+Enskilda Högskolan Stockholm,*,*,46,5,6.06,0.8248,0.2658,1.9249
+Enskilda Högskolan Stockholm,VR,*,38,5,5.09,0.9814,0.3163,2.2902
+Försvarshögskolan,*,*,137,14,21.18,0.6609,0.361,1.1089
+Försvarshögskolan,*,2024,21,2,3.18,0.629,0.0706,2.271
+Försvarshögskolan,*,2025,31,3,4.15,0.7229,0.1453,2.1123
+Försvarshögskolan,VR,*,113,11,16.45,0.6685,0.3333,1.1963
+Gymnastik och Idrottshögskolan,*,*,108,15,17.02,0.8814,0.493,1.4538
+Gymnastik och Idrottshögskolan,FORTE,*,40,6,4.43,1.3529,0.494,2.9448
+Gymnastik och Idrottshögskolan,VR,*,65,9,12.02,0.7488,0.3417,1.4215
+Göteborgs universitet,*,*,9219,1662,1569.64,1.0588,1.0085,1.111
+Göteborgs universitet,*,2016,359,64,74.84,0.8551,0.6585,1.092
+Göteborgs universitet,*,2017,889,190,170.43,1.1148,0.9619,1.2851
+Göteborgs universitet,*,2018,854,176,171.05,1.0289,0.8825,1.1927
+Göteborgs universitet,*,2019,830,181,167.42,1.0811,0.9293,1.2506
+Göteborgs universitet,*,2020,826,162,144.89,1.1181,0.9525,1.3041
+Göteborgs universitet,*,2021,821,175,160.08,1.0932,0.9372,1.2677
+Göteborgs universitet,*,2022,785,144,144.48,0.9967,0.8405,1.1734
+Göteborgs universitet,*,2023,878,172,158.81,1.0831,0.9273,1.2576
+Göteborgs universitet,*,2024,847,122,118.66,1.0282,0.8538,1.2277
+Göteborgs universitet,*,2025,1168,175,152.7,1.146,0.9825,1.329
+Göteborgs universitet,*,2026,962,101,106.28,0.9503,0.774,1.1547
+Göteborgs universitet,FORMAS,*,1374,236,225.39,1.0471,0.9177,1.1895
+Göteborgs universitet,FORTE,*,1495,240,242.36,0.9903,0.8689,1.1238
+Göteborgs universitet,VINNOVA,*,284,92,103.44,0.8894,0.717,1.0908
+Göteborgs universitet,VR,*,6066,1094,998.44,1.0957,1.0317,1.1626
+Handelshögskolan i Stockholm,*,*,78,18,19.89,0.9052,0.5362,1.4307
+Handelshögskolan i Stockholm,VR,*,39,6,5.18,1.1572,0.4226,2.5188
+Högskolan Dalarna,*,*,373,55,61.66,0.8921,0.672,1.1612
+Högskolan Dalarna,*,2017,34,6,7.13,0.8418,0.3074,1.8322
+Högskolan Dalarna,*,2018,31,4,5.21,0.7674,0.2065,1.9648
+Högskolan Dalarna,*,2019,23,2,3.74,0.5345,0.06,1.9297
+Högskolan Dalarna,*,2020,33,7,5.45,1.2839,0.5144,2.6454
+Högskolan Dalarna,*,2021,36,6,7.95,0.7548,0.2756,1.6429
+Högskolan Dalarna,*,2022,43,8,7.53,1.0619,0.4572,2.0924
+Högskolan Dalarna,*,2023,46,7,8.67,0.8072,0.3234,1.6632
+Högskolan Dalarna,*,2024,45,8,6.51,1.2289,0.5292,2.4217
+Högskolan Dalarna,*,2025,42,3,5.27,0.5688,0.1143,1.6621
+Högskolan Dalarna,*,2026,36,3,3.61,0.8309,0.167,2.4278
+Högskolan Dalarna,FORMAS,*,49,8,7.84,1.0198,0.4391,2.0095
+Högskolan Dalarna,FORTE,*,133,22,22.35,0.9843,0.6166,1.4904
+Högskolan Dalarna,VR,*,179,24,28.37,0.8461,0.542,1.259
+Högskolan Väst,*,*,366,69,83.67,0.8246,0.6416,1.0437
+Högskolan Väst,*,2018,20,6,6.43,0.9337,0.3409,2.0323
+Högskolan Väst,*,2019,23,6,5.26,1.1409,0.4166,2.4833
+Högskolan Väst,*,2020,37,7,7.22,0.9695,0.3884,1.9977
+Högskolan Väst,*,2021,48,9,13.31,0.6761,0.3085,1.2835
+Högskolan Väst,*,2022,40,14,11.38,1.2304,0.6721,2.0646
+Högskolan Väst,*,2023,36,5,7.61,0.6573,0.2118,1.534
+Högskolan Väst,*,2024,35,5,6.51,0.7681,0.2475,1.7926
+Högskolan Väst,*,2025,51,8,9.61,0.8321,0.3583,1.6396
+Högskolan Väst,*,2026,50,4,8.04,0.4976,0.1339,1.274
+Högskolan Väst,FORMAS,*,30,3,5.59,0.537,0.1079,1.5691
+Högskolan Väst,FORTE,*,121,14,20.44,0.6851,0.3742,1.1496
+Högskolan Väst,VINNOVA,*,94,38,40.57,0.9367,0.6628,1.2857
+Högskolan Väst,VR,*,121,14,17.08,0.8196,0.4477,1.3752
+Högskolan i Borås,*,*,492,77,97.11,0.7929,0.6257,0.991
+Högskolan i Borås,*,2016,20,6,5.59,1.0732,0.3919,2.336
+Högskolan i Borås,*,2017,35,5,8.54,0.5856,0.1887,1.3666
+Högskolan i Borås,*,2018,33,12,9.0,1.3337,0.6883,2.3298
+Högskolan i Borås,*,2019,47,11,10.37,1.0608,0.5288,1.8981
+Högskolan i Borås,*,2020,51,6,10.68,0.5616,0.2051,1.2224
+Högskolan i Borås,*,2021,39,6,7.85,0.7648,0.2793,1.6647
+Högskolan i Borås,*,2022,46,9,10.06,0.895,0.4084,1.6991
+Högskolan i Borås,*,2023,56,8,12.57,0.6363,0.274,1.2539
+Högskolan i Borås,*,2024,55,5,6.93,0.7212,0.2324,1.683
+Högskolan i Borås,*,2025,51,2,7.33,0.2729,0.0306,0.9852
+Högskolan i Borås,*,2026,59,7,8.2,0.8539,0.3421,1.7595
+Högskolan i Borås,FORMAS,*,92,6,14.02,0.4279,0.1562,0.9313
+Högskolan i Borås,FORTE,*,114,12,15.79,0.7598,0.3922,1.3273
+Högskolan i Borås,VINNOVA,*,109,44,40.63,1.0829,0.7868,1.4538
+Högskolan i Borås,VR,*,177,15,26.66,0.5625,0.3146,0.9279
+Högskolan i Gävle,*,*,397,37,73.29,0.5048,0.3554,0.6959
+Högskolan i Gävle,*,2017,39,4,7.09,0.564,0.1517,1.444
+Högskolan i Gävle,*,2018,32,3,7.44,0.4035,0.0811,1.1788
+Högskolan i Gävle,*,2019,34,2,7.17,0.2789,0.0313,1.0069
+Högskolan i Gävle,*,2020,40,4,8.32,0.4807,0.1293,1.2307
+Högskolan i Gävle,*,2021,42,6,10.02,0.5985,0.2186,1.3028
+Högskolan i Gävle,*,2022,43,4,9.07,0.441,0.1186,1.129
+Högskolan i Gävle,*,2023,28,5,4.3,1.1636,0.375,2.7155
+Högskolan i Gävle,*,2024,36,4,5.47,0.7306,0.1966,1.8706
+Högskolan i Gävle,*,2025,53,2,7.32,0.2731,0.0307,0.9861
+Högskolan i Gävle,*,2026,35,1,4.34,0.2303,0.003,1.2812
+Högskolan i Gävle,FORMAS,*,78,5,14.55,0.3437,0.1108,0.8022
+Högskolan i Gävle,FORTE,*,138,12,22.1,0.5431,0.2803,0.9487
+Högskolan i Gävle,VINNOVA,*,45,10,14.35,0.6969,0.3336,1.2818
+Högskolan i Gävle,VR,*,136,10,22.3,0.4484,0.2147,0.8247
+Högskolan i Halmstad,*,*,480,92,115.9,0.7938,0.6399,0.9735
+Högskolan i Halmstad,*,2016,29,9,9.98,0.9017,0.4114,1.7117
+Högskolan i Halmstad,*,2017,41,8,11.59,0.6901,0.2971,1.3599
+Högskolan i Halmstad,*,2018,38,16,16.53,0.9677,0.5527,1.5715
+Högskolan i Halmstad,*,2019,35,7,8.39,0.8343,0.3343,1.7191
+Högskolan i Halmstad,*,2020,27,6,7.92,0.7577,0.2767,1.6492
+Högskolan i Halmstad,*,2021,47,9,11.43,0.7873,0.3593,1.4946
+Högskolan i Halmstad,*,2022,47,10,10.63,0.9404,0.4502,1.7295
+Högskolan i Halmstad,*,2023,38,5,8.97,0.5576,0.1797,1.3012
+Högskolan i Halmstad,*,2024,52,8,9.4,0.8507,0.3663,1.6763
+Högskolan i Halmstad,*,2025,73,6,12.64,0.4747,0.1733,1.0333
+Högskolan i Halmstad,*,2026,53,8,8.4,0.9519,0.4098,1.8756
+Högskolan i Halmstad,FORMAS,*,54,4,11.3,0.3541,0.0953,0.9065
+Högskolan i Halmstad,FORTE,*,86,11,11.69,0.9412,0.4692,1.6841
+Högskolan i Halmstad,VINNOVA,*,151,60,63.56,0.944,0.7204,1.2152
+Högskolan i Halmstad,VR,*,189,17,29.36,0.5791,0.3372,0.9273
+Högskolan i Jönköping,*,*,521,49,81.73,0.5995,0.4435,0.7926
+Högskolan i Jönköping,*,2017,50,6,9.5,0.6316,0.2306,1.3748
+Högskolan i Jönköping,*,2018,42,10,9.04,1.1059,0.5294,2.034
+Högskolan i Jönköping,*,2019,38,3,7.25,0.4135,0.0831,1.2082
+Högskolan i Jönköping,*,2020,37,2,6.25,0.3198,0.0359,1.1547
+Högskolan i Jönköping,*,2021,50,8,9.58,0.8353,0.3597,1.6461
+Högskolan i Jönköping,*,2022,39,7,6.91,1.0127,0.4057,2.0868
+Högskolan i Jönköping,*,2023,42,4,6.27,0.6381,0.1717,1.6336
+Högskolan i Jönköping,*,2024,53,3,6.66,0.4505,0.0905,1.3163
+Högskolan i Jönköping,*,2025,81,0,9.14,0.0,0.0,0.4013
+Högskolan i Jönköping,*,2026,72,4,7.53,0.5312,0.1429,1.3599
+Högskolan i Jönköping,FORMAS,*,72,6,13.29,0.4513,0.1648,0.9824
+Högskolan i Jönköping,FORTE,*,211,22,32.31,0.681,0.4266,1.031
+Högskolan i Jönköping,VR,*,232,20,33.99,0.5884,0.3592,0.9087
+Högskolan i Kristianstad,*,*,226,30,37.52,0.7995,0.5393,1.1414
+Högskolan i Kristianstad,*,2017,20,4,4.23,0.9466,0.2547,2.4234
+Högskolan i Kristianstad,*,2024,31,3,4.86,0.6176,0.1241,1.8044
+Högskolan i Kristianstad,*,2025,44,7,6.56,1.0673,0.4276,2.1991
+Högskolan i Kristianstad,*,2026,46,4,4.72,0.8469,0.2278,2.1683
+Högskolan i Kristianstad,FORMAS,*,27,2,5.32,0.3762,0.0423,1.3583
+Högskolan i Kristianstad,FORTE,*,91,12,13.67,0.8779,0.4531,1.5335
+Högskolan i Kristianstad,VR,*,92,12,13.09,0.9165,0.473,1.601
+Högskolan i Skövde,*,*,352,56,82.67,0.6774,0.5117,0.8797
+Högskolan i Skövde,*,2017,37,4,7.75,0.5163,0.1389,1.3219
+Högskolan i Skövde,*,2018,27,5,6.4,0.7809,0.2516,1.8223
+Högskolan i Skövde,*,2019,22,6,6.29,0.9537,0.3483,2.0759
+Högskolan i Skövde,*,2020,33,4,6.38,0.6268,0.1686,1.6048
+Högskolan i Skövde,*,2021,32,7,9.14,0.7657,0.3068,1.5777
+Högskolan i Skövde,*,2022,31,11,10.07,1.0927,0.5447,1.9552
+Högskolan i Skövde,*,2023,34,5,8.77,0.5698,0.1836,1.3298
+Högskolan i Skövde,*,2024,41,4,7.15,0.5595,0.1505,1.4323
+Högskolan i Skövde,*,2025,54,5,10.05,0.4974,0.1603,1.1607
+Högskolan i Skövde,*,2026,24,3,6.08,0.4934,0.0992,1.4416
+Högskolan i Skövde,FORMAS,*,62,1,9.32,0.1073,0.0014,0.597
+Högskolan i Skövde,FORTE,*,70,7,10.97,0.6382,0.2557,1.315
+Högskolan i Skövde,VINNOVA,*,115,42,42.91,0.9787,0.7053,1.323
+Högskolan i Skövde,VR,*,105,6,19.46,0.3083,0.1126,0.671
+Karlstads universitet,*,*,846,140,150.0,0.9333,0.7851,1.1014
+Karlstads universitet,*,2016,39,6,6.96,0.8617,0.3147,1.8757
+Karlstads universitet,*,2017,63,10,11.42,0.8759,0.4193,1.6109
+Karlstads universitet,*,2018,68,15,16.08,0.9327,0.5217,1.5385
+Karlstads universitet,*,2019,70,13,13.05,0.9961,0.5298,1.7034
+Karlstads universitet,*,2020,65,8,10.3,0.7768,0.3345,1.5308
+Karlstads universitet,*,2021,77,17,21.14,0.8042,0.4682,1.2877
+Karlstads universitet,*,2022,81,16,17.64,0.907,0.5181,1.473
+Karlstads universitet,*,2023,79,13,12.57,1.0343,0.5502,1.7687
+Karlstads universitet,*,2024,87,16,12.75,1.2552,0.717,2.0385
+Karlstads universitet,*,2025,105,16,15.12,1.0581,0.6044,1.7184
+Karlstads universitet,*,2026,112,10,12.97,0.7707,0.369,1.4175
+Karlstads universitet,FORMAS,*,160,20,26.05,0.7678,0.4688,1.1859
+Karlstads universitet,FORTE,*,165,27,27.87,0.9688,0.6383,1.4097
+Karlstads universitet,VINNOVA,*,58,24,23.45,1.0234,0.6555,1.5229
+Karlstads universitet,VR,*,463,69,72.64,0.9499,0.7391,1.2022
+Karolinska Institutet,*,*,11112,2343,2100.09,1.1157,1.0709,1.1618
+Karolinska Institutet,*,2016,256,76,69.35,1.0959,0.8634,1.3718
+Karolinska Institutet,*,2017,1186,263,238.52,1.1027,0.9734,1.2443
+Karolinska Institutet,*,2018,984,225,232.99,0.9657,0.8436,1.1005
+Karolinska Institutet,*,2019,976,226,214.8,1.0521,0.9194,1.1986
+Karolinska Institutet,*,2020,953,222,197.53,1.1239,0.9809,1.2819
+Karolinska Institutet,*,2021,974,241,214.23,1.1249,0.9874,1.2763
+Karolinska Institutet,*,2022,906,223,185.22,1.204,1.0511,1.3728
+Karolinska Institutet,*,2023,1024,243,197.49,1.2304,1.0806,1.3953
+Karolinska Institutet,*,2024,1243,219,192.29,1.1389,0.993,1.3002
+Karolinska Institutet,*,2025,1435,236,208.04,1.1344,0.9942,1.2887
+Karolinska Institutet,*,2026,1175,169,149.63,1.1294,0.9655,1.3131
+Karolinska Institutet,FORMAS,*,360,57,55.44,1.0281,0.7786,1.3321
+Karolinska Institutet,FORTE,*,2586,452,398.57,1.134,1.0319,1.2436
+Karolinska Institutet,VINNOVA,*,447,147,150.74,0.9752,0.8239,1.1462
+Karolinska Institutet,VR,*,7719,1687,1495.34,1.1282,1.075,1.1833
+Konstfack,*,*,100,11,12.56,0.8761,0.4368,1.5677
+Konstfack,VR,*,89,8,9.99,0.8009,0.3449,1.5782
+Kungl. Konsthögskolan,*,*,74,12,8.62,1.3927,0.7188,2.433
+Kungl. Konsthögskolan,VR,*,73,12,8.53,1.4067,0.726,2.4574
+Kungliga Musikhögskolan i Stockholm,*,*,60,7,8.69,0.8058,0.3228,1.6604
+Kungliga Musikhögskolan i Stockholm,VR,*,54,5,6.36,0.7857,0.2532,1.8336
+Kungliga Tekniska Högskolan,*,*,5653,1351,1318.72,1.0245,0.9706,1.0806
+Kungliga Tekniska Högskolan,*,2016,438,110,112.75,0.9756,0.8018,1.1758
+Kungliga Tekniska Högskolan,*,2017,604,149,150.75,0.9884,0.8361,1.1605
+Kungliga Tekniska Högskolan,*,2018,589,144,153.11,0.9405,0.7931,1.1073
+Kungliga Tekniska Högskolan,*,2019,588,135,141.21,0.956,0.8016,1.1316
+Kungliga Tekniska Högskolan,*,2020,470,108,107.5,1.0047,0.8241,1.213
+Kungliga Tekniska Högskolan,*,2021,520,120,128.06,0.9371,0.7769,1.1205
+Kungliga Tekniska Högskolan,*,2022,458,111,105.53,1.0518,0.8652,1.2667
+Kungliga Tekniska Högskolan,*,2023,495,134,123.41,1.0858,0.9097,1.286
+Kungliga Tekniska Högskolan,*,2024,448,119,103.71,1.1475,0.9506,1.3731
+Kungliga Tekniska Högskolan,*,2025,546,120,104.78,1.1452,0.9495,1.3694
+Kungliga Tekniska Högskolan,*,2026,497,101,87.91,1.1489,0.9358,1.3961
+Kungliga Tekniska Högskolan,FORMAS,*,1070,167,184.79,0.9037,0.7719,1.0517
+Kungliga Tekniska Högskolan,FORTE,*,125,6,20.21,0.2969,0.1084,0.6463
+Kungliga Tekniska Högskolan,VINNOVA,*,1020,508,471.94,1.0764,0.9848,1.1742
+Kungliga Tekniska Högskolan,VR,*,3438,670,641.79,1.044,0.9664,1.1261
+Linköpings universitet,*,*,6297,1214,1243.01,0.9767,0.9225,1.0332
+Linköpings universitet,*,2016,341,76,79.11,0.9607,0.7569,1.2025
+Linköpings universitet,*,2017,578,116,121.55,0.9544,0.7886,1.1447
+Linköpings universitet,*,2018,552,136,136.1,0.9993,0.8384,1.182
+Linköpings universitet,*,2019,540,112,113.61,0.9858,0.8117,1.1862
+Linköpings universitet,*,2020,482,102,97.8,1.0429,0.8504,1.2661
+Linköpings universitet,*,2021,574,113,128.73,0.8778,0.7234,1.0554
+Linköpings universitet,*,2022,506,117,115.88,1.0096,0.835,1.21
+Linköpings universitet,*,2023,626,119,124.83,0.9533,0.7897,1.1408
+Linköpings universitet,*,2024,639,111,108.92,1.0191,0.8383,1.2272
+Linköpings universitet,*,2025,819,130,125.65,1.0346,0.8644,1.2285
+Linköpings universitet,*,2026,640,82,90.83,0.9028,0.718,1.1206
+Linköpings universitet,FORMAS,*,778,119,120.6,0.9868,0.8174,1.1808
+Linköpings universitet,FORTE,*,886,144,138.24,1.0417,0.8785,1.2264
+Linköpings universitet,VINNOVA,*,676,294,275.67,1.0665,0.9481,1.1956
+Linköpings universitet,VR,*,3957,657,708.51,0.9273,0.8577,1.001
+Linnéuniversitetet,*,*,1680,219,279.47,0.7836,0.6833,0.8946
+Linnéuniversitetet,*,2016,63,9,13.23,0.6804,0.3105,1.2917
+Linnéuniversitetet,*,2017,146,23,25.13,0.9154,0.5801,1.3736
+Linnéuniversitetet,*,2018,151,25,31.38,0.7967,0.5154,1.1761
+Linnéuniversitetet,*,2019,149,16,27.62,0.5793,0.3309,0.9408
+Linnéuniversitetet,*,2020,153,27,27.69,0.9751,0.6424,1.4188
+Linnéuniversitetet,*,2021,142,25,28.94,0.8638,0.5589,1.2752
+Linnéuniversitetet,*,2022,167,28,31.12,0.8998,0.5978,1.3006
+Linnéuniversitetet,*,2023,180,26,29.07,0.8943,0.584,1.3104
+Linnéuniversitetet,*,2024,157,10,20.3,0.4927,0.2359,0.9062
+Linnéuniversitetet,*,2025,207,18,25.28,0.7121,0.4218,1.1254
+Linnéuniversitetet,*,2026,165,12,19.72,0.6085,0.3141,1.063
+Linnéuniversitetet,FORMAS,*,333,44,52.99,0.8303,0.6032,1.1147
+Linnéuniversitetet,FORTE,*,292,42,45.82,0.9166,0.6605,1.239
+Linnéuniversitetet,VINNOVA,*,73,31,30.93,1.0023,0.6809,1.4227
+Linnéuniversitetet,VR,*,982,102,149.72,0.6813,0.5555,0.827
+Luleå tekniska universitet,*,*,2512,563,661.29,0.8514,0.7825,0.9247
+Luleå tekniska universitet,*,2016,207,57,68.42,0.8331,0.6309,1.0794
+Luleå tekniska universitet,*,2017,239,52,72.35,0.7188,0.5368,0.9426
+Luleå tekniska universitet,*,2018,224,55,68.88,0.7985,0.6015,1.0394
+Luleå tekniska universitet,*,2019,230,62,63.53,0.976,0.7482,1.2512
+Luleå tekniska universitet,*,2020,181,55,54.76,1.0043,0.7565,1.3073
+Luleå tekniska universitet,*,2021,197,42,53.41,0.7864,0.5667,1.063
+Luleå tekniska universitet,*,2022,218,64,60.34,1.0607,0.8168,1.3545
+Luleå tekniska universitet,*,2023,249,52,64.87,0.8016,0.5986,1.0512
+Luleå tekniska universitet,*,2024,235,49,62.53,0.7836,0.5796,1.036
+Luleå tekniska universitet,*,2025,306,52,59.81,0.8695,0.6493,1.1402
+Luleå tekniska universitet,*,2026,226,23,32.4,0.7098,0.4498,1.0652
+Luleå tekniska universitet,FORMAS,*,772,97,118.67,0.8174,0.6628,0.9972
+Luleå tekniska universitet,FORTE,*,161,14,23.94,0.5849,0.3195,0.9814
+Luleå tekniska universitet,VINNOVA,*,819,388,382.87,1.0134,0.9151,1.1194
+Luleå tekniska universitet,VR,*,760,64,135.82,0.4712,0.3629,0.6017
+Lunds universitet,*,*,12506,2432,2334.69,1.0417,1.0007,1.0839
+Lunds universitet,*,2016,649,170,158.08,1.0754,0.9198,1.2498
+Lunds universitet,*,2017,1199,253,248.65,1.0175,0.896,1.1509
+Lunds universitet,*,2018,1256,308,280.29,1.0988,0.9795,1.2287
+Lunds universitet,*,2019,1193,263,248.01,1.0604,0.9361,1.1967
+Lunds universitet,*,2020,1057,207,202.07,1.0244,0.8896,1.1739
+Lunds universitet,*,2021,1156,230,238.04,0.9662,0.8454,1.0995
+Lunds universitet,*,2022,1073,199,212.41,0.9369,0.8112,1.0765
+Lunds universitet,*,2023,1147,231,219.15,1.0541,0.9225,1.1992
+Lunds universitet,*,2024,1124,192,179.66,1.0687,0.9228,1.231
+Lunds universitet,*,2025,1421,214,196.85,1.0871,0.9463,1.243
+Lunds universitet,*,2026,1231,165,151.49,1.0892,0.9293,1.2687
+Lunds universitet,FORMAS,*,2383,373,379.77,0.9822,0.885,1.0871
+Lunds universitet,FORTE,*,1190,172,181.99,0.9451,0.8091,1.0974
+Lunds universitet,VINNOVA,*,768,381,339.47,1.1223,1.0124,1.2409
+Lunds universitet,VR,*,8165,1506,1433.46,1.0506,0.9982,1.105
+Malmö Universitet,*,*,1327,181,214.78,0.8427,0.7244,0.9748
+Malmö Universitet,*,2016,60,6,10.62,0.565,0.2063,1.2299
+Malmö Universitet,*,2017,108,12,19.15,0.6266,0.3234,1.0947
+Malmö Universitet,*,2018,92,16,21.91,0.7304,0.4172,1.1862
+Malmö Universitet,*,2019,95,19,19.52,0.9736,0.5859,1.5204
+Malmö Universitet,*,2020,103,11,17.61,0.6246,0.3114,1.1177
+Malmö Universitet,*,2021,110,17,19.89,0.8548,0.4977,1.3687
+Malmö Universitet,*,2022,127,24,24.8,0.9679,0.62,1.4402
+Malmö Universitet,*,2023,160,28,26.48,1.0574,0.7025,1.5283
+Malmö Universitet,*,2024,148,13,19.01,0.684,0.3638,1.1697
+Malmö Universitet,*,2025,186,18,21.46,0.8388,0.4969,1.3257
+Malmö Universitet,*,2026,138,17,14.35,1.1846,0.6897,1.8967
+Malmö Universitet,FORMAS,*,164,30,28.19,1.0643,0.7179,1.5194
+Malmö Universitet,FORTE,*,284,37,42.11,0.8787,0.6186,1.2112
+Malmö Universitet,VINNOVA,*,62,25,29.76,0.84,0.5434,1.24
+Malmö Universitet,VR,*,817,89,114.72,0.7758,0.623,0.9547
+Marie Cederschiöld högskola,*,*,132,16,19.09,0.838,0.4787,1.361
+Marie Cederschiöld högskola,*,2026,21,2,2.25,0.8905,0.1,3.2152
+Marie Cederschiöld högskola,FORTE,*,73,9,10.26,0.8771,0.4002,1.6651
+Marie Cederschiöld högskola,VR,*,49,4,6.94,0.5766,0.1551,1.4762
+Mittuniversitetet,*,*,751,100,150.18,0.6659,0.5418,0.8099
+Mittuniversitetet,*,2016,24,4,6.28,0.6367,0.1713,1.6301
+Mittuniversitetet,*,2017,45,4,7.5,0.5332,0.1435,1.3652
+Mittuniversitetet,*,2018,57,9,15.97,0.5635,0.2571,1.0698
+Mittuniversitetet,*,2019,54,6,10.62,0.565,0.2063,1.2297
+Mittuniversitetet,*,2020,69,15,14.03,1.0693,0.598,1.7637
+Mittuniversitetet,*,2021,74,12,17.06,0.7035,0.3631,1.229
+Mittuniversitetet,*,2022,81,12,19.26,0.623,0.3216,1.0884
+Mittuniversitetet,*,2023,86,10,15.51,0.6448,0.3087,1.1859
+Mittuniversitetet,*,2024,70,7,12.85,0.5448,0.2183,1.1225
+Mittuniversitetet,*,2025,104,11,17.92,0.6139,0.3061,1.0986
+Mittuniversitetet,*,2026,87,10,13.18,0.7585,0.3631,1.395
+Mittuniversitetet,FORMAS,*,131,16,21.84,0.7327,0.4185,1.1899
+Mittuniversitetet,FORTE,*,144,11,22.89,0.4806,0.2396,0.86
+Mittuniversitetet,VINNOVA,*,139,52,56.12,0.9265,0.6919,1.2151
+Mittuniversitetet,VR,*,337,21,49.33,0.4257,0.2634,0.6507
+Mälardalens Universitet,*,*,859,182,216.9,0.8391,0.7216,0.9703
+Mälardalens Universitet,*,2016,50,17,16.26,1.0457,0.6088,1.6744
+Mälardalens Universitet,*,2017,62,13,16.43,0.7915,0.421,1.3535
+Mälardalens Universitet,*,2018,67,26,24.12,1.0778,0.7039,1.5793
+Mälardalens Universitet,*,2019,58,7,14.74,0.4749,0.1903,0.9785
+Mälardalens Universitet,*,2020,85,22,23.08,0.9532,0.5972,1.4432
+Mälardalens Universitet,*,2021,82,25,23.77,1.0517,0.6804,1.5527
+Mälardalens Universitet,*,2022,67,18,21.95,0.8201,0.4858,1.2962
+Mälardalens Universitet,*,2023,89,18,26.27,0.6852,0.4059,1.083
+Mälardalens Universitet,*,2024,87,19,18.09,1.0501,0.6319,1.6399
+Mälardalens Universitet,*,2025,124,13,21.78,0.5968,0.3175,1.0206
+Mälardalens Universitet,*,2026,88,4,10.41,0.3842,0.1034,0.9837
+Mälardalens Universitet,FORMAS,*,50,7,7.99,0.8758,0.3509,1.8046
+Mälardalens Universitet,FORTE,*,180,34,33.93,1.0021,0.6939,1.4004
+Mälardalens Universitet,VINNOVA,*,258,111,116.39,0.9537,0.7845,1.1485
+Mälardalens Universitet,VR,*,371,30,58.58,0.5121,0.3454,0.7311
+Röda Korsets Högskola,*,*,44,8,6.49,1.2336,0.5312,2.4308
+Röda Korsets Högskola,FORTE,*,36,8,5.17,1.5464,0.6658,3.0472
+Sophiahemmet Ideell Förening,*,*,62,4,10.05,0.3981,0.1071,1.0193
+Sophiahemmet Ideell Förening,FORTE,*,29,1,4.19,0.2384,0.0031,1.3264
+Sophiahemmet Ideell Förening,VR,*,27,3,4.63,0.6483,0.1303,1.8943
+Stockholms konstnärliga högskola,*,*,133,18,18.65,0.9653,0.5718,1.5258
+Stockholms konstnärliga högskola,VR,*,128,17,16.89,1.0065,0.586,1.6116
+Stockholms universitet,*,*,8041,1609,1330.99,1.2089,1.1505,1.2694
+Stockholms universitet,*,2016,435,115,92.7,1.2405,1.0242,1.4891
+Stockholms universitet,*,2017,803,178,150.84,1.1801,1.0131,1.3668
+Stockholms universitet,*,2018,834,183,171.33,1.0681,0.9189,1.2346
+Stockholms universitet,*,2019,735,180,137.64,1.3078,1.1237,1.5134
+Stockholms universitet,*,2020,694,147,119.6,1.2291,1.0384,1.4446
+Stockholms universitet,*,2021,699,175,135.35,1.2929,1.1084,1.4993
+Stockholms universitet,*,2022,715,148,116.48,1.2706,1.0742,1.4926
+Stockholms universitet,*,2023,738,141,121.7,1.1586,0.9752,1.3664
+Stockholms universitet,*,2024,708,103,94.97,1.0846,0.8852,1.3154
+Stockholms universitet,*,2025,885,133,107.61,1.2359,1.0348,1.4648
+Stockholms universitet,*,2026,795,106,82.76,1.2808,1.0486,1.5491
+Stockholms universitet,FORMAS,*,1354,288,227.16,1.2679,1.1256,1.4231
+Stockholms universitet,FORTE,*,1120,232,182.87,1.2687,1.1107,1.4429
+Stockholms universitet,VINNOVA,*,136,48,51.57,0.9308,0.6862,1.2341
+Stockholms universitet,VR,*,5431,1041,869.4,1.1974,1.1257,1.2724
+Sveriges Lantbruksuniversitet,*,*,6377,1131,1140.24,0.9919,0.9349,1.0514
+Sveriges Lantbruksuniversitet,*,2016,537,107,109.19,0.9799,0.8031,1.1842
+Sveriges Lantbruksuniversitet,*,2017,622,141,142.53,0.9892,0.8327,1.1667
+Sveriges Lantbruksuniversitet,*,2018,639,136,141.61,0.9604,0.8058,1.1361
+Sveriges Lantbruksuniversitet,*,2019,654,119,120.82,0.9849,0.8159,1.1786
+Sveriges Lantbruksuniversitet,*,2020,665,95,111.21,0.8542,0.6911,1.0443
+Sveriges Lantbruksuniversitet,*,2021,628,120,113.29,1.0592,0.8782,1.2665
+Sveriges Lantbruksuniversitet,*,2022,548,121,103.22,1.1723,0.9727,1.4008
+Sveriges Lantbruksuniversitet,*,2023,543,95,94.93,1.0007,0.8096,1.2234
+Sveriges Lantbruksuniversitet,*,2024,326,58,57.42,1.0101,0.767,1.3058
+Sveriges Lantbruksuniversitet,*,2025,571,71,73.96,0.96,0.7498,1.211
+Sveriges Lantbruksuniversitet,*,2026,644,68,72.07,0.9436,0.7327,1.1962
+Sveriges Lantbruksuniversitet,FORMAS,*,4278,802,722.92,1.1094,1.0339,1.1889
+Sveriges Lantbruksuniversitet,FORTE,*,42,5,7.24,0.6909,0.2227,1.6124
+Sveriges Lantbruksuniversitet,VINNOVA,*,179,65,66.37,0.9794,0.7558,1.2483
+Sveriges Lantbruksuniversitet,VR,*,1878,259,343.71,0.7535,0.6646,0.8511
+Södertörns högskola,*,*,955,90,128.64,0.6996,0.5626,0.86
+Södertörns högskola,*,2016,24,2,3.38,0.5917,0.0665,2.1363
+Södertörns högskola,*,2017,78,8,13.09,0.6114,0.2632,1.2047
+Södertörns högskola,*,2018,75,7,11.72,0.5971,0.2392,1.2304
+Södertörns högskola,*,2019,73,11,12.04,0.9134,0.4553,1.6344
+Södertörns högskola,*,2020,74,9,11.11,0.8101,0.3697,1.5379
+Södertörns högskola,*,2021,89,13,12.74,1.0206,0.5429,1.7454
+Södertörns högskola,*,2022,109,13,15.26,0.8521,0.4533,1.4572
+Södertörns högskola,*,2023,95,10,13.71,0.7293,0.3491,1.3412
+Södertörns högskola,*,2024,93,7,10.4,0.6733,0.2697,1.3873
+Södertörns högskola,*,2025,151,9,14.78,0.6091,0.278,1.1564
+Södertörns högskola,*,2026,94,1,10.42,0.096,0.0013,0.534
+Södertörns högskola,FORMAS,*,136,22,22.17,0.9923,0.6216,1.5024
+Södertörns högskola,FORTE,*,139,12,19.54,0.614,0.3169,1.0727
+Södertörns högskola,VR,*,662,50,80.26,0.6229,0.4623,0.8213
+Tekniska Högskolan i Jönköping AB,*,*,76,35,29.94,1.1691,0.8142,1.626
+Tekniska Högskolan i Jönköping AB,VINNOVA,*,76,35,29.94,1.1691,0.8142,1.626
+Umeå universitet,*,*,5482,913,955.59,0.9554,0.8944,1.0195
+Umeå universitet,*,2016,265,61,57.25,1.0655,0.815,1.3687
+Umeå universitet,*,2017,546,83,102.8,0.8074,0.6431,1.0009
+Umeå universitet,*,2018,507,122,106.36,1.147,0.9525,1.3696
+Umeå universitet,*,2019,458,91,89.31,1.0189,0.8203,1.251
+Umeå universitet,*,2020,453,78,86.07,0.9062,0.7163,1.131
+Umeå universitet,*,2021,510,98,102.56,0.9556,0.7758,1.1646
+Umeå universitet,*,2022,486,79,93.15,0.8481,0.6714,1.057
+Umeå universitet,*,2023,509,80,88.77,0.9012,0.7145,1.1216
+Umeå universitet,*,2024,518,82,76.92,1.066,0.8478,1.3232
+Umeå universitet,*,2025,651,85,88.19,0.9638,0.7698,1.1918
+Umeå universitet,*,2026,579,54,64.2,0.8411,0.6318,1.0974
+Umeå universitet,FORMAS,*,908,129,149.06,0.8654,0.7225,1.0283
+Umeå universitet,FORTE,*,895,125,132.9,0.9406,0.7829,1.1207
+Umeå universitet,VINNOVA,*,145,41,45.47,0.9018,0.647,1.2234
+Umeå universitet,VR,*,3534,618,628.17,0.9838,0.9078,1.0645
+Uppsala universitet,*,*,12617,2251,2237.36,1.0061,0.965,1.0485
+Uppsala universitet,*,2016,644,140,128.92,1.0859,0.9135,1.2814
+Uppsala universitet,*,2017,1173,231,223.95,1.0315,0.9027,1.1734
+Uppsala universitet,*,2018,1118,241,230.8,1.0442,0.9165,1.1847
+Uppsala universitet,*,2019,1121,199,213.9,0.9304,0.8056,1.069
+Uppsala universitet,*,2020,1127,196,207.27,0.9456,0.8178,1.0877
+Uppsala universitet,*,2021,1126,213,222.76,0.9562,0.8321,1.0936
+Uppsala universitet,*,2022,1122,200,217.25,0.9206,0.7974,1.0574
+Uppsala universitet,*,2023,1229,235,230.98,1.0174,0.8915,1.1562
+Uppsala universitet,*,2024,1215,212,197.82,1.0717,0.9323,1.2261
+Uppsala universitet,*,2025,1455,215,206.64,1.0404,0.906,1.1892
+Uppsala universitet,*,2026,1287,169,157.08,1.0759,0.9198,1.2509
+Uppsala universitet,FORMAS,*,1606,219,240.48,0.9107,0.794,1.0396
+Uppsala universitet,FORTE,*,1076,195,180.34,1.0813,0.9348,1.2442
+Uppsala universitet,VINNOVA,*,547,218,203.21,1.0728,0.9351,1.225
+Uppsala universitet,VR,*,9388,1619,1613.33,1.0035,0.9552,1.0536
+Örebro universitet,*,*,1542,231,267.28,0.8643,0.7564,0.9832
+Örebro universitet,*,2016,66,18,14.62,1.2311,0.7293,1.9458
+Örebro universitet,*,2017,102,12,18.29,0.6561,0.3386,1.1462
+Örebro universitet,*,2018,105,26,22.82,1.1394,0.7441,1.6696
+Örebro universitet,*,2019,122,22,24.06,0.9145,0.5729,1.3846
+Örebro universitet,*,2020,135,18,25.96,0.6934,0.4107,1.0959
+Örebro universitet,*,2021,152,30,29.62,1.0129,0.6833,1.446
+Örebro universitet,*,2022,166,33,36.63,0.9009,0.62,1.2653
+Örebro universitet,*,2023,169,23,31.17,0.7379,0.4676,1.1073
+Örebro universitet,*,2024,155,15,22.17,0.6765,0.3784,1.1159
+Örebro universitet,*,2025,208,21,26.59,0.7898,0.4887,1.2073
+Örebro universitet,*,2026,162,13,15.35,0.8469,0.4505,1.4483
+Örebro universitet,FORMAS,*,262,41,39.26,1.0444,0.7494,1.4169
+Örebro universitet,FORTE,*,370,47,57.42,0.8185,0.6014,1.0885
+Örebro universitet,VINNOVA,*,123,50,48.16,1.0381,0.7704,1.3687
+Örebro universitet,VR,*,787,93,122.43,0.7596,0.6131,0.9306

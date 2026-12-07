@@ -62,6 +62,28 @@
   .lx-mtable th { position: static; padding: var(--cds-pad-xs) var(--cds-pad-sm); font-weight: var(--cds-font-weight-medium); }
   [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
   [data-dash-source-state=empty] { color: transparent; }
+
+  .lx [hidden] { display: none !important; }
+  @media (max-width: 640px) { .lx-selbar { position: static; } }
+  .lx-field.off { opacity: .4; }
+  .lx-field.off * { cursor: not-allowed; }
+  .lx-filternote { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; min-height: 1em; }
+  .lx-hls { display: flex; flex-direction: column; gap: var(--cds-gap-md); margin: 0; padding: 0; list-style: none; }
+  .lx-hl { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--cds-gap-sm); border-bottom: 1px solid var(--color-border-line); padding-bottom: var(--cds-gap-sm); }
+  .lx-hl p { margin: 0; max-width: 70ch; font-size: var(--cds-font-size-body); line-height: 1.5; }
+  .lx-hl b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .lx-go { font: inherit; font-size: var(--cds-font-size-caption); background: none; border: 1px solid var(--color-border-line); border-radius: 999px; color: var(--color-fg); padding: 2px var(--cds-pad-sm); cursor: pointer; white-space: nowrap; }
+  .lx-sparks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--cds-gap-md); }
+  .lx-spark { min-height: 6.5rem; position: relative; }
+  .lx-spark text { font-family: var(--font-anthropic-sans); font-size: 11px; fill: var(--color-fg-muted); }
+  .lx-spark text.strong { fill: var(--color-fg); font-weight: 500; }
+  .lx-lead { font-size: var(--cds-font-size-body); margin: 0; max-width: 75ch; line-height: 1.5; }
+  .lx-lead b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .lx-info { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); max-width: 80ch; }
+  .lx-info summary { cursor: pointer; color: var(--color-fg); }
+  .lx-info p { margin: var(--cds-gap-xs) 0 0; line-height: 1.5; }
+  .lx-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--cds-gap-md); }
+  .lx-sub2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-md) 0 0; }
 </style>
 
 <div class="lx lang-sv" id="lx">
@@ -76,8 +98,17 @@
     </div>
   </header>
 
+  <nav class="lx-tabs" aria-label="Vyer / Views">
+    <button type="button" data-param="tab" data-value="overview"><span class="sv">Översikt</span><span class="en">Overview</span></button>
+    <button type="button" data-param="tab" data-value="rate"><span class="sv">Beviljandegrad</span><span class="en">Grant rates</span></button>
+    <button type="button" data-param="tab" data-value="money"><span class="sv">Pengarna</span><span class="en">The money</span></button>
+    <button type="button" data-param="tab" data-value="competition"><span class="sv">Konkurrens</span><span class="en">Competition</span></button>
+    <button type="button" data-param="tab" data-value="university"><span class="sv">Lärosäte</span><span class="en">University</span></button>
+    <button type="button" data-param="tab" data-value="about"><span class="sv">Om datan</span><span class="en">About the data</span></button>
+  </nav>
+
   <section class="lx-filters" aria-label="Filter">
-    <div class="lx-field"><span class="lbl"><span class="sv">Finansiär</span><span class="en">Funder</span></span>
+    <div class="lx-field" data-filter="fin"><span class="lbl"><span class="sv">Finansiär</span><span class="en">Funder</span></span>
       <div class="lx-seg" role="group">
         <button type="button" data-param="fin" data-value="*"><span class="sv">Alla</span><span class="en">All</span></button>
         <button type="button" data-param="fin" data-value="VR">VR</button>
@@ -86,49 +117,37 @@
         <button type="button" data-param="fin" data-value="VINNOVA">Vinnova</button>
       </div>
     </div>
-    <label class="lx-field"><span class="lbl"><span class="sv">Beslutsår</span><span class="en">Decision year</span></span>
+    <label class="lx-field" data-filter="ar"><span class="lbl"><span class="sv">Beslutsår</span><span class="en">Decision year</span></span>
       <select id="lx-year" data-draw="year" data-source="cube" aria-label="Beslutsår / Decision year"></select></label>
-    <label class="lx-field"><span class="lbl"><span class="sv">Lärosäte (sökande)</span><span class="en">University (applicant)</span></span>
+    <label class="lx-field" data-filter="uni"><span class="lbl"><span class="sv">Lärosäte (sökande)</span><span class="en">University (applicant)</span></span>
       <select id="lx-uni" data-draw="uni" data-source="cube" aria-label="Lärosäte / University"></select></label>
-    <div class="lx-field"><span class="lbl"><span class="sv">Huvudsökandes kön</span><span class="en">Main applicant's sex</span></span>
+    <div class="lx-field" data-filter="kon"><span class="lbl"><span class="sv">Huvudsökandes kön</span><span class="en">Main applicant's sex</span></span>
       <div class="lx-seg" role="group">
         <button type="button" data-param="kon" data-value="*"><span class="sv">Alla</span><span class="en">All</span></button>
         <button type="button" data-param="kon" data-value="K"><span class="sv">Kvinnor</span><span class="en">Women</span></button>
         <button type="button" data-param="kon" data-value="M"><span class="sv">Män</span><span class="en">Men</span></button>
       </div>
     </div>
-    <label class="lx-field"><span class="lbl"><span class="sv">Forskningsområde</span><span class="en">Research area</span></span>
+    <label class="lx-field" data-filter="omr"><span class="lbl"><span class="sv">Forskningsområde</span><span class="en">Research area</span></span>
       <select id="lx-omr" data-draw="omr" data-source="labels" aria-label="Forskningsområde / Research area"></select></label>
-    <label class="lx-field"><span class="lbl"><span class="sv">Ämnesgrupp</span><span class="en">Subject group</span></span>
+    <label class="lx-field" data-filter="grp"><span class="lbl"><span class="sv">Ämnesgrupp</span><span class="en">Subject group</span></span>
       <select id="lx-grp" data-draw="grp" data-source="labels" aria-label="Ämnesgrupp / Subject group"></select></label>
-    <div class="lx-field"><span class="lbl"><span class="sv">Räknesätt för ämnen</span><span class="en">Subject counting</span></span>
+    <div class="lx-field" data-filter="met"><span class="lbl"><span class="sv">Räknesätt för ämnen</span><span class="en">Subject counting</span></span>
       <div class="lx-seg" role="group">
         <button type="button" data-param="met" data-value="first"><span class="sv">Första ämne</span><span class="en">First subject</span></button>
         <button type="button" data-param="met" data-value="frac"><span class="sv">Fraktionerad</span><span class="en">Fractional</span></button>
       </div>
     </div>
-    <button type="button" class="lx-reset"><span class="sv">Återställ</span><span class="en">Reset</span></button>
+    <button type="button" class="lx-reset" id="lx-resetall"><span class="sv">Återställ filter</span><span class="en">Reset filters</span></button>
   </section>
+  <p class="lx-filternote" data-draw="filternote">—</p>
 
   <div class="lx-selbar" role="status" aria-live="polite">
     <span class="lx-sellabel"><span class="sv">Graferna visar</span><span class="en">Charts show</span></span>
     <p class="lx-sel" data-draw="selection" data-source="rates">—</p>
   </div>
 
-  <nav class="lx-tabs" aria-label="Vyer / Views">
-    <button type="button" data-param="tab" data-value="overview"><span class="sv">Översikt</span><span class="en">Overview</span></button>
-    <button type="button" data-param="tab" data-value="compare"><span class="sv">Jämför</span><span class="en">Compare</span></button>
-    <button type="button" data-param="tab" data-value="trends"><span class="sv">Trender</span><span class="en">Trends</span></button>
-    <button type="button" data-param="tab" data-value="funds"><span class="sv">Medel</span><span class="en">Funds</span></button>
-    <button type="button" data-param="tab" data-value="types"><span class="sv">Bidragstyper</span><span class="en">Grant types</span></button>
-    <button type="button" data-param="tab" data-value="university"><span class="sv">Lärosäte</span><span class="en">University</span></button>
-    <button type="button" data-param="tab" data-value="sex"><span class="sv">Kön</span><span class="en">Sex</span></button>
-    <button type="button" data-param="tab" data-value="interdisc"><span class="sv">Tvärvetenskap</span><span class="en">Interdisciplinarity</span></button>
-    <button type="button" data-param="tab" data-value="competition"><span class="sv">Konkurrens</span><span class="en">Competition</span></button>
-    <button type="button" data-param="tab" data-value="method"><span class="sv">Metod</span><span class="en">Method</span></button>
-    <button type="button" data-param="tab" data-value="technical"><span class="sv">Teknisk metod</span><span class="en">Technical method</span></button>
-  </nav>
-
+  <!-- 1. Overview -->
   <section id="overview" data-tab="overview" hidden>
     <div class="lx-kpis">
       <div class="lx-kpi"><span class="lbl"><span class="sv">Beslutade ansökningar</span><span class="en">Decided applications</span></span>
@@ -140,70 +159,101 @@
         <span class="note"><span class="sv">95 % KI</span><span class="en">95 % CI</span> <span data-draw="kpi_ci" data-source="rates">—</span></span></div>
       <div class="lx-kpi"><span class="lbl"><span class="sv">Beviljade medel</span><span class="en">Granted funds</span></span>
         <span class="big" data-draw="kpi_msek" data-source="rates">—</span>
-        <span class="note"><span class="sv">Formas underskattas, se Metod</span><span class="en">Formas is underestimated, see Method</span></span></div>
+        <span class="note"><span class="sv">Formas underskattas, se Om datan</span><span class="en">Formas is underestimated, see About the data</span></span></div>
     </div>
-    <div class="lx-grid">
-      <div class="lx-card" id="card-trend">
-        <h2><span class="sv">Beviljandegrad per beslutsår</span><span class="en">Grant rate per decision year</span></h2>
-        <p class="note"><span class="sv">Band: 95 % konfidensintervall (Wilson). 2016 är ofullständigt, 2026 gäller januari–oktober.</span><span class="en">Bands: 95 % confidence interval (Wilson). 2016 is incomplete, 2026 covers January–October.</span></p>
-        <div class="lx-chart" data-draw="ov_trend" data-source="rates"></div>
-      </div>
-      <div class="lx-card" id="card-volume">
-        <h2><span class="sv">Beslutade ansökningar per år</span><span class="en">Decided applications per year</span></h2>
-        <p class="note"><span class="sv">Mörk del: beviljade.</span><span class="en">Dark part: granted.</span></p>
-        <div class="lx-chart" data-draw="ov_volume" data-source="rates"></div>
-      </div>
+    <div class="lx-card" id="card-headlines">
+      <h2><span class="sv">Det viktigaste</span><span class="en">Key findings</span></h2>
+      <p class="note"><span class="sv">Räknat på alla ansökningar, oberoende av filtren. 2025 är det senaste hela året.</span><span class="en">Computed on all applications, regardless of the filters. 2025 is the latest full year.</span></p>
+      <ul class="lx-hls" data-draw="headlines" data-source="rates funds_time sex_or university_expected"></ul>
+    </div>
+    <div class="lx-card" id="card-sparks">
+      <h2><span class="sv">Beviljandegrad per finansiär och år</span><span class="en">Grant rate per funder and year</span></h2>
+      <p class="note"><span class="sv">Alla ansökningar, oberoende av filtren. 2016 är ofullständigt, 2026 gäller januari–oktober.</span><span class="en">All applications, regardless of the filters. 2016 is incomplete, 2026 covers January–October.</span></p>
+      <div class="lx-sparks" data-draw="sparks" data-source="rates"></div>
+    </div>
+    <div class="lx-card" id="card-volume">
+      <h2><span class="sv">Beslutade ansökningar per år, för filtren ovan</span><span class="en">Decided applications per year, for the filters above</span></h2>
+      <p class="note"><span class="sv">Mörk del: beviljade.</span><span class="en">Dark part: granted.</span></p>
+      <div class="lx-chart" data-draw="ov_volume" data-source="rates"></div>
     </div>
   </section>
 
-  <section id="compare" data-tab="compare" hidden>
-    <div class="lx-card">
-      <div class="lx-head">
-        <h2><span class="sv">Jämför beviljandegrad</span><span class="en">Compare grant rates</span></h2>
+  <!-- 2. Grant rates -->
+  <section id="rate" data-tab="rate" hidden>
+    <div class="lx-card" id="card-rate">
+      <h2><span class="sv">Var är det lättast och svårast att få bidrag?</span><span class="en">Where is it easiest and hardest to get a grant?</span></h2>
+      <div class="lx-trendbar">
+        <span class="lbl lx-info"><span class="sv">Jämför efter</span><span class="en">Compare by</span></span>
         <div class="lx-seg" role="group" aria-label="Jämför efter / Compare by">
           <button type="button" data-param="dim" data-value="finansiar"><span class="sv">Finansiär</span><span class="en">Funder</span></button>
           <button type="button" data-param="dim" data-value="omrade"><span class="sv">Område</span><span class="en">Area</span></button>
           <button type="button" data-param="dim" data-value="grupp"><span class="sv">Ämnesgrupp</span><span class="en">Subject group</span></button>
           <button type="button" data-param="dim" data-value="larosate"><span class="sv">Lärosäte</span><span class="en">University</span></button>
           <button type="button" data-param="dim" data-value="kon"><span class="sv">Kön</span><span class="en">Sex</span></button>
+          <button type="button" data-param="dim" data-value="bidragstyp"><span class="sv">Bidragstyp</span><span class="en">Grant type</span></button>
+          <button type="button" data-param="dim" data-value="bredd"><span class="sv">Ämnesbredd</span><span class="en">Subject breadth</span></button>
         </div>
       </div>
-      <p class="note"><span class="sv">Övriga filter gäller. Punkter med 95 % konfidensintervall, sorterade efter beviljandegrad; n = beslutade ansökningar. Den streckade linjen är hela urvalet. Grupper med färre än 20 beslut visas inte. Klicka på en rad för att följa den under Trender.</span><span class="en">Other filters apply. Dots with 95 % confidence intervals, sorted by grant rate; n = decided applications. The dashed line is the whole selection. Groups with fewer than 20 decisions are not shown. Click a row to follow it under Trends.</span></p>
-      <div class="lx-chart tall" data-draw="compare" data-source="rates labels"></div>
-    </div>
-  </section>
-
-  <section id="trends" data-tab="trends" hidden>
-    <div class="lx-card">
-      <h2><span class="sv">Beviljandegrad över tid</span><span class="en">Grant rate over time</span></h2>
-      <ol class="lx-steps">
-        <li><span class="sv">Välj vad du vill följa över tid.</span><span class="en">Choose what to follow over time.</span></li>
-        <li><span class="sv">Lägg till grupper i listan, eller ta bort dem med ×. Från början visas ett standardval.</span><span class="en">Add groups from the list, or remove them with ×. A default set is shown to start with.</span></li>
-        <li><span class="sv">Filtren överst gäller också, utom beslutsår. Grå streckad linje är hela urvalet.</span><span class="en">The filters at the top apply too, except decision year. The grey dashed line is the whole selection.</span></li>
-      </ol>
       <div class="lx-trendbar">
-        <div class="lx-seg" role="group" aria-label="Följ / Follow">
-          <button type="button" data-param="tdim" data-value="finansiar"><span class="sv">Finansiärer</span><span class="en">Funders</span></button>
-          <button type="button" data-param="tdim" data-value="omrade"><span class="sv">Områden</span><span class="en">Areas</span></button>
-          <button type="button" data-param="tdim" data-value="kon"><span class="sv">Kön</span><span class="en">Sex</span></button>
-          <button type="button" data-param="tdim" data-value="larosate"><span class="sv">Lärosäten</span><span class="en">Universities</span></button>
-          <button type="button" data-param="tdim" data-value="grupp"><span class="sv">Ämnesgrupper</span><span class="en">Subject groups</span></button>
+        <span class="lbl lx-info"><span class="sv">Visa som</span><span class="en">Show as</span></span>
+        <div class="lx-seg" role="group" aria-label="Visa som / Show as">
+          <button type="button" data-param="view" data-value="rank"><span class="sv">Rangordning, alla år</span><span class="en">Ranking, all years</span></button>
+          <button type="button" data-param="view" data-value="time"><span class="sv">Utveckling över tid</span><span class="en">Change over time</span></button>
         </div>
-        <select id="lx-tadd" data-draw="trend_add" data-source="rates labels" aria-label="Lägg till / Add"></select>
+      </div>
+      <p class="lx-lead" data-draw="rate_headline" data-source="rates grant_types interdisciplinarity">—</p>
+      <div class="lx-trendbar" id="lx-timectl">
+        <select id="lx-tadd" data-draw="trend_add" data-source="rates grant_types interdisciplinarity" aria-label="Lägg till / Add"></select>
         <button type="button" class="lx-reset" data-param="tvals" data-value="default"><span class="sv">Visa standardval</span><span class="en">Show default set</span></button>
       </div>
-      <div class="lx-pins" data-draw="pins" data-source="labels"></div>
-      <div class="lx-chart" data-draw="trends" data-source="rates labels"></div>
+      <div class="lx-pins" id="lx-pinrow" data-draw="pins" data-source="labels"></div>
+      <div class="lx-chart tall" data-draw="rate_chart" data-source="rates grant_types interdisciplinarity labels"></div>
+      <details class="lx-info">
+        <summary><span class="sv">Hur läser jag diagrammet?</span><span class="en">How do I read the chart?</span></summary>
+        <p><span class="sv">Beviljandegrad är andelen beviljade av alla beslutade ansökningar. Strecket runt varje punkt är ett 95-procentigt konfidensintervall: ju färre ansökningar, desto bredare streck och desto osäkrare siffra. Två grupper vars streck överlappar mycket skiljer sig troligen inte på riktigt. n är antalet beslutade ansökningar. Grupper med färre än 20 beslut visas inte. I rangordningen är den streckade linjen hela urvalet. Klicka på en rad för att följa den över tid.</span><span class="en">The grant rate is the share granted of all decided applications. The line around each dot is a 95 % confidence interval: the fewer applications, the wider the line and the less certain the figure. Two groups whose lines overlap a lot probably do not really differ. n is the number of decided applications. Groups with fewer than 20 decisions are not shown. In the ranking, the dashed line is the whole selection. Click a row to follow it over time.</span></p>
+        <p><span class="sv">Bidragstyp skiljer öppna utlysningar från riktade satsningar och karriärbidrag. Ämnesbredd visar om ansökan angett ämnen från en eller flera ämnesgrupper eller forskningsområden. För dem gäller färre filter, se raden under filtren.</span><span class="en">Grant type separates open calls from targeted calls and career grants. Subject breadth shows whether the application stated subjects from one or several subject groups or research areas. Fewer filters apply to these, see the line below the filters.</span></p>
+      </details>
+    </div>
+    <div id="lx-sexbox">
+      <div class="lx-card" id="card-sexwhy">
+        <h2><span class="sv">Varför skiljer sig siffrorna för kvinnor och män?</span><span class="en">Why do the figures for women and men differ?</span></h2>
+        <p class="lx-lead"><span class="sv">En skillnad i beviljandegrad kan bero på två saker: att kvinnor och män bedöms olika, eller att de söker i olika utlysningar med olika hård konkurrens. För att skilja dem åt jämförs kvinnor och män också inom samma utlysning, samma år och samma bidragsform. Hos VR beviljas kvinnor något mer sällan totalt, men inom samma utlysning försvinner skillnaden: kvinnor söker oftare där konkurrensen är hårdare.</span><span class="en">A difference in grant rate can have two causes: women and men being assessed differently, or applying to different calls with different competition. To tell them apart, women and men are also compared within the same call, year and grant form. At VR women are granted slightly less often overall, but within the same call the difference disappears: women apply more often where competition is stiffer.</span></p>
+        <p class="note"><span class="sv">Oddskvot över 1 betyder att kvinnor beviljas oftare. Okorrigerad; inom samma utlysning, år och bidragsform (Mantel–Haenszel); justerad för år, område och bidragstyp (logistisk regression). Alla år och lärosäten.</span><span class="en">An odds ratio above 1 means women are granted more often. Crude; within the same call, year and grant form (Mantel–Haenszel); adjusted for year, area and grant type (logistic regression). All years and universities.</span></p>
+        <div class="lx-chart" data-draw="sex_or" data-source="sex_or"></div>
+        <div class="lx-legend">
+          <span><i style="background: var(--cds-chart-muted)"></i><span class="sv">Okorrigerad</span><span class="en">Crude</span></span>
+          <span><i style="background: var(--color-fg)"></i><span class="sv">Inom utlysning, år och bidragsform</span><span class="en">Within call, year and grant form</span></span>
+          <span><i style="background: var(--cds-chart-reference)"></i><span class="sv">Justerad</span><span class="en">Adjusted</span></span>
+        </div>
+      </div>
+      <div class="lx-grid">
+        <div class="lx-card" id="card-sexarea">
+          <h2><span class="sv">Per forskningsområde, inom utlysning</span><span class="en">Per research area, within call</span></h2>
+          <p class="note"><span class="sv">Mantel–Haenszels oddskvot per finansiär och område. Håll muspekaren över en punkt för den justerade modellen. Många jämförelser: tolka enskilda intervall försiktigt.</span><span class="en">Mantel–Haenszel odds ratio per funder and area. Hover a dot for the adjusted model. Many comparisons: read single intervals with care.</span></p>
+          <div class="lx-chart" data-draw="sex_area" data-source="sex_or labels"></div>
+        </div>
+        <div class="lx-card" id="card-sexyear">
+          <h2><span class="sv">Skillnad per år, kvinnor minus män</span><span class="en">Difference per year, women minus men</span></h2>
+          <p class="note"><span class="sv">Procentenheter med 95 % konfidensintervall, för filtren ovan (könsfiltret ignoreras). Över noll: kvinnor beviljas oftare.</span><span class="en">Percentage points with 95 % confidence interval, for the filters above (the sex filter is ignored). Above zero: women are granted more often.</span></p>
+          <div class="lx-chart" data-draw="sex_year" data-source="rates"></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="funds" data-tab="funds" hidden>
+  <!-- 3. Money -->
+  <section id="money" data-tab="money" hidden>
     <div class="lx-trendbar">
       <div class="lx-seg" role="group" aria-label="Priser / Prices">
         <button type="button" data-param="pris" data-value="fast"><span class="sv">Fast pris (2025, KPI)</span><span class="en">Fixed 2025 prices (CPI)</span></button>
         <button type="button" data-param="pris" data-value="lopande"><span class="sv">Löpande priser</span><span class="en">Current prices</span></button>
       </div>
-      <p class="note"><span class="sv">Finansiärsfiltret gäller. Fast pris räknas med SCB:s konsumentprisindex (KPI). 2026 räknas med 2025 års index.</span><span class="en">The funder filter applies. Fixed prices use Statistics Sweden's consumer price index (CPI). 2026 uses the 2025 index.</span></p>
+    </div>
+    <div class="lx-card" id="card-index">
+      <h2><span class="sv">Har pengarna hängt med inflationen?</span><span class="en">Have the funds kept up with inflation?</span></h2>
+      <p class="lx-lead" data-draw="index_headline" data-source="funds_time">—</p>
+      <p class="note"><span class="sv">Beviljade medel i löpande priser och konsumentprisindex, som glidande treårsmedel (2019 = medel 2017–2019) med index 100 för 2017–2019. Treårsmedel jämnar ut år med stora utlysningar som bara görs vissa år. När linjen för medlen ligger under KPI-linjen räcker pengarna till mindre än 2017–2019.</span><span class="en">Funds granted in current prices and the consumer price index, as three-year moving averages (2019 = mean of 2017–2019), indexed to 100 for 2017–2019. Three-year averages smooth out years with big calls that only run some years. When the funds line is below the CPI line, the money buys less than in 2017–2019.</span></p>
+      <div class="lx-chart" data-draw="f_index" data-source="funds_time"></div>
     </div>
     <div class="lx-grid">
       <div class="lx-card" id="card-committed">
@@ -227,54 +277,32 @@
         <div class="lx-chart" data-draw="f_grant_year" data-source="funds_time"></div>
       </div>
     </div>
-  </section>
-
-  <section id="types" data-tab="types" hidden>
-    <div class="lx-grid">
-      <div class="lx-card" id="card-types">
-        <h2><span class="sv">Beviljandegrad per bidragstyp</span><span class="en">Grant rate per grant type</span></h2>
-        <p class="note"><span class="sv">Öppna utlysningar, riktade satsningar och karriärbidrag var för sig. Filtren för finansiär, år och kön gäller. Vinnova har inga bidragstyper i datan och visas som en grupp. Typer med färre än 20 beslut visas inte. Håll muspekaren över en punkt för typisk bidragsstorlek och andel av medlen.</span><span class="en">Open calls, targeted calls and career grants separately. The funder, year and sex filters apply. Vinnova has no grant types in the data and shows as one group. Types with fewer than 20 decisions are not shown. Hover a dot for the typical grant size and share of funds.</span></p>
-        <div class="lx-chart tall" data-draw="types" data-source="grant_types"></div>
-      </div>
-      <div class="lx-card" id="card-typestrend">
-        <h2><span class="sv">Bidragstyper över tid</span><span class="en">Grant types over time</span></h2>
-        <p class="note"><span class="sv">Beviljandegrad per år för öppna och riktade projektbidrag och karriärbidrag. Filtren för finansiär och kön gäller.</span><span class="en">Grant rate per year for open and targeted project grants and career grants. The funder and sex filters apply.</span></p>
-        <div class="lx-chart" data-draw="types_trend" data-source="grant_types"></div>
-      </div>
+    <div class="lx-card" id="card-unimix">
+      <h2><span class="sv">Vart går pengarna?</span><span class="en">Where does the money go?</span></h2>
+      <p class="note"><span class="sv">De 20 lärosäten som fått mest, alla beslutsår, i löpande priser. Med alla finansiärer valda: andel från varje finansiär. Med en finansiär vald: belopp. Celler med färre än 5 bidrag ingår inte.</span><span class="en">The 20 universities that received most, all decision years, in current prices. With all funders: the share from each funder. With one funder: amounts. Cells with fewer than 5 grants are left out.</span></p>
+      <div class="lx-chart tall" data-draw="uni_mix" data-source="funds"></div>
+      <div class="lx-legend" data-draw="uni_mix_legend" data-source="funds"></div>
     </div>
   </section>
 
-  <section id="interdisc" data-tab="interdisc" hidden>
-    <div class="lx-grid">
-      <div class="lx-card" id="card-breadth">
-        <h2><span class="sv">Beviljandegrad efter ämnesbredd</span><span class="en">Grant rate by breadth of subjects</span></h2>
-        <p class="note"><span class="sv">Utifrån de forskningsämnen sökanden angett (högst tre). Filtren för finansiär och år gäller.</span><span class="en">Based on the research subjects the applicant stated (up to three). The funder and year filters apply.</span></p>
-        <div class="lx-chart tall" data-draw="breadth" data-source="interdisciplinarity"></div>
-      </div>
-      <div class="lx-card" id="card-breadthtrend">
-        <h2><span class="sv">Andel ansökningar över flera forskningsområden</span><span class="en">Share of applications across several research areas</span></h2>
-        <p class="note"><span class="sv">Per beslutsår. Finansiärsfiltret gäller.</span><span class="en">Per decision year. The funder filter applies.</span></p>
-        <div class="lx-chart" data-draw="breadth_trend" data-source="interdisciplinarity"></div>
-      </div>
-    </div>
-  </section>
-
+  <!-- 4. Competition -->
   <section id="competition" data-tab="competition" hidden>
     <div class="lx-grid">
       <div class="lx-card" id="card-perGrant">
-        <h2><span class="sv">Ansökningar per beviljat bidrag</span><span class="en">Applications per granted grant</span></h2>
-        <p class="note"><span class="sv">Per beslutsår. Alla filter gäller utom beslutsår. Högre värde betyder hårdare konkurrens.</span><span class="en">Per decision year. All filters apply except decision year. A higher value means stiffer competition.</span></p>
+        <h2><span class="sv">Hur många ansökningar går det på ett bidrag?</span><span class="en">How many applications per grant?</span></h2>
+        <p class="lx-lead" data-draw="comp_headline" data-source="rates">—</p>
+        <p class="note"><span class="sv">Beslutade ansökningar per beviljat bidrag och beslutsår. Högre värde betyder hårdare konkurrens.</span><span class="en">Decided applications per granted application and decision year. A higher value means stiffer competition.</span></p>
         <div class="lx-chart" data-draw="per_grant" data-source="rates"></div>
       </div>
       <div class="lx-card" id="card-calls">
         <h2><span class="sv">Utlysningar: storlek och beviljandegrad</span><span class="en">Calls: size and grant rate</span></h2>
-        <p class="note"><span class="sv">En punkt per utlysning och år med minst 20 beslut. Filtren för finansiär och år gäller. Håll muspekaren över en punkt för utlysningens namn.</span><span class="en">One dot per call and year with at least 20 decisions. The funder and year filters apply. Hover a dot for the call's name.</span></p>
+        <p class="note"><span class="sv">En punkt per utlysning och år med minst 20 beslut. Håll muspekaren över en punkt för utlysningens namn.</span><span class="en">One dot per call and year with at least 20 decisions. Hover a dot for the call's name.</span></p>
         <div class="lx-chart" data-draw="calls_scatter" data-source="calls"></div>
       </div>
     </div>
     <div class="lx-card" id="card-calltable">
       <h2><span class="sv">Alla utlysningar</span><span class="en">All calls</span></h2>
-      <p class="note"><span class="sv">Utlysningar med minst 5 beslutade ansökningar. Filtren för finansiär och år gäller. Klicka på en rubrik för att sortera.</span><span class="en">Calls with at least 5 decided applications. The funder and year filters apply. Click a heading to sort.</span></p>
+      <p class="note"><span class="sv">Utlysningar med minst 5 beslutade ansökningar. Klicka på en rubrik för att sortera.</span><span class="en">Calls with at least 5 decided applications. Click a heading to sort.</span></p>
       <input type="search" id="lx-callq" class="lx-search" aria-label="Sök utlysning / Search calls" placeholder="Sök / Search">
       <div class="lx-tablebox">
         <table class="lx-table" data-source="calls" data-row-key="finansiar,ar,utlysning">
@@ -293,49 +321,101 @@
     </div>
   </section>
 
+  <!-- 5. University -->
   <section id="university" data-tab="university" hidden>
-    <p class="lx-hint" id="lx-nouni"><span class="sv">Välj ett lärosäte i filtret ovan för att se dess profil.</span><span class="en">Pick a university in the filter above to see its profile.</span></p>
-    <div class="lx-grid" id="lx-uniprofile">
-      <div class="lx-card" id="card-funds">
-        <h2><span class="sv">Beviljade medel per finansiär och år</span><span class="en">Granted funds per funder and year</span></h2>
-        <p class="note"><span class="sv">Miljoner kronor till lärosätet som mottagare, efter ansökans beslutsår. Celler med färre än 5 bidrag visas inte och ingår inte i summorna.</span><span class="en">SEK millions to the university as receiving organisation, by the application's decision year. Cells with fewer than 5 grants are not shown and are left out of the totals.</span></p>
-        <div class="lx-chart" data-draw="uni_funds" data-source="funds"></div>
-        <div class="lx-legend" data-draw="uni_funds_legend" data-source="funds"></div>
-      </div>
-      <div class="lx-card" id="card-uniarea">
-        <h2><span class="sv">Beviljandegrad per område jämfört med alla</span><span class="en">Grant rate per area compared with everyone</span></h2>
-        <p class="note"><span class="sv">Färgad punkt: lärosätet. Grå ring: alla sökande med samma filter.</span><span class="en">Coloured dot: the university. Grey ring: all applicants with the same filters.</span></p>
-        <div class="lx-chart" data-draw="uni_area" data-source="rates labels"></div>
+    <div class="lx-card">
+      <h2><span class="sv">Beviljas lärosätet oftare eller mer sällan än väntat?</span><span class="en">Is the university granted more or less often than expected?</span></h2>
+      <p class="lx-lead"><span class="sv">Lärosäten söker i olika utlysningar, och konkurrensen skiljer sig mycket mellan dem. En rå beviljandegrad säger därför lite. Den förväntade beviljandegraden räknas ut genom att varje ansökan får beviljandegraden för alla som sökte i samma utlysning, samma år och samma bidragsform. Kvoten mellan faktiskt och förväntat antal beviljade visar om lärosätet lyckas bättre (över 1) eller sämre (under 1) än andra med samma ansökningar.</span><span class="en">Universities apply to different calls, and competition differs a lot between them. A raw grant rate therefore says little. The expected grant rate gives each application the grant rate of everyone who applied in the same call, year and grant form. The ratio of actual to expected grants shows whether the university does better (above 1) or worse (below 1) than others with the same applications.</span></p>
+    </div>
+    <div id="lx-uniall">
+      <div class="lx-card" id="card-oerank">
+        <h2><span class="sv">Alla lärosäten: faktiskt jämfört med förväntat</span><span class="en">All universities: actual compared with expected</span></h2>
+        <p class="note"><span class="sv">Lärosäten med minst 100 ansökningar, alla år. Finansiärsfiltret gäller. Strecket är ett 95-procentigt konfidensintervall. Grön: tydligt oftare än väntat. Orange: tydligt mer sällan. Grå: ingen säker skillnad. Klicka på ett lärosäte för att se dess profil.</span><span class="en">Universities with at least 100 applications, all years. The funder filter applies. The line is a 95 % confidence interval. Green: clearly more often than expected. Orange: clearly less often. Grey: no clear difference. Click a university to see its profile.</span></p>
+        <div class="lx-chart tall" data-draw="oe_rank" data-source="university_expected"></div>
       </div>
     </div>
-  </section>
-
-  <section id="sex" data-tab="sex" hidden>
-    <div class="lx-grid">
-      <div class="lx-card" id="card-sexor">
-        <h2><span class="sv">Oddskvot för att beviljas, kvinnor jämfört med män</span><span class="en">Odds ratio for being granted, women vs men</span></h2>
-        <p class="note"><span class="sv">Över 1 gynnar kvinnor. Okorrigerad; inom samma utlysning, år och bidragsform (Mantel–Haenszel); justerad för år, område och bidragstyp (logistisk regression). Alla år och lärosäten.</span><span class="en">Above 1 favours women. Crude; within the same call, year and grant form (Mantel–Haenszel); adjusted for year, area and grant type (logistic regression). All years and universities.</span></p>
-        <div class="lx-chart" data-draw="sex_or" data-source="sex_or"></div>
-        <div class="lx-legend">
-          <span><i style="background: var(--cds-chart-muted)"></i><span class="sv">Okorrigerad</span><span class="en">Crude</span></span>
-          <span><i style="background: var(--color-fg)"></i><span class="sv">Inom utlysning, år och bidragsform</span><span class="en">Within call, year and grant form</span></span>
-          <span><i style="background: var(--cds-chart-reference)"></i><span class="sv">Justerad</span><span class="en">Adjusted</span></span>
+    <div id="lx-uniprofile">
+      <div class="lx-tiles" data-draw="uni_tiles" data-source="university_expected"></div>
+      <div class="lx-grid">
+        <div class="lx-card" id="card-unitrend">
+          <h2><span class="sv">Faktisk och förväntad beviljandegrad per år</span><span class="en">Actual and expected grant rate per year</span></h2>
+          <p class="note"><span class="sv">Alla finansiärer. År med färre än 20 ansökningar visas inte.</span><span class="en">All funders. Years with fewer than 20 applications are not shown.</span></p>
+          <div class="lx-chart" data-draw="uni_trend" data-source="university_expected"></div>
+        </div>
+        <div class="lx-card" id="card-unioefin">
+          <h2><span class="sv">Faktiskt jämfört med förväntat, per finansiär</span><span class="en">Actual compared with expected, per funder</span></h2>
+          <p class="note"><span class="sv">Kvot över 1: lärosätet beviljas oftare än andra i samma utlysningar.</span><span class="en">Ratio above 1: the university is granted more often than others in the same calls.</span></p>
+          <div class="lx-chart" data-draw="uni_oe_fin" data-source="university_expected"></div>
+        </div>
+        <div class="lx-card" id="card-funds">
+          <h2><span class="sv">Beviljade medel per finansiär och år</span><span class="en">Granted funds per funder and year</span></h2>
+          <p class="note"><span class="sv">Miljoner kronor till lärosätet som mottagare, efter ansökans beslutsår. Celler med färre än 5 bidrag visas inte och ingår inte i summorna.</span><span class="en">SEK millions to the university as receiving organisation, by the application's decision year. Cells with fewer than 5 grants are not shown and are left out of the totals.</span></p>
+          <div class="lx-chart" data-draw="uni_funds" data-source="funds"></div>
+          <div class="lx-legend" data-draw="uni_funds_legend" data-source="funds"></div>
+        </div>
+        <div class="lx-card" id="card-uniarea">
+          <h2><span class="sv">Beviljandegrad per område jämfört med alla</span><span class="en">Grant rate per area compared with everyone</span></h2>
+          <p class="note"><span class="sv">Färgad punkt: lärosätet. Grå ring: alla sökande. Finansiärsfiltret gäller. Detta är rå beviljandegrad, inte justerad för utlysning.</span><span class="en">Coloured dot: the university. Grey ring: all applicants. The funder filter applies. This is the raw grant rate, not adjusted for calls.</span></p>
+          <div class="lx-chart" data-draw="uni_area" data-source="rates labels"></div>
         </div>
       </div>
-      <div class="lx-card" id="card-sexarea">
-        <h2><span class="sv">Per forskningsområde, inom utlysning, år och bidragsform</span><span class="en">Per research area, within call, year and grant form</span></h2>
-        <p class="note"><span class="sv">Kvinnor jämförs med män som sökt samma bidragsform i samma utlysning samma år (Mantel–Haenszel), vilket tar hänsyn till både kalenderår och bidragstyp. Håll muspekaren över en punkt för den justerade modellen (år och bidragstyp). Många jämförelser: tolka enskilda intervall försiktigt.</span><span class="en">Women are compared with men who applied for the same grant form in the same call and year (Mantel–Haenszel), which accounts for both calendar year and grant type. Hover a dot for the adjusted model (year and grant type). Many comparisons: read single intervals with care.</span></p>
-        <div class="lx-chart" data-draw="sex_area" data-source="sex_or labels"></div>
-      </div>
-      <div class="lx-card" id="card-sexyear">
-        <h2><span class="sv">Skillnad i beviljandegrad per år, kvinnor minus män</span><span class="en">Difference in grant rate per year, women minus men</span></h2>
-        <p class="note"><span class="sv">Procentenheter med 95 % konfidensintervall, för valda filter (könsfiltret ignoreras). Över noll: kvinnor beviljas oftare.</span><span class="en">Percentage points with 95 % confidence interval, for the chosen filters (the sex filter is ignored). Above zero: women are granted more often.</span></p>
-        <div class="lx-chart" data-draw="sex_year" data-source="rates"></div>
-      </div>
     </div>
   </section>
 
-  <section id="technical" data-tab="technical" hidden>
+  <!-- 6. About the data -->
+  <section id="about" data-tab="about" hidden>
+    <div class="lx-card lx-method">
+      <h2><span class="sv">Metod i korthet</span><span class="en">Method in brief</span></h2>
+      <h3><span class="sv">Data</span><span class="en">Data</span></h3>
+      <p><span class="sv">Alla ansökningar med beslut från finansiärernas gemensamma öppna API:er (GDP, Gemensamma dataprojektet), hämtade 2 november 2026. VR, Forte och Formas har data från 2016 (2016 är ofullständigt), Vinnova från 2010; här visas 2016–oktober 2026. Återtagna ansökningar, ansökningar som avslagits av formella skäl och avböjda bidrag finns inte i API:erna, så antalen är något lägre än i finansiärernas egen statistik. Varje år stämmer med API:ets årstotal, och två utlysningar har kontrollerats mot finansiärernas egna siffror.</span><span class="en">All decided applications from the funders' shared open APIs (GDP, Gemensamma dataprojektet), fetched on 2 November 2026. VR, Forte and Formas have data from 2016 (2016 is incomplete), Vinnova from 2010; this page shows 2016 to October 2026. Withdrawn applications, applications rejected on formal grounds and declined grants are not in the APIs, so counts are slightly lower than the funders' own statistics. Every year matches the API's year total, and two calls have been checked against the funders' own figures.</span></p>
+      <h3><span class="sv">Beviljandegrad</span><span class="en">Grant rate</span></h3>
+      <p><span class="sv">Beviljade delat med beviljade plus avslagna. Konfidensintervallen (95 %) är Wilson-intervall. Ett brett intervall betyder få ansökningar.</span><span class="en">Granted divided by granted plus rejected. Confidence intervals (95 %) are Wilson intervals. A wide interval means few applications.</span></p>
+      <h3><span class="sv">Forskningsämnen, ämnesgrupper och forskningsområden</span><span class="en">Research subjects, subject groups and research areas</span></h3>
+      <p><span class="sv">Sökanden anger själv ett till tre forskningsämnen enligt SCB:s Standard för svensk indelning av forskningsämnen (SSIF 2025). Ämnesgrupp och forskningsområde är inte en egen indelning, utan början av ämnets kod: de tre första siffrorna är ämnesgruppen och den första siffran är forskningsområdet. Det finns 6 områden, 42 ämnesgrupper och knappt 300 ämnen.</span><span class="en">Applicants state one to three research subjects from Statistics Sweden's Standard for Swedish classification of research subjects (SSIF 2025). Subject group and research area are not a separate classification but the start of the subject's code: the first three digits are the subject group and the first digit is the research area. There are 6 areas, 42 subject groups and just under 300 subjects.</span></p>
+      <div class="lx-tablebox">
+        <table class="lx-table lx-mtable">
+          <thead><tr><th><span class="sv">Nivå</span><span class="en">Level</span></th><th><span class="sv">Siffror</span><span class="en">Digits</span></th><th><span class="sv">Exempel</span><span class="en">Example</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="sv">Forskningsämne</span><span class="en">Research subject</span></td><td>5</td><td><span class="sv">30215 Psykiatri</span><span class="en">30215 Psychiatry</span></td></tr>
+            <tr><td><span class="sv">Ämnesgrupp</span><span class="en">Subject group</span></td><td><span class="sv">de 3 första</span><span class="en">first 3</span></td><td><span class="sv">302 Klinisk medicin</span><span class="en">302 Clinical medicine</span></td></tr>
+            <tr><td><span class="sv">Forskningsområde</span><span class="en">Research area</span></td><td><span class="sv">den första</span><span class="en">first 1</span></td><td><span class="sv">3 Medicin och hälsovetenskap</span><span class="en">3 Medical and health sciences</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><span class="sv">Namnen kommer från SCB. De engelska namnen är projektets egna översättningar, baserade på OECD:s indelning av forskningsområden, som SSIF bygger på.</span><span class="en">The Swedish names come from Statistics Sweden. The English names are the project's own translations, based on the OECD fields of research that SSIF builds on.</span></p>
+      <h3><span class="sv">Äldre ämneskoder (SSIF 2011)</span><span class="en">Older subject codes (SSIF 2011)</span></h3>
+      <p><span class="sv">Omkring 9 % av ämnena är angivna enligt den äldre standarden från 2011 och har översatts med SCB:s översättningsnyckel. Motsvarar ett gammalt ämne ett nytt används det nya. Har ett gammalt ämne delats upp på flera nya behålls bara ämnesgruppen och området: gruppen sätts när alla nya ämnen ligger i samma grupp, eller när ett av dem ligger kvar i den ursprungliga gruppen. Exempel: 30302 Folkhälsovetenskap, global hälsa, socialmedicin och epidemiologi delades upp i epidemiologi (grupp 301) och folkhälsovetenskap (grupp 303), och räknas till grupp 303. Bara 0,1 % av ämnena saknar ämnesgrupp efter översättningen.</span><span class="en">About 9 % of subjects were stated in the older 2011 standard and have been translated with Statistics Sweden's translation key. Where an old subject matches one new subject, the new one is used. Where an old subject was split into several new ones, only the subject group and area are kept: the group is set when all new subjects lie in one group, or when one of them stays in the original group. Example: 30302 Public health, global health, social medicine and epidemiology was split into epidemiology (group 301) and public health (group 303), and is counted in group 303. Only 0.1 % of subjects lack a subject group after translation.</span></p>
+      <h3><span class="sv">Räknesätt för ansökningar med flera ämnen</span><span class="en">Counting applications with several subjects</span></h3>
+      <p><span class="sv">Exempel: en ansökan anger 30215 Psykiatri först och 50101 Psykologi som andra ämne. <b>Första ämne</b>: hela ansökan räknas till ämnesgrupp 302 och område 3. <b>Fraktionerad</b>: ansökan räknas till hälften i grupp 302 och område 3, och till hälften i grupp 501 och område 5. Med tre ämnen blir det en tredjedel var, och två ämnen i samma grupp ger gruppen båda delarna. Beviljandegraden blir de beviljade delarna delat med alla beslutade delar. Båda räknesätten summerar till samma totala antal ansökningar. Det fraktionerade ger mer vikt åt ämnen som ofta anges som andra eller tredje ämne. Ansökningar utan ämne visas som Inget ämne angivet. Valet av räknesätt påverkar bara siffror per område eller ämnesgrupp.</span><span class="en">Example: an application lists 30215 Psychiatry first and 50101 Psychology second. <b>First subject</b>: the whole application counts in subject group 302 and area 3. <b>Fractional</b>: the application counts as one half in group 302 and area 3, and one half in group 501 and area 5. With three subjects each gets one third, and two subjects in the same group give that group both shares. The grant rate is the granted shares divided by all decided shares. Both methods add up to the same total number of applications. The fractional count gives more weight to subjects often listed second or third. Applications without a subject appear as No subject stated. The counting method only changes figures per area or subject group.</span></p>
+      <h3><span class="sv">Ämnesbredd (under Beviljandegrad)</span><span class="en">Breadth of subjects (under Grant rates)</span></h3>
+      <p><span class="sv">Varje ansökan med minst ett ämne placeras i en av fyra klasser, efter hur många olika ämnesgrupper och forskningsområden dess ämnen täcker:</span><span class="en">Every application with at least one subject is placed in one of four classes, by how many different subject groups and research areas its subjects cover:</span></p>
+      <div class="lx-tablebox">
+        <table class="lx-table lx-mtable">
+          <thead><tr><th><span class="sv">Klass</span><span class="en">Class</span></th><th><span class="sv">Regel</span><span class="en">Rule</span></th><th><span class="sv">Exempel</span><span class="en">Example</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="sv">Ett ämne</span><span class="en">One subject</span></td><td><span class="sv">bara ett ämne angivet</span><span class="en">only one subject stated</span></td><td>30215</td></tr>
+            <tr><td><span class="sv">Flera ämnen, samma ämnesgrupp</span><span class="en">Several subjects, same group</span></td><td><span class="sv">alla ämnen har samma tre första siffror</span><span class="en">all subjects share the first three digits</span></td><td>30215 + 30212</td></tr>
+            <tr><td><span class="sv">Flera ämnesgrupper, samma område</span><span class="en">Several groups, same area</span></td><td><span class="sv">olika grupper men samma första siffra</span><span class="en">different groups, same first digit</span></td><td>30215 + 30305</td></tr>
+            <tr><td><span class="sv">Flera forskningsområden</span><span class="en">Several research areas</span></td><td><span class="sv">ämnen med olika första siffra</span><span class="en">subjects with different first digits</span></td><td>30215 + 50101</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><span class="sv">Ämnena är sökandens egen klassning, och hur många ämnen som anges beror också på finansiärens ansökningsformulär. Hos Forte anger nästan alla bara ett ämne, så låg ämnesbredd där säger lite om hur tvärvetenskaplig forskningen är.</span><span class="en">Subjects are the applicant's own classification, and how many are stated also depends on the funder's application form. At Forte nearly everyone states a single subject, so low breadth there says little about how interdisciplinary the research is.</span></p>
+      <h3><span class="sv">Lärosäte och kön</span><span class="en">University and sex</span></h3>
+      <p><span class="sv">Lärosäte är den koordinerande sökande organisationen. Andra sökande, som företag och myndigheter, visas som Övriga organisationer. För 15 % av Formas ansökningar från 2019 anger API:et ingen organisation alls; de visas som Uppgift saknas. Kön avser huvudsökande. Inga andra uppgifter om personer ingår.</span><span class="en">University is the coordinating applicant organisation. Other applicants, such as companies and public agencies, appear as Other organisations. For 15 % of Formas applications from 2019 the API lists no organisation at all; they appear as No information. Sex refers to the main applicant. No other personal data is included.</span></p>
+      <h3><span class="sv">Beviljade medel</span><span class="en">Granted funds</span></h3>
+      <p><span class="sv">Beslutade belopp för hela bidragsperioden, i löpande priser. För 22 % av Formas beviljade bidrag (från 2019, främst innovations- och nyttiggörandeprojekt) saknas belopp i API:et, så Formas medel är underskattade.</span><span class="en">Amounts decided for the whole grant period, in current prices. For 22 % of Formas grants (from 2019, mainly innovation and utilisation projects) the API gives no amount, so Formas funds are underestimated.</span></p>
+      <h3><span class="sv">Bidragstyper och karriärfaser</span><span class="en">Grant types and career stages</span></h3>
+      <p><span class="sv">Bidragsformerna är grupperade efter namn. Projektbidrag i finansiärens årliga öppna utlysning (VR:s stora utlysning, Fortes och Formas årliga öppna utlysningar) skiljs från projektbidrag i riktade utlysningar inom ett visst tema. Karriärbidrag delas in i postdok, tidig fas (till exempel etableringsbidrag), mellanfas (till exempel konsolideringsbidrag) och senior (till exempel rådsprofessor). Vinnova har inga bidragsformer i datan.</span><span class="en">Grant forms are grouped by name. Project grants in the funder's annual open call (VR's large call, Forte's and Formas' annual open calls) are kept apart from project grants in targeted calls on a theme. Career grants are split into postdoc, early stage (such as establishment grants), mid stage (such as consolidation grants) and senior (such as council professorships). Vinnova has no grant forms in the data.</span></p>
+      <h3><span class="sv">Fast pris och konkurrens</span><span class="en">Fixed prices and competition</span></h3>
+      <p><span class="sv">Fast pris räknas med SCB:s konsumentprisindex (KPI) som årsmedel, i 2025 års priser. Forskningens kostnader är mest löner, så urholkningen kan se något annorlunda ut med ett lönekostnadsindex. En utlysning är en utlysningstitel ett visst beslutsår.</span><span class="en">Fixed prices use Statistics Sweden's consumer price index (CPI) as annual averages, in 2025 prices. Research costs are mostly salaries, so the erosion may look somewhat different with a labour cost index. A call is one call title in one decision year.</span></p>
+      <h3><span class="sv">Integritet</span><span class="en">Privacy</span></h3>
+      <p><span class="sv">Sidan bygger på aggregerade tabeller. Celler med färre än 5 ansökningar visas inte, och belopp visas bara när de bygger på minst 5 bidrag. Inga diarienummer, titlar eller namn finns i datan bakom sidan.</span><span class="en">This page is built on aggregated tables. Cells with fewer than 5 applications are not shown, and amounts only when they rest on at least 5 grants. No reference numbers, titles or names are in the data behind the page.</span></p>
+    </div>
+    <div class="lx-card lx-method">
+      <h3><span class="sv">Förväntad beviljandegrad (Lärosäte-fliken)</span><span class="en">Expected grant rate (University tab)</span></h3>
+      <p><span class="sv">Indirekt standardisering. Varje ansökan får beviljandegraden för alla som sökte i samma utlysning, samma beslutsår och samma bidragsform (lärosätets egna ansökningar ingår). Lärosätets förväntade antal beviljade är summan av dessa sannolikheter. Kvoten faktiskt/förväntat redovisas med ett 95-procentigt intervall enligt Byars approximation av Poissonfördelningen. Lärosäte är den koordinerande sökande organisationen. Bara lärosäten och år med minst 20 ansökningar visas.</span><span class="en">Indirect standardisation. Every application gets the grant rate of everyone who applied in the same call, decision year and grant form (the university's own applications included). The university's expected number of grants is the sum of these probabilities. The ratio actual/expected is shown with a 95 % interval from Byar's approximation to the Poisson distribution. University is the coordinating applicant organisation. Only universities and years with at least 20 applications are shown.</span></p>
+    </div>
     <div class="lx-card lx-method">
       <h2><span class="sv">Teknisk metod och replikering</span><span class="en">Technical method and replication</span></h2>
       <p><span class="sv">Allt på sidan går att återskapa med egna, kostnadsfria API-nycklar från gdphub.se och projektets kod (Python 3.9, versioner låsta i requirements.txt). Ett skript, run_all.sh, kör hela kedjan. Koden och den fullständiga tekniska dokumentationen (docs/technical.md, docs/method.md, docs/codebook.md) publiceras i projektets kodförråd. Datan på radnivå publiceras inte. Uppgifterna här hämtades 2 november 2026.</span><span class="en">Everything on this page can be recreated with your own free API keys from gdphub.se and the project's code (Python 3.9, versions pinned in requirements.txt). One script, run_all.sh, runs the whole chain. The code and the full technical documentation (docs/technical.md, docs/method.md, docs/codebook.md) are published in the project's repository. Row-level data is not published. The data here was fetched on 2 November 2026.</span></p>
@@ -373,56 +453,6 @@
       </div>
     </div>
   </section>
-  <section id="method" data-tab="method" hidden>
-    <div class="lx-card lx-method">
-      <h2><span class="sv">Metod i korthet</span><span class="en">Method in brief</span></h2>
-      <h3><span class="sv">Data</span><span class="en">Data</span></h3>
-      <p><span class="sv">Alla ansökningar med beslut från finansiärernas gemensamma öppna API:er (GDP, Gemensamma dataprojektet), hämtade 2 november 2026. VR, Forte och Formas har data från 2016 (2016 är ofullständigt), Vinnova från 2010; här visas 2016–oktober 2026. Återtagna ansökningar, ansökningar som avslagits av formella skäl och avböjda bidrag finns inte i API:erna, så antalen är något lägre än i finansiärernas egen statistik. Varje år stämmer med API:ets årstotal, och två utlysningar har kontrollerats mot finansiärernas egna siffror.</span><span class="en">All decided applications from the funders' shared open APIs (GDP, Gemensamma dataprojektet), fetched on 2 November 2026. VR, Forte and Formas have data from 2016 (2016 is incomplete), Vinnova from 2010; this page shows 2016 to October 2026. Withdrawn applications, applications rejected on formal grounds and declined grants are not in the APIs, so counts are slightly lower than the funders' own statistics. Every year matches the API's year total, and two calls have been checked against the funders' own figures.</span></p>
-      <h3><span class="sv">Beviljandegrad</span><span class="en">Grant rate</span></h3>
-      <p><span class="sv">Beviljade delat med beviljade plus avslagna. Konfidensintervallen (95 %) är Wilson-intervall. Ett brett intervall betyder få ansökningar.</span><span class="en">Granted divided by granted plus rejected. Confidence intervals (95 %) are Wilson intervals. A wide interval means few applications.</span></p>
-      <h3><span class="sv">Forskningsämnen, ämnesgrupper och forskningsområden</span><span class="en">Research subjects, subject groups and research areas</span></h3>
-      <p><span class="sv">Sökanden anger själv ett till tre forskningsämnen enligt SCB:s Standard för svensk indelning av forskningsämnen (SSIF 2025). Ämnesgrupp och forskningsområde är inte en egen indelning, utan början av ämnets kod: de tre första siffrorna är ämnesgruppen och den första siffran är forskningsområdet. Det finns 6 områden, 42 ämnesgrupper och knappt 300 ämnen.</span><span class="en">Applicants state one to three research subjects from Statistics Sweden's Standard for Swedish classification of research subjects (SSIF 2025). Subject group and research area are not a separate classification but the start of the subject's code: the first three digits are the subject group and the first digit is the research area. There are 6 areas, 42 subject groups and just under 300 subjects.</span></p>
-      <div class="lx-tablebox">
-        <table class="lx-table lx-mtable">
-          <thead><tr><th><span class="sv">Nivå</span><span class="en">Level</span></th><th><span class="sv">Siffror</span><span class="en">Digits</span></th><th><span class="sv">Exempel</span><span class="en">Example</span></th></tr></thead>
-          <tbody>
-            <tr><td><span class="sv">Forskningsämne</span><span class="en">Research subject</span></td><td>5</td><td><span class="sv">30215 Psykiatri</span><span class="en">30215 Psychiatry</span></td></tr>
-            <tr><td><span class="sv">Ämnesgrupp</span><span class="en">Subject group</span></td><td><span class="sv">de 3 första</span><span class="en">first 3</span></td><td><span class="sv">302 Klinisk medicin</span><span class="en">302 Clinical medicine</span></td></tr>
-            <tr><td><span class="sv">Forskningsområde</span><span class="en">Research area</span></td><td><span class="sv">den första</span><span class="en">first 1</span></td><td><span class="sv">3 Medicin och hälsovetenskap</span><span class="en">3 Medical and health sciences</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p><span class="sv">Namnen kommer från SCB. De engelska namnen är projektets egna översättningar, baserade på OECD:s indelning av forskningsområden, som SSIF bygger på.</span><span class="en">The Swedish names come from Statistics Sweden. The English names are the project's own translations, based on the OECD fields of research that SSIF builds on.</span></p>
-      <h3><span class="sv">Äldre ämneskoder (SSIF 2011)</span><span class="en">Older subject codes (SSIF 2011)</span></h3>
-      <p><span class="sv">Omkring 9 % av ämnena är angivna enligt den äldre standarden från 2011 och har översatts med SCB:s översättningsnyckel. Motsvarar ett gammalt ämne ett nytt används det nya. Har ett gammalt ämne delats upp på flera nya behålls bara ämnesgruppen och området: gruppen sätts när alla nya ämnen ligger i samma grupp, eller när ett av dem ligger kvar i den ursprungliga gruppen. Exempel: 30302 Folkhälsovetenskap, global hälsa, socialmedicin och epidemiologi delades upp i epidemiologi (grupp 301) och folkhälsovetenskap (grupp 303), och räknas till grupp 303. Bara 0,1 % av ämnena saknar ämnesgrupp efter översättningen.</span><span class="en">About 9 % of subjects were stated in the older 2011 standard and have been translated with Statistics Sweden's translation key. Where an old subject matches one new subject, the new one is used. Where an old subject was split into several new ones, only the subject group and area are kept: the group is set when all new subjects lie in one group, or when one of them stays in the original group. Example: 30302 Public health, global health, social medicine and epidemiology was split into epidemiology (group 301) and public health (group 303), and is counted in group 303. Only 0.1 % of subjects lack a subject group after translation.</span></p>
-      <h3><span class="sv">Räknesätt för ansökningar med flera ämnen</span><span class="en">Counting applications with several subjects</span></h3>
-      <p><span class="sv">Exempel: en ansökan anger 30215 Psykiatri först och 50101 Psykologi som andra ämne. <b>Första ämne</b>: hela ansökan räknas till ämnesgrupp 302 och område 3. <b>Fraktionerad</b>: ansökan räknas till hälften i grupp 302 och område 3, och till hälften i grupp 501 och område 5. Med tre ämnen blir det en tredjedel var, och två ämnen i samma grupp ger gruppen båda delarna. Beviljandegraden blir de beviljade delarna delat med alla beslutade delar. Båda räknesätten summerar till samma totala antal ansökningar. Det fraktionerade ger mer vikt åt ämnen som ofta anges som andra eller tredje ämne. Ansökningar utan ämne visas som Inget ämne angivet. Valet av räknesätt påverkar bara siffror per område eller ämnesgrupp.</span><span class="en">Example: an application lists 30215 Psychiatry first and 50101 Psychology second. <b>First subject</b>: the whole application counts in subject group 302 and area 3. <b>Fractional</b>: the application counts as one half in group 302 and area 3, and one half in group 501 and area 5. With three subjects each gets one third, and two subjects in the same group give that group both shares. The grant rate is the granted shares divided by all decided shares. Both methods add up to the same total number of applications. The fractional count gives more weight to subjects often listed second or third. Applications without a subject appear as No subject stated. The counting method only changes figures per area or subject group.</span></p>
-      <h3><span class="sv">Ämnesbredd (Tvärvetenskap-fliken)</span><span class="en">Breadth of subjects (Interdisciplinarity tab)</span></h3>
-      <p><span class="sv">Varje ansökan med minst ett ämne placeras i en av fyra klasser, efter hur många olika ämnesgrupper och forskningsområden dess ämnen täcker:</span><span class="en">Every application with at least one subject is placed in one of four classes, by how many different subject groups and research areas its subjects cover:</span></p>
-      <div class="lx-tablebox">
-        <table class="lx-table lx-mtable">
-          <thead><tr><th><span class="sv">Klass</span><span class="en">Class</span></th><th><span class="sv">Regel</span><span class="en">Rule</span></th><th><span class="sv">Exempel</span><span class="en">Example</span></th></tr></thead>
-          <tbody>
-            <tr><td><span class="sv">Ett ämne</span><span class="en">One subject</span></td><td><span class="sv">bara ett ämne angivet</span><span class="en">only one subject stated</span></td><td>30215</td></tr>
-            <tr><td><span class="sv">Flera ämnen, samma ämnesgrupp</span><span class="en">Several subjects, same group</span></td><td><span class="sv">alla ämnen har samma tre första siffror</span><span class="en">all subjects share the first three digits</span></td><td>30215 + 30212</td></tr>
-            <tr><td><span class="sv">Flera ämnesgrupper, samma område</span><span class="en">Several groups, same area</span></td><td><span class="sv">olika grupper men samma första siffra</span><span class="en">different groups, same first digit</span></td><td>30215 + 30305</td></tr>
-            <tr><td><span class="sv">Flera forskningsområden</span><span class="en">Several research areas</span></td><td><span class="sv">ämnen med olika första siffra</span><span class="en">subjects with different first digits</span></td><td>30215 + 50101</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p><span class="sv">Ämnena är sökandens egen klassning, och hur många ämnen som anges beror också på finansiärens ansökningsformulär. Hos Forte anger nästan alla bara ett ämne, så låg ämnesbredd där säger lite om hur tvärvetenskaplig forskningen är.</span><span class="en">Subjects are the applicant's own classification, and how many are stated also depends on the funder's application form. At Forte nearly everyone states a single subject, so low breadth there says little about how interdisciplinary the research is.</span></p>
-      <h3><span class="sv">Lärosäte och kön</span><span class="en">University and sex</span></h3>
-      <p><span class="sv">Lärosäte är den koordinerande sökande organisationen. Andra sökande, som företag och myndigheter, visas som Övriga organisationer. För 15 % av Formas ansökningar från 2019 anger API:et ingen organisation alls; de visas som Uppgift saknas. Kön avser huvudsökande. Inga andra uppgifter om personer ingår.</span><span class="en">University is the coordinating applicant organisation. Other applicants, such as companies and public agencies, appear as Other organisations. For 15 % of Formas applications from 2019 the API lists no organisation at all; they appear as No information. Sex refers to the main applicant. No other personal data is included.</span></p>
-      <h3><span class="sv">Beviljade medel</span><span class="en">Granted funds</span></h3>
-      <p><span class="sv">Beslutade belopp för hela bidragsperioden, i löpande priser. För 22 % av Formas beviljade bidrag (från 2019, främst innovations- och nyttiggörandeprojekt) saknas belopp i API:et, så Formas medel är underskattade.</span><span class="en">Amounts decided for the whole grant period, in current prices. For 22 % of Formas grants (from 2019, mainly innovation and utilisation projects) the API gives no amount, so Formas funds are underestimated.</span></p>
-      <h3><span class="sv">Bidragstyper och karriärfaser</span><span class="en">Grant types and career stages</span></h3>
-      <p><span class="sv">Bidragsformerna är grupperade efter namn. Projektbidrag i finansiärens årliga öppna utlysning (VR:s stora utlysning, Fortes och Formas årliga öppna utlysningar) skiljs från projektbidrag i riktade utlysningar inom ett visst tema. Karriärbidrag delas in i postdok, tidig fas (till exempel etableringsbidrag), mellanfas (till exempel konsolideringsbidrag) och senior (till exempel rådsprofessor). Vinnova har inga bidragsformer i datan.</span><span class="en">Grant forms are grouped by name. Project grants in the funder's annual open call (VR's large call, Forte's and Formas' annual open calls) are kept apart from project grants in targeted calls on a theme. Career grants are split into postdoc, early stage (such as establishment grants), mid stage (such as consolidation grants) and senior (such as council professorships). Vinnova has no grant forms in the data.</span></p>
-      <h3><span class="sv">Fast pris och konkurrens</span><span class="en">Fixed prices and competition</span></h3>
-      <p><span class="sv">Fast pris räknas med SCB:s konsumentprisindex (KPI) som årsmedel, i 2025 års priser. Forskningens kostnader är mest löner, så urholkningen kan se något annorlunda ut med ett lönekostnadsindex. En utlysning är en utlysningstitel ett visst beslutsår.</span><span class="en">Fixed prices use Statistics Sweden's consumer price index (CPI) as annual averages, in 2025 prices. Research costs are mostly salaries, so the erosion may look somewhat different with a labour cost index. A call is one call title in one decision year.</span></p>
-      <h3><span class="sv">Integritet</span><span class="en">Privacy</span></h3>
-      <p><span class="sv">Sidan bygger på aggregerade tabeller. Celler med färre än 5 ansökningar visas inte, och belopp visas bara när de bygger på minst 5 bidrag. Inga diarienummer, titlar eller namn finns i datan bakom sidan.</span><span class="en">This page is built on aggregated tables. Cells with fewer than 5 applications are not shown, and amounts only when they rest on at least 5 grants. No reference numbers, titles or names are in the data behind the page.</span></p>
-    </div>
-  </section>
 </div>
 
 <script>
@@ -430,11 +460,32 @@
   const LX = (window.LX = {});
   LX.FIN = ['VR', 'FORTE', 'FORMAS', 'VINNOVA'];
   LX.FIN_NAME = { VR: 'VR', FORTE: 'Forte', FORMAS: 'Formas', VINNOVA: 'Vinnova' };
-  LX.DEFAULTS = { fin: '*', ar: '*', uni: '*', kon: '*', omr: '*', grp: '*', met: 'first', dim: 'grupp', tab: 'overview', lang: 'sv', tdim: 'finansiar', tvals: [], pris: 'fast' };
+  LX.TABS = ['overview', 'rate', 'money', 'competition', 'university', 'about'];
+  LX.DEFAULTS = { fin: '*', ar: '*', uni: '*', kon: '*', omr: '*', grp: '*', met: 'first', dim: 'finansiar', view: 'rank',
+    tab: 'overview', lang: 'sv', tvals: [], pris: 'fast' };
   LX.p = () => ({ ...LX.DEFAULTS, ...dash.params() });
   LX.lang = () => (LX.p().lang === 'en' ? 'en' : 'sv');
   LX.t = (sv, en) => (LX.lang() === 'en' ? en : sv);
   LX.finColor = (f) => dash.colors[LX.FIN.indexOf(f)] || 'var(--color-fg)';
+  LX.CUBE_DIMS = ['finansiar', 'omrade', 'grupp', 'larosate', 'kon'];
+
+  // Which filters apply where. Filters that do not apply are greyed out and ignored.
+  LX.ALL_FILTERS = ['fin', 'ar', 'uni', 'kon', 'omr', 'grp', 'met'];
+  LX.applies = () => {
+    const p = LX.p();
+    let f;
+    if (p.tab === 'overview') f = LX.ALL_FILTERS;
+    else if (p.tab === 'rate') {
+      f = p.dim === 'bidragstyp' ? ['fin', 'ar', 'kon'] : p.dim === 'bredd' ? ['fin', 'ar'] : LX.ALL_FILTERS;
+      if (p.view === 'time') f = f.filter((x) => x !== 'ar');
+    } else if (p.tab === 'money') f = ['fin'];
+    else if (p.tab === 'competition') f = ['fin', 'ar'];
+    else if (p.tab === 'university') f = ['fin', 'uni'];
+    else f = [];
+    return new Set(f);
+  };
+  LX.FILTER_NAME = { fin: ['Finansiär', 'Funder'], ar: ['Beslutsår', 'Decision year'], uni: ['Lärosäte', 'University'],
+    kon: ['Kön', 'Sex'], omr: ['Forskningsområde', 'Research area'], grp: ['Ämnesgrupp', 'Subject group'], met: ['Räknesätt', 'Subject counting'] };
 
   LX.loc = {
     sv: d3.formatLocale({ decimal: ',', thousands: ' ', grouping: [3], currency: ['', ' kr'] }),
@@ -442,34 +493,66 @@
   };
   LX.int = (x) => (x == null || isNaN(x) ? '—' : LX.loc[LX.lang()].format(',.0f')(x));
   LX.pct = (x, d = 1) => (x == null || isNaN(x) ? '—' : LX.loc[LX.lang()].format(`.${d}f`)(x * 100) + ' %');
-  LX.pp = (x) => (x == null || isNaN(x) ? '—' : LX.loc[LX.lang()].format('+.1f')(x) + LX.t(' p.e.', ' pp'));
+  LX.dec = (x, d = 1) => (x == null || isNaN(x) ? '—' : LX.loc[LX.lang()].format(`.${d}f`)(x));
   LX.msek = (x) => {
     if (x == null || isNaN(x)) return '—';
     const f = LX.loc[LX.lang()];
     if (x >= 1000) return f.format(',.1f')(x / 1000) + LX.t(' mdkr', ' bn SEK');
     return f.format(',.0f')(x) + LX.t(' mnkr', ' m SEK');
   };
+  LX.rows = (id) => {
+    const g = dash.data(id);
+    return g.status === 'ok' ? g.data : null;
+  };
+  LX.num = (v) => (v === '' || v == null ? null : Number(v));
+  LX.fins = () => (LX.p().fin === '*' ? LX.FIN : [LX.p().fin]);
+  LX.wilson = (k, n) => {
+    if (n == null || k == null || !(n > 0)) return [null, null, null];
+    const z = 1.96, q = k / n, d = 1 + (z * z) / n;
+    const c = (q + (z * z) / (2 * n)) / d;
+    const h = (z * Math.sqrt((q * (1 - q)) / n + (z * z) / (4 * n * n))) / d;
+    return [q, Math.max(0, c - h), Math.min(1, c + h)];
+  };
 
-  // Labels for codes
+  // Names of codes
   LX.labels = () => {
     const g = dash.data('labels');
     const m = new Map();
     if (g.status === 'ok') for (const r of g.data) m.set(String(r.kod), r);
     return m;
   };
+  LX.TYP = {
+    projekt_oppen: ['Projektbidrag, öppen utlysning', 'Project grants, open call'],
+    projekt_riktad: ['Riktade projektsatsningar', 'Project grants, targeted call'],
+    karriar_postdok: ['Karriär: postdok', 'Career: postdoc'],
+    karriar_tidig: ['Karriär: tidig (etablering)', 'Career: early (establishment)'],
+    karriar_mellan: ['Karriär: mellan (konsolidering)', 'Career: mid (consolidation)'],
+    karriar_senior: ['Karriär: senior', 'Career: senior'],
+    miljo: ['Forskningsmiljöer, program', 'Research environments, programmes'],
+    samverkan: ['Nätverk, konferenser, gäster', 'Networks, conferences, guests'],
+    innovation: ['Innovation, nyttiggörande', 'Innovation, utilisation'],
+    infrastruktur: ['Infrastruktur, tidskrifter', 'Infrastructure, journals'],
+    kommunikation: ['Kommunikation', 'Communication'],
+    vinnova: ['Vinnovas program', 'Vinnova programmes'],
+  };
+  LX.BREDD = { one: ['Ett ämne', 'One subject'], subjects: ['Flera ämnen, samma ämnesgrupp', 'Several subjects, same group'],
+    groups: ['Flera ämnesgrupper, samma område', 'Several groups, same area'], areas: ['Flera forskningsområden', 'Several research areas'] };
   LX.name = (dim, v) => {
+    const en = LX.lang() === 'en' ? 1 : 0;
     if (v === '*') return LX.t('Alla', 'All');
     if (dim === 'finansiar') return LX.FIN_NAME[v] || v;
     if (dim === 'kon') return v === 'K' ? LX.t('Kvinnor', 'Women') : v === 'M' ? LX.t('Män', 'Men') : LX.t('Okänt', 'Unknown');
     if (dim === 'larosate') return v === '_other' ? LX.t('Övriga organisationer', 'Other organisations')
       : v === '_missing' ? LX.t('Uppgift saknas', 'No information') : v;
+    if (dim === 'bidragstyp') return LX.TYP[v] ? LX.TYP[v][en] : v;
+    if (dim === 'bredd') return LX.BREDD[v] ? LX.BREDD[v][en] : v;
     if (v === '_none') return LX.t('Inget ämne angivet', 'No subject stated');
     const r = LX.labels().get(v);
     if (!r) return v;
-    return (dim === 'grupp' ? v + ' ' : '') + (LX.lang() === 'en' ? r.en : r.sv);
+    return (dim === 'grupp' ? v + ' ' : '') + (en ? r.en : r.sv);
   };
 
-  // Index of the rates rows by their six dimensions
+  // The cube: one row per filter setting
   LX.DIMS = ['finansiar', 'ar', 'larosate', 'kon', 'omrade', 'grupp'];
   LX.key = (w) => LX.DIMS.map((d) => w[d]).join('|');
   LX.index = () => {
@@ -484,7 +567,7 @@
     return LX._idx;
   };
   LX.values = (dim) => (LX.index() ? LX._vals[dim] : []);
-  // The current filter as cube coordinates, with overrides
+  // The current filters as cube coordinates, with overrides
   LX.where = (over = {}) => {
     const p = LX.p();
     const w = { finansiar: p.fin, ar: p.ar, larosate: p.uni, kon: p.kon, omrade: p.omr, grupp: p.grp, ...over };
@@ -492,11 +575,12 @@
     if (w.grupp === '_none') w.omrade = '_none';
     return w;
   };
+  // A cube row with every dimension '*' except those given
+  LX.whereOnly = (over = {}) => ({ finansiar: '*', ar: '*', larosate: '*', kon: '*', omrade: '*', grupp: '*', ...over });
   LX.get = (w) => {
     const idx = LX.index();
     return idx ? idx.get(LX.key(w)) : undefined;
   };
-  // The metric for the chosen counting method
   LX.m = (r) => {
     if (!r) return null;
     const f = LX.p().met === 'frac';
@@ -506,6 +590,7 @@
       ? { n: r.nf, bev: r.bevf, rate: r.ratef, lo: r.lof, hi: r.hif, msek: r.msekf, nf: 'nf', bf: 'bevf', rf: 'ratef', lf: 'lof', mf: 'msekf' }
       : { n: r.n, bev: r.bev, rate: r.rate, lo: r.lo, hi: r.hi, msek: r.msek, nf: 'n', bf: 'bev', rf: 'rate', lf: 'lo', mf: 'msek' };
   };
+  LX.mFirst = (r) => (r && r.n != null ? { n: r.n, bev: r.bev, rate: r.rate, lo: r.lo, hi: r.hi } : null);
   LX.whereAttr = (w) => LX.DIMS.map((d) => d + '=' + encodeURIComponent(w[d])).join('&');
   LX.mark = (el, w, field) => {
     el.dataset.where = LX.whereAttr(w);
@@ -553,9 +638,20 @@
     p.textContent = LX.t(sv, en);
     el.replaceChildren(p);
   };
+  // Builds a sentence from parts; parts in an array are shown bold
+  LX.sentence = (el, parts) => {
+    el.replaceChildren(...parts.map((x) => {
+      if (Array.isArray(x)) {
+        const b = document.createElement('b');
+        b.textContent = x[0];
+        return b;
+      }
+      return document.createTextNode(x);
+    }));
+  };
 
   // Line chart of yearly values. series: [{key, label, color, dash, points: [{x, y, lo, hi, n}]}]
-  LX.lineChart = (el, series, { yFmt, yLabel, zero = false, band = true, refY = null } = {}) => {
+  LX.lineChart = (el, series, { yFmt, zero = false, band = true, refY = null } = {}) => {
     const W = Math.max(280, el.clientWidth);
     const H = 300;
     el.replaceChildren();
@@ -569,10 +665,11 @@
     if (refY != null) { y0 = Math.min(y0, refY); y1 = Math.max(y1, refY); }
     const pad = (y1 - y0) * 0.08 || 0.01;
     const y = d3.scaleLinear([y0 - (zero ? pad : 0), y1 + pad], [H - 24, 8]).nice();
-    if (!zero && y.domain()[0] < 0) y.domain([0, y.domain()[1]]);
+    if (!zero && refY == null && y.domain()[0] < 0) y.domain([0, y.domain()[1]]);
     const yTicks = y.ticks(5);
     const left = Math.max(...yTicks.map((v) => LX.textWidth(svg, yFmt(v)))) + 10;
-    const labels = series.filter((s) => s.points.length).map((s) => s.label);
+    const kort = (l) => (l.length > 24 ? l.slice(0, 23) + '…' : l);  // end labels; full names are in the tooltip
+    const labels = series.filter((s) => s.points.length).map((s) => kort(s.label));
     const right = Math.min(170, Math.max(20, ...labels.map((l) => LX.textWidth(svg, l))) + 12);
     const x = d3.scaleLinear([2016, 2026], [left, W - right]);
     svg.append('g').selectAll('line').data(yTicks).join('line')
@@ -594,15 +691,13 @@
       svg.append('g').selectAll('circle').data(s.points.filter((p) => p.y != null)).join('circle')
         .attr('cx', (p) => x(p.x)).attr('cy', (p) => y(p.y)).attr('r', 2.5).attr('fill', s.color);
     }
-    // End labels, pushed apart so they do not meet
     const ends = series.filter((s) => s.points.length).map((s) => {
       const last = s.points.filter((p) => p.y != null).slice(-1)[0];
       return { s, x: x(last.x), y: y(last.y) };
     }).sort((a, b) => a.y - b.y);
     for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
     svg.append('g').selectAll('text').data(ends).join('text').attr('class', 'strong')
-      .attr('x', (e) => e.x + 6).attr('y', (e) => e.y + 4).text((e) => e.s.label);
-    // Hover: a rule at the nearest year, a line per series
+      .attr('x', (e) => e.x + 6).attr('y', (e) => e.y + 4).text((e) => kort(e.s.label));
     const tip = LX.tip(el);
     const rule = svg.append('line').attr('y1', 8).attr('y2', H - 24).attr('stroke', 'var(--cds-chart-axis)').attr('opacity', 0);
     svg.append('rect').attr('x', left).attr('y', 0).attr('width', W - right - left).attr('height', H).attr('fill', 'transparent')
@@ -619,8 +714,8 @@
       .on('pointerleave', () => { rule.attr('opacity', 0); tip.hide(); });
   };
 
-  // Dot plot with intervals. items: [{key, label, v, lo, hi, n, color, ring}]
-  LX.dotChart = (el, items, { fmt, ref = null, refFmt, onClick, logX = false, xLabel = '', pinned = new Set(), rows = 22 } = {}) => {
+  // Dot plot with intervals. items: [{key, label, v, lo, hi, n, color, ring, tip}]
+  LX.dotChart = (el, items, { fmt, ref = null, onClick, logX = false, pinned = new Set(), rows = 22 } = {}) => {
     el.replaceChildren();
     if (!items.length) return LX.empty(el, 'Inga grupper med tillräckligt många beslut.', 'No groups with enough decisions.');
     const W = Math.max(280, el.clientWidth);
@@ -635,12 +730,11 @@
       ? d3.scaleLog([Math.min(ext[0], 0.8) * 0.97, Math.max(ext[1], 1.25) * 1.03], [labW, W - nW - 8])
       : d3.scaleLinear([0, ext[1] * 1.05], [labW, W - nW - 8]).nice();
     const y = (i) => 8 + i * rows + rows / 2;
-    const ticks = logX ? [0.5, 0.67, 0.8, 1, 1.25, 1.5, 2].filter((v) => v >= x.domain()[0] && v <= x.domain()[1]) : x.ticks(W < 480 ? 4 : 6);
+    const ticks = logX ? [0.25, 0.5, 0.67, 0.8, 1, 1.25, 1.5, 2, 4].filter((v) => v >= x.domain()[0] && v <= x.domain()[1]) : x.ticks(W < 480 ? 4 : 6);
     svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', x).attr('x2', x).attr('y1', 4).attr('y2', H - 26)
       .attr('stroke', 'var(--cds-chart-grid)');
     LX.clean(svg.append('g').attr('transform', `translate(0,${H - 26})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(fmt).tickSize(0).tickPadding(8)))
       .call((g) => g.select('.domain').attr('stroke', 'var(--cds-chart-axis)'));
-    if (xLabel) svg.append('text').attr('x', W - nW - 8).attr('y', H - 1).attr('text-anchor', 'end').text(xLabel);
     if (ref != null) {
       svg.append('line').attr('x1', x(ref)).attr('x2', x(ref)).attr('y1', 4).attr('y2', H - 26)
         .attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
@@ -650,7 +744,13 @@
       .style('cursor', onClick ? 'pointer' : null);
     g.append('rect').attr('x', 0).attr('y', -rows / 2).attr('width', W).attr('height', rows)
       .attr('fill', (d) => (pinned.has(d.key) ? 'var(--cds-chart-grid)' : 'transparent'));
-    g.append('text').attr('class', (d) => (pinned.has(d.key) ? 'strong' : null)).attr('x', labW - 8).attr('y', 4).attr('text-anchor', 'end').text((d) => d.label);
+    // Shorten labels that do not fit; the tooltip keeps the full name
+    const fit = (s) => {
+      let t = s;
+      while (t.length > 4 && LX.textWidth(svg, t) > labW - 10) t = t.slice(0, -2);
+      return t === s ? s : t.replace(/\s+$/, '') + '…';
+    };
+    g.append('text').attr('class', (d) => (pinned.has(d.key) ? 'strong' : null)).attr('x', labW - 8).attr('y', 4).attr('text-anchor', 'end').text((d) => fit(d.label));
     g.append('line').attr('x1', (d) => x(d.lo)).attr('x2', (d) => x(d.hi)).attr('stroke', (d) => d.color).attr('stroke-width', 2).attr('opacity', 0.45)
       .filter((d) => d.lo == null || isNaN(d.lo)).remove();
     g.filter((d) => d.ring != null).append('circle').attr('cx', (d) => x(d.ring)).attr('r', 5).attr('fill', 'none').attr('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 1.5);
@@ -660,6 +760,35 @@
     g.on('pointermove', (event, d) => tip.show(event, [d.label, ...(d.tip || [`${fmt(d.v)} (${fmt(d.lo)}–${fmt(d.hi)})`])]))
       .on('pointerleave', () => tip.hide());
     if (onClick) g.on('click', (event, d) => onClick(d));
+  };
+
+  // Stacked bars per year. value(key, year) -> number
+  LX.stackChart = (el, years, keys, value, color, { yFmt, tipFmt, label }) => {
+    el.replaceChildren();
+    const rows = years.map((y) => Object.fromEntries([['y', y], ...keys.map((k) => [k, value(k, y) || 0])]));
+    if (!rows.some((r) => keys.some((k) => r[k] > 0))) return LX.empty(el, 'Inga data för det här urvalet.', 'No data for this selection.');
+    const W = Math.max(280, el.clientWidth), H = 300;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    const series = d3.stack().keys(keys)(rows);
+    const top = d3.max(series.at(-1), (d) => d[1]) || 1;
+    const y = d3.scaleLinear([0, top * 1.08], [H - 24, 8]).nice();
+    const left = Math.max(...y.ticks(5).map((v) => LX.textWidth(svg, yFmt(v)))) + 10;
+    const x = d3.scaleBand(years.map(String), [left, W - 4]).padding(0.25);
+    svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1', left).attr('x2', W - 4).attr('y1', y).attr('y2', y).attr('stroke', 'var(--cds-chart-grid)');
+    LX.clean(svg.append('g').attr('transform', `translate(${left},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(yFmt).tickSize(0))).call((g) => g.select('.domain').remove());
+    LX.clean(svg.append('g').attr('transform', `translate(0,${H - 24})`).call(d3.axisBottom(x).tickValues(years.map(String).filter((v, i) => W >= 480 || i % 2 === 0)).tickSize(0).tickPadding(8)))
+      .call((g) => g.select('.domain').attr('stroke', 'var(--cds-chart-axis)'));
+    const tip = LX.tip(el);
+    svg.append('g').selectAll('g').data(series).join('g').attr('fill', (s) => color(s.key))
+      .selectAll('rect').data((s) => s).join('rect')
+      .attr('x', (d) => x(String(d.data.y))).attr('width', x.bandwidth()).attr('y', (d) => y(d[1]))
+      .attr('height', (d) => Math.max(0, y(d[0]) - y(d[1]) - (d[1] > d[0] ? 1 : 0)))
+      .on('pointermove', (event, d) => tip.show(event, [String(d.data.y), ...keys.map((k) => `${label(k)}: ${tipFmt(d.data[k])}`),
+        ...(keys.length > 1 ? [`${LX.t('Totalt', 'Total')}: ${tipFmt(d3.sum(keys, (k) => d.data[k]))}`] : [])]))
+      .on('pointerleave', () => tip.hide());
+    if (W >= 420) svg.append('g').selectAll('text').data(rows).join('text').attr('text-anchor', 'middle')
+      .attr('x', (r) => x(String(r.y)) + x.bandwidth() / 2).attr('y', (r) => y(d3.sum(keys, (k) => r[k])) - 4)
+      .text((r) => { const v = d3.sum(keys, (k) => r[k]); return v > 0 ? yFmt(v) : ''; });
   };
 
   // Grant rates and Wilson intervals for every row of the cube, for both counting methods
@@ -689,23 +818,25 @@
   });
 
   // Controls in the HTML: buttons set a parameter
-  const OM_RESET = { omr: { grp: '*' }, tdim: { tvals: [] } };
+  const OM_RESET = { omr: { grp: '*' }, dim: { tvals: [] } };
   for (const b of document.querySelectorAll('.lx [data-param]')) {
     b.addEventListener('click', () => {
+      if (b.disabled) return;
       const k = b.dataset.param, v = b.dataset.value;
       if (k === 'tvals') return dash.setParams({ tvals: [] }); // back to the default set
       dash.setParams({ [k]: v, ...(OM_RESET[k] || {}) });
+      if (k === 'tab') dash.setLink(v);
     });
   }
-  for (const b of document.querySelectorAll('.lx-reset')) {
+  for (const b of document.querySelectorAll('#lx-resetall')) {
     b.addEventListener('click', () => {
       const keep = LX.p();
       dash.resetParams();
-      dash.setParams({ ...LX.DEFAULTS, lang: keep.lang, tab: keep.tab });
+      dash.setParams({ ...LX.DEFAULTS, lang: keep.lang, tab: keep.tab, dim: keep.dim, view: keep.view, pris: keep.pris });
     });
   }
 
-  // State that is not text: language class, open tab, pressed buttons, hints
+  // State that is not text: language, open tab, pressed buttons, filters that apply, parts shown
   dash.onData(() => {
     const p = LX.p();
     for (const root of document.querySelectorAll('.lx')) {
@@ -714,8 +845,18 @@
     }
     for (const s of document.querySelectorAll('.lx [data-tab]')) s.hidden = s.dataset.tab !== p.tab;
     for (const b of document.querySelectorAll('.lx [data-param]')) b.setAttribute('aria-pressed', String(String(p[b.dataset.param]) === b.dataset.value));
-    for (const h of document.querySelectorAll('#lx-nouni')) h.hidden = p.uni !== '*';
-    for (const h of document.querySelectorAll('#lx-uniprofile')) h.hidden = p.uni === '*';
+    const ok = LX.applies();
+    for (const f of document.querySelectorAll('.lx [data-filter]')) {
+      const on = ok.has(f.dataset.filter);
+      f.classList.toggle('off', !on);
+      f.setAttribute('aria-disabled', String(!on));
+      for (const c of f.querySelectorAll('button, select')) c.disabled = !on;
+    }
+    for (const el of document.querySelectorAll('#lx-timectl, #lx-pinrow')) el.hidden = p.view !== 'time';
+    for (const el of document.querySelectorAll('#lx-sexbox')) el.hidden = p.dim !== 'kon';
+    for (const el of document.querySelectorAll('#lx-uniall')) el.hidden = p.uni !== '*' && !p.uni.startsWith('_') ? true : false;
+    for (const el of document.querySelectorAll('#lx-uniprofile')) el.hidden = p.uni === '*' || p.uni.startsWith('_');
+    for (const el of document.querySelectorAll('.lx-filters, .lx-filternote, .lx-selbar')) el.hidden = p.tab === 'about';
   });
 </script>
 
@@ -749,31 +890,46 @@
     sel.onchange = () => dash.setParams({ grp: sel.value, omr: sel.value === '*' ? p.omr : sel.value.slice(0, 1) });
   });
 
-  // One sentence on what is selected
+  // Which filters are ignored on this view
+  dash.draw('filternote', (el) => {
+    const ok = LX.applies();
+    const p = LX.p();
+    const satta = LX.ALL_FILTERS.filter((f) => !ok.has(f));
+    if (!satta.length) { el.textContent = ' '; return; }
+    const namn = satta.map((f) => LX.FILTER_NAME[f][LX.lang() === 'en' ? 1 : 0].toLowerCase()).join(', ');
+    el.textContent = LX.t(`Gäller inte i den här vyn och ignoreras: ${namn}.`, `Not used in this view and ignored: ${namn}.`)
+      + (p.tab === 'rate' && p.view === 'time' ? LX.t(' Över tid visas alla år.', ' Over time shows all years.') : '');
+  });
+
+  // The selection bar: one chip per filter; filters that narrow the data are filled, ignored ones struck through
   dash.draw('selection', (el) => {
     const p = LX.p();
-    // One chip per filter; chips for filters that narrow the data are filled
+    const ok = LX.applies();
     const parts = [
-      [p.fin !== '*', p.fin === '*' ? LX.t('Alla finansiärer', 'All funders') : LX.name('finansiar', p.fin)],
-      [p.ar !== '*', p.ar === '*' ? LX.t('2016–okt 2026', '2016–Oct 2026') : p.ar],
-      [p.uni !== '*', p.uni === '*' ? LX.t('Alla sökande', 'All applicants') : LX.name('larosate', p.uni)],
-      [p.kon !== '*', p.kon === '*' ? LX.t('Båda könen', 'Both sexes') : LX.name('kon', p.kon)],
-      [p.omr !== '*' || p.grp !== '*', p.grp !== '*' ? LX.name('grupp', p.grp) : p.omr !== '*' ? LX.name('omrade', p.omr) : LX.t('Alla ämnen', 'All subjects')],
+      ['fin', p.fin !== '*', p.fin === '*' ? LX.t('Alla finansiärer', 'All funders') : LX.name('finansiar', p.fin)],
+      ['ar', p.ar !== '*', p.ar === '*' ? LX.t('2016–okt 2026', '2016–Oct 2026') : p.ar],
+      ['uni', p.uni !== '*', p.uni === '*' ? LX.t('Alla sökande', 'All applicants') : LX.name('larosate', p.uni)],
+      ['kon', p.kon !== '*', p.kon === '*' ? LX.t('Båda könen', 'Both sexes') : LX.name('kon', p.kon)],
+      ['omr', p.omr !== '*' || p.grp !== '*', p.grp !== '*' ? LX.name('grupp', p.grp) : p.omr !== '*' ? LX.name('omrade', p.omr) : LX.t('Alla ämnen', 'All subjects')],
     ];
-    if (p.omr !== '*' || p.grp !== '*') parts.push([true, p.met === 'frac' ? LX.t('Fraktionerad räkning', 'Fractional count') : LX.t('Första ämne', 'First subject')]);
-    const chips = parts.map(([on, text]) => {
+    if ((p.omr !== '*' || p.grp !== '*') && ok.has('met')) parts.push(['met', true, p.met === 'frac' ? LX.t('Fraktionerad räkning', 'Fractional count') : LX.t('Första ämne', 'First subject')]);
+    const chips = parts.filter(([f]) => ok.has(f)).map(([, on, text]) => {
       const c = document.createElement('span');
       c.className = 'lx-chip' + (on ? ' on' : '');
       c.textContent = text;
       return c;
     });
-    const r = LX.m(LX.get(LX.where()));
-    const sum = document.createElement('span');
-    sum.className = 'lx-selsum';
-    sum.textContent = r
-      ? LX.t(`${LX.int(r.n)} beslutade ansökningar · beviljandegrad ${LX.pct(r.rate)}`, `${LX.int(r.n)} decided applications · grant rate ${LX.pct(r.rate)}`)
-      : LX.t('För få ansökningar för att visa (färre än 5)', 'Too few applications to show (fewer than 5)');
-    el.replaceChildren(...chips, sum);
+    const extra = [];
+    if (p.tab === 'overview' || (p.tab === 'rate' && LX.CUBE_DIMS.includes(p.dim))) {
+      const r = LX.m(LX.get(LX.where()));
+      const sum = document.createElement('span');
+      sum.className = 'lx-selsum';
+      sum.textContent = r
+        ? LX.t(`${LX.int(r.n)} beslutade ansökningar · beviljandegrad ${LX.pct(r.rate)}`, `${LX.int(r.n)} decided applications · grant rate ${LX.pct(r.rate)}`)
+        : LX.t('För få ansökningar för att visa (färre än 5)', 'Too few applications to show (fewer than 5)');
+      extra.push(sum);
+    }
+    el.replaceChildren(...chips, ...extra);
   });
 
   // Headline figures: each one cube row
@@ -789,23 +945,102 @@
   kpi('kpi_rate', (r) => ({ field: r.rf, value: r.rate }), (v) => LX.pct(v));
   kpi('kpi_ci', (r) => ({ field: r.lf, value: [r.lo, r.hi] }), (v) => `${LX.pct(v[0])}–${LX.pct(v[1])}`);
   kpi('kpi_msek', (r) => ({ field: r.mf, value: r.msek }), LX.msek);
+</script>
 
-  // Overview: grant rate per year, per funder when all funders are selected
-  dash.draw('ov_trend', (el) => {
-    if (!LX.index()) { el.replaceChildren(); return; }
-    const p = LX.p();
-    const fins = p.fin === '*' ? LX.FIN : [p.fin];
-    const series = fins.map((f) => ({
-      key: f, label: LX.name('finansiar', f), color: LX.finColor(f),
-      points: LX.values('ar').map((y) => {
-        const r = LX.m(LX.get(LX.where({ finansiar: f, ar: y })));
-        return r ? { x: +y, y: r.rate, lo: r.lo, hi: r.hi, n: r.n } : null;
-      }).filter(Boolean),
+<script>
+  // 1. Overview: key findings in words, small charts per funder, volume per year
+  LX.go = (params) => () => { dash.setParams(params); if (params.tab) dash.setLink(params.tab); window.scrollTo({ top: 0 }); };
+  dash.draw('headlines', (ul) => {
+    if (!LX.index()) { ul.replaceChildren(); return; }
+    const items = [];
+    const add = (parts, label, params) => items.push({ parts, label, params });
+    const rate = (f, y) => LX.mFirst(LX.get(LX.whereOnly({ finansiar: f, ar: y })));
+    // 1: the funder whose grant rate changed most from 2021 to 2025
+    const ch = LX.FIN.map((f) => ({ f, a: rate(f, '2021'), b: rate(f, '2025') })).filter((d) => d.a && d.b)
+      .sort((x, y) => Math.abs(y.b.rate - y.a.rate) - Math.abs(x.b.rate - x.a.rate))[0];
+    if (ch) add(LX.lang() === 'en'
+      ? [`At ${LX.FIN_NAME[ch.f]} the grant rate went from `, [LX.pct(ch.a.rate)], ' in 2021 to ', [LX.pct(ch.b.rate)], ' in 2025, the largest change among the four funders.']
+      : [`Hos ${LX.FIN_NAME[ch.f]} gick beviljandegraden från `, [LX.pct(ch.a.rate)], ' 2021 till ', [LX.pct(ch.b.rate)], ' 2025, den största förändringen bland de fyra finansiärerna.'],
+    LX.t('Se beviljandegrad', 'See grant rates'), { tab: 'rate', dim: 'finansiar', view: 'time', tvals: [] });
+    // 2: applications per grant, all funders
+    const a = rate('*', '2021'), b = rate('*', '2025');
+    if (a && b) add(LX.lang() === 'en'
+      ? ['It took ', [LX.dec(b.n / b.bev)], ' applications per grant in 2025, against ', [LX.dec(a.n / a.bev)], ' in 2021.']
+      : ['Det gick ', [LX.dec(b.n / b.bev)], ' ansökningar på varje beviljat bidrag 2025, mot ', [LX.dec(a.n / a.bev)], ' 2021.'],
+    LX.t('Se konkurrensen', 'See competition'), { tab: 'competition' });
+    // 3: funds in fixed prices, 2017–2019 against 2023–2025
+    const ft = LX.rows('funds_time');
+    if (ft) {
+      const sum = (years) => d3.sum(ft.filter((r) => r.matt === 'committed' && years.includes(+r.ar)), (r) => LX.num(r.fast)) / years.length;
+      const f1 = sum([2017, 2018, 2019]), f2 = sum([2023, 2024, 2025]);
+      const kpi = new Map(ft.filter((r) => r.matt === 'kpi').map((r) => [+r.ar, LX.num(r.lopande)]));
+      if (f1 && f2 && kpi.get(2018) && kpi.get(2024)) add(LX.lang() === 'en'
+        ? ['Measured in fixed prices, the funds granted per year were ', [LX.pct(Math.abs(f2 / f1 - 1), 0)], f2 < f1 ? ' lower' : ' higher', ' in 2023–2025 than in 2017–2019, while prices rose ', [LX.pct(kpi.get(2024) / kpi.get(2018) - 1, 0)], '.']
+        : ['I fast pris var de beviljade medlen per år ', [LX.pct(Math.abs(f2 / f1 - 1), 0)], f2 < f1 ? ' lägre' : ' högre', ' 2023–2025 än 2017–2019, medan priserna steg ', [LX.pct(kpi.get(2024) / kpi.get(2018) - 1, 0)], '.'],
+      LX.t('Se pengarna', 'See the money'), { tab: 'money' });
+    }
+    // 4: sex at VR, crude against within call
+    const so = LX.rows('sex_or');
+    if (so) {
+      const g = (m) => so.find((r) => r.finansiar === 'VR' && r.omrade === '*' && r.metod === m);
+      const c = g('crude'), w = g('within_call');
+      if (c && w) add(LX.lang() === 'en'
+        ? ['At VR women are granted less often overall (odds ratio ', [LX.dec(+c.or, 2)], '), but not within the same call (', [LX.dec(+w.or, 2)], '): they apply more often where competition is stiffer.']
+        : ['Hos VR beviljas kvinnor mer sällan totalt (oddskvot ', [LX.dec(+c.or, 2)], '), men inte inom samma utlysning (', [LX.dec(+w.or, 2)], '): de söker oftare där konkurrensen är hårdare.'],
+      LX.t('Se kön', 'See sex'), { tab: 'rate', dim: 'kon', view: 'rank' });
+    }
+    // 5: universities against expected
+    const ue = LX.rows('university_expected');
+    if (ue) {
+      const u = ue.filter((r) => r.finansiar === '*' && String(r.ar) === '*' && +r.n >= 300);
+      const over = u.filter((r) => +r.kvot_lag > 1).length, under = u.filter((r) => +r.kvot_hog < 1).length;
+      add(LX.lang() === 'en'
+        ? ['Of ', [String(u.length)], ' universities with at least 300 applications, ', [String(over)], ' are granted clearly more often than expected from the calls they apply to, and ', [String(under)], ' clearly less often.']
+        : ['Av ', [String(u.length)], ' lärosäten med minst 300 ansökningar beviljas ', [String(over)], ' tydligt oftare än väntat utifrån de utlysningar de söker i, och ', [String(under)], ' tydligt mer sällan.'],
+      LX.t('Se lärosätena', 'See universities'), { tab: 'university', uni: '*' });
+    }
+    ul.replaceChildren(...items.map((it) => {
+      const li = document.createElement('li');
+      li.className = 'lx-hl';
+      const p = document.createElement('p');
+      LX.sentence(p, it.parts);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lx-go';
+      b.textContent = it.label + ' →';
+      b.onclick = LX.go(it.params);
+      li.append(p, b);
+      return li;
     }));
-    LX.lineChart(el, series, { yFmt: (v) => LX.pct(v, 0), band: true });
   });
 
-  // Overview: decided and granted applications per year
+  dash.draw('sparks', (el) => {
+    if (!LX.index()) { el.replaceChildren(); return; }
+    el.replaceChildren(...LX.FIN.map((f) => {
+      const box = document.createElement('div');
+      box.className = 'lx-spark';
+      const pts = d3.range(2016, 2027).map((y) => {
+        const r = LX.mFirst(LX.get(LX.whereOnly({ finansiar: f, ar: String(y) })));
+        return r ? { x: y, y: r.rate } : null;
+      }).filter(Boolean);
+      const W = 220, H = 96;
+      const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+      const x = d3.scaleLinear([2016, 2026], [6, W - 44]);
+      const y = d3.scaleLinear([0, Math.max(0.5, d3.max(pts, (p) => p.y) * 1.1)], [H - 18, 20]);
+      svg.append('text').attr('class', 'strong').attr('x', 0).attr('y', 12).text(LX.FIN_NAME[f]);
+      svg.append('line').attr('x1', 6).attr('x2', W - 44).attr('y1', H - 18).attr('y2', H - 18).attr('stroke', 'var(--cds-chart-axis)');
+      svg.append('path').datum(pts).attr('d', d3.line().x((p) => x(p.x)).y((p) => y(p.y))).attr('fill', 'none')
+        .attr('stroke', LX.finColor(f)).attr('stroke-width', 2).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round');
+      const last = pts.at(-1), first = pts.find((p) => p.x === 2017) || pts[0];
+      for (const p of [first, last]) svg.append('circle').attr('cx', x(p.x)).attr('cy', y(p.y)).attr('r', 3).attr('fill', LX.finColor(f));
+      svg.append('text').attr('class', 'strong').attr('x', x(last.x) + 6).attr('y', y(last.y) + 4).text(LX.pct(last.y, 0));
+      svg.append('text').attr('x', x(first.x)).attr('y', y(first.y) - 7).attr('text-anchor', 'middle').text(LX.pct(first.y, 0));
+      svg.append('text').attr('x', 6).attr('y', H - 4).text('2016');
+      svg.append('text').attr('x', W - 44).attr('y', H - 4).attr('text-anchor', 'end').text('2026');
+      return box;
+    }));
+  });
+
   dash.draw('ov_volume', (el) => {
     if (!LX.index()) { el.replaceChildren(); return; }
     const data = LX.values('ar').map((y) => ({ y, r: LX.m(LX.get(LX.where({ ar: y }))) })).filter((d) => d.r);
@@ -830,150 +1065,144 @@
     g.on('pointermove', (event, d) => tip.show(event, [d.y, `${LX.t('Beslutade', 'Decided')}: ${LX.int(d.r.n)}`, `${LX.t('Beviljade', 'Granted')}: ${LX.int(d.r.bev)}`, `${LX.t('Beviljandegrad', 'Grant rate')}: ${LX.pct(d.r.rate)}`]))
       .on('pointerleave', () => tip.hide());
   });
+</script>
 
-  // Compare: one row per value of the chosen dimension
-  dash.draw('compare', (el) => {
-    if (!LX.index()) { el.replaceChildren(); return; }
-    const p = LX.p();
-    const dim = p.dim;
-    let vals = LX.values(dim).filter((v) => v !== '_unknown');
-    if (dim === 'grupp' && p.omr !== '*') vals = vals.filter((v) => v.startsWith(p.omr));
-    const over = (v) => (dim === 'omrade' ? { omrade: v, grupp: '*' } : dim === 'grupp' ? { grupp: v } : { [dim]: v });
-    const pinned = new Set(p.tdim === dim ? LX.trendVals().map((v) => dim + ':' + v) : []);
-    const items = vals.map((v) => {
-      const r = LX.m(LX.get(LX.where(over(v))));
-      if (!r || r.n < 20) return null;
-      const color = dim === 'finansiar' ? LX.finColor(v) : dash.colors[0];
-      return { key: dim + ':' + v, label: LX.name(dim, v), v: r.rate, lo: r.lo, hi: r.hi, n: r.n, color,
-        tip: [`${LX.t('Beviljandegrad', 'Grant rate')}: ${LX.pct(r.rate)} (${LX.pct(r.lo)}–${LX.pct(r.hi)})`, `${LX.t('Beviljade', 'Granted')}: ${LX.int(r.bev)} / ${LX.int(r.n)}`] };
-    }).filter(Boolean).sort((a, b) => b.v - a.v);
-    const all = LX.m(LX.get(LX.where(over('*'))));
-    LX.dotChart(el, items, {
-      fmt: (v) => LX.pct(v, 0), ref: all ? all.rate : null, pinned,
-      onClick: (d) => {
-        const v = d.key.slice(d.key.indexOf(':') + 1);
-        const cur = LX.p().tdim === dim ? LX.trendVals() : [];
-        const next = cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v].slice(-8);
-        dash.setParams({ tdim: dim, tvals: next });
-      },
-    });
-  });
-
-  // Trends: follow chosen groups of one dimension over the years
+<script>
+  // 2. Grant rates: one explorer for every way of grouping, as a ranking or over time
   LX.overFor = (dim, v) => (dim === 'omrade' ? { omrade: v, grupp: '*' } : dim === 'grupp' ? { grupp: v } : { [dim]: v });
+  // Grant rate of one group (v, or '*' for the whole selection) in one year (or '*')
+  LX.rateOf = (dim, v, ar) => {
+    const p = LX.p();
+    if (LX.CUBE_DIMS.includes(dim)) {
+      const r = LX.m(LX.get(LX.where({ ...LX.overFor(dim, v), ar })));
+      return r ? { n: r.n, bev: r.bev, rate: r.rate, lo: r.lo, hi: r.hi } : null;
+    }
+    const rows = LX.rows(dim === 'bidragstyp' ? 'grant_types' : 'interdisciplinarity');
+    if (!rows) return null;
+    const r = dim === 'bidragstyp'
+      ? rows.find((q) => q.finansiar === p.fin && String(q.ar) === String(ar) && q.kon === p.kon && q.bidragstyp === v)
+      : rows.find((q) => q.finansiar === p.fin && String(q.ar) === String(ar) && q.typ === v);
+    if (!r) return null;
+    const n = LX.num(r.n), bev = LX.num(r.bev);
+    const [rate, lo, hi] = LX.wilson(bev, n);
+    return { n, bev, rate, lo, hi };
+  };
+  LX.rateValues = (dim) => {
+    const p = LX.p();
+    if (dim === 'bidragstyp') return Object.keys(LX.TYP);
+    if (dim === 'bredd') return Object.keys(LX.BREDD);
+    let vals = LX.values(dim).filter((v) => v !== '_unknown' && v !== '_none');
+    if (dim === 'grupp' && p.omr !== '*') vals = vals.filter((v) => v.startsWith(p.omr));
+    return vals;
+  };
+  LX.ready = (dim) => (LX.CUBE_DIMS.includes(dim) ? !!LX.index() : !!LX.rows(dim === 'bidragstyp' ? 'grant_types' : 'interdisciplinarity'));
   LX.trendVals = () => {
     const p = LX.p();
+    const dim = p.dim;
     if ((p.tvals || []).length) return p.tvals;
-    const dim = p.tdim;
     if (dim === 'finansiar') return LX.FIN;
     if (dim === 'omrade') return ['1', '2', '3', '4', '5', '6'];
     if (dim === 'kon') return ['K', 'M'];
+    if (dim === 'bredd') return Object.keys(LX.BREDD);
+    if (dim === 'bidragstyp') return p.fin === 'VINNOVA' ? ['vinnova'] : ['projekt_oppen', 'projekt_riktad', 'karriar_postdok', 'karriar_tidig'];
     // Universities and subject groups: the six largest for the current filters
-    let vals = LX.values(dim).filter((v) => !v.startsWith('_'));
-    if (dim === 'grupp' && p.omr !== '*') vals = vals.filter((v) => v.startsWith(p.omr));
-    return vals.map((v) => ({ v, r: LX.m(LX.get(LX.where({ ...LX.overFor(dim, v), ar: '*' }))) }))
+    return LX.rateValues(dim).filter((v) => !v.startsWith('_')).map((v) => ({ v, r: LX.rateOf(dim, v, '*') }))
       .filter((d) => d.r).sort((x, y) => y.r.n - x.r.n).slice(0, 6).map((d) => d.v);
   };
   LX.trendColor = (dim, v, i) => (dim === 'finansiar' ? LX.finColor(v) : dash.colors[i % dash.colors.length]);
-  dash.draw('trend_add', (sel) => {
-    if (!LX.index()) { sel.replaceChildren(); return; }
+  LX.rankItems = () => {
     const p = LX.p();
+    const dim = p.dim;
+    return LX.rateValues(dim).map((v) => {
+      const r = LX.rateOf(dim, v, p.ar);
+      if (!r || !(r.n >= 20)) return null;
+      return { key: v, label: LX.name(dim, v), v: r.rate, lo: r.lo, hi: r.hi, n: r.n, bev: r.bev,
+        color: dim === 'finansiar' ? LX.finColor(v) : dash.colors[0],
+        tip: [`${LX.t('Beviljandegrad', 'Grant rate')}: ${LX.pct(r.rate)} (${LX.pct(r.lo)}–${LX.pct(r.hi)})`, `${LX.t('Beviljade', 'Granted')}: ${LX.int(r.bev)} / ${LX.int(r.n)}`] };
+    }).filter(Boolean).sort((a, b) => b.v - a.v);
+  };
+  LX.timeSeries = () => {
+    const p = LX.p();
+    const dim = p.dim;
+    const pts = (v) => d3.range(2016, 2027).map((y) => {
+      const r = LX.rateOf(dim, v, String(y));
+      return r && r.n >= 20 ? { x: y, y: r.rate, lo: r.lo, hi: r.hi, n: r.n } : null;
+    }).filter(Boolean);
+    const vals = LX.trendVals();
+    return [{ key: '*', label: LX.t('Hela urvalet', 'Whole selection'), color: 'var(--cds-chart-muted)', dash: true, points: pts('*') },
+      ...vals.map((v, i) => ({ key: v, label: LX.name(dim, v), color: LX.trendColor(dim, v, i), points: pts(v) }))];
+  };
+
+  dash.draw('rate_headline', (el) => {
+    const p = LX.p();
+    if (!LX.ready(p.dim)) { el.textContent = '—'; return; }
+    if (p.view === 'rank') {
+      const it = LX.rankItems();
+      const all = LX.rateOf(p.dim, '*', p.ar);
+      if (it.length < 2) { el.textContent = LX.t('För få grupper med minst 20 beslut för att jämföra.', 'Too few groups with at least 20 decisions to compare.'); return; }
+      const hi = it[0], lo = it.at(-1);
+      LX.sentence(el, LX.lang() === 'en'
+        ? ['Highest: ', [hi.label], ` (${LX.pct(hi.v)}). Lowest: `, [lo.label], ` (${LX.pct(lo.v)}). Whole selection: `, [all ? LX.pct(all.rate) : '—'], `. ${it.length} groups with at least 20 decisions.`]
+        : ['Högst: ', [hi.label], ` (${LX.pct(hi.v)}). Lägst: `, [lo.label], ` (${LX.pct(lo.v)}). Hela urvalet: `, [all ? LX.pct(all.rate) : '—'], `. ${it.length} grupper med minst 20 beslut.`]);
+    } else {
+      const s = LX.timeSeries();
+      const a = s[0].points.find((q) => q.x === 2017), b = s[0].points.find((q) => q.x === 2025);
+      if (!a || !b) { el.textContent = LX.t('Det finns inte data för hela perioden 2017–2025 för det här urvalet.', 'There is no data for the whole of 2017–2025 for this selection.'); return; }
+      const fall = s.slice(1).map((x) => ({ x, a: x.points.find((q) => q.x === 2017), b: x.points.find((q) => q.x === 2025) }))
+        .filter((d) => d.a && d.b).sort((u, v) => (u.b.y - u.a.y) - (v.b.y - v.a.y))[0];
+      const parts = LX.lang() === 'en'
+        ? ['For the whole selection the grant rate went from ', [LX.pct(a.y)], ' in 2017 to ', [LX.pct(b.y)], ' in 2025.']
+        : ['För hela urvalet gick beviljandegraden från ', [LX.pct(a.y)], ' 2017 till ', [LX.pct(b.y)], ' 2025.'];
+      if (fall) parts.push(...(LX.lang() === 'en'
+        ? [' Largest fall among those shown: ', [fall.x.label], ` (${LX.pct(fall.a.y)} → ${LX.pct(fall.b.y)}).`]
+        : [' Störst nedgång bland de visade: ', [fall.x.label], ` (${LX.pct(fall.a.y)} → ${LX.pct(fall.b.y)}).`]));
+      LX.sentence(el, parts);
+    }
+  });
+
+  dash.draw('rate_chart', (el) => {
+    const p = LX.p();
+    if (!LX.ready(p.dim)) { el.replaceChildren(); return; }
+    if (p.view === 'rank') {
+      const all = LX.rateOf(p.dim, '*', p.ar);
+      const pinned = new Set(p.tvals || []);
+      LX.dotChart(el, LX.rankItems(), {
+        fmt: (v) => LX.pct(v, 0), ref: all ? all.rate : null, pinned,
+        onClick: (d) => {
+          const cur = (LX.p().tvals || []).length ? LX.p().tvals : [];
+          const next = cur.includes(d.key) ? cur.filter((x) => x !== d.key) : [...cur, d.key].slice(-8);
+          dash.setParams({ tvals: next, view: 'time' });
+        },
+      });
+    } else {
+      LX.lineChart(el, LX.timeSeries(), { yFmt: (v) => LX.pct(v, 0), band: LX.trendVals().length <= 3 });
+    }
+  });
+
+  dash.draw('trend_add', (sel) => {
+    const p = LX.p();
+    if (!LX.ready(p.dim)) { sel.replaceChildren(); return; }
     const cur = LX.trendVals();
-    let vals = LX.values(p.tdim).filter((v) => v !== '_unknown' && !cur.includes(v));
-    if (p.tdim === 'grupp' && p.omr !== '*') vals = vals.filter((v) => v.startsWith(p.omr));
-    sel.replaceChildren(new Option(LX.t('+ Lägg till …', '+ Add …'), ''), ...vals.map((v) => new Option(LX.name(p.tdim, v), v)));
+    const vals = LX.rateValues(p.dim).filter((v) => !cur.includes(v));
+    sel.replaceChildren(new Option(LX.t('+ Lägg till …', '+ Add …'), ''), ...vals.map((v) => new Option(LX.name(p.dim, v), v)));
     sel.value = '';
     sel.disabled = !vals.length;
     sel.onchange = () => { if (sel.value) dash.setParams({ tvals: [...cur, sel.value].slice(-8) }); };
   });
   dash.draw('pins', (el) => {
-    if (!LX.index()) { el.replaceChildren(); return; }
     const p = LX.p();
+    if (!LX.ready(p.dim)) { el.replaceChildren(); return; }
     const cur = LX.trendVals();
     el.replaceChildren(...cur.map((v, i) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'lx-pin';
-      b.style.borderColor = LX.trendColor(p.tdim, v, i);
-      b.textContent = LX.name(p.tdim, v) + '  ×';
+      b.style.borderColor = LX.trendColor(p.dim, v, i);
+      b.textContent = LX.name(p.dim, v) + '  ×';
       b.title = LX.t('Ta bort', 'Remove');
       b.onclick = () => dash.setParams({ tvals: cur.filter((x) => x !== v) });
       return b;
     }));
-  });
-  dash.draw('trends', (el) => {
-    if (!LX.index()) { el.replaceChildren(); return; }
-    const p = LX.p();
-    const pts = (w) => LX.values('ar').map((y) => {
-      const r = LX.m(LX.get({ ...w, ar: y }));
-      return r ? { x: +y, y: r.rate, lo: r.lo, hi: r.hi, n: r.n } : null;
-    }).filter(Boolean);
-    const vals = LX.trendVals();
-    const series = [{ key: 'all', label: LX.t('Hela urvalet', 'Whole selection'), color: 'var(--cds-chart-muted)', dash: true, points: pts(LX.where({ ar: '*', ...LX.overFor(p.tdim, '*') })) }];
-    vals.forEach((v, i) => series.push({ key: v, label: LX.name(p.tdim, v), color: LX.trendColor(p.tdim, v, i), points: pts(LX.where(LX.overFor(p.tdim, v))) }));
-    LX.lineChart(el, series, { yFmt: (v) => LX.pct(v, 0), band: vals.length <= 3 });
-  });
-
-  // University profile
-  const fundsFor = () => {
-    const g = dash.data('funds');
-    if (g.status !== 'ok') return null;
-    return g.data.filter((r) => r.larosate === LX.p().uni);
-  };
-  dash.draw('uni_funds', (el) => {
-    const rows = fundsFor();
-    if (!rows) { el.replaceChildren(); return; }
-    const years = d3.range(2016, 2027).map(String);
-    const stack = years.map((y) => {
-      const o = { y };
-      for (const f of LX.FIN) {
-        const r = rows.find((q) => String(q.ar) === y && q.finansiar === f);
-        o[f] = r && r.msek !== '' && r.msek != null ? Number(r.msek) : 0;
-      }
-      return o;
-    });
-    el.replaceChildren();
-    if (!rows.length) return LX.empty(el, 'Inga beviljade medel registrerade för lärosätet.', 'No granted funds recorded for this university.');
-    const W = Math.max(280, el.clientWidth), H = 300;
-    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-    const series = d3.stack().keys(LX.FIN)(stack);
-    const y = d3.scaleLinear([0, d3.max(series.at(-1), (d) => d[1]) || 1], [H - 24, 8]).nice();
-    const left = Math.max(...y.ticks(5).map((v) => LX.textWidth(svg, LX.int(v)))) + 10;
-    const x = d3.scaleBand(years, [left, W - 4]).padding(0.25);
-    svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1', left).attr('x2', W - 4).attr('y1', y).attr('y2', y).attr('stroke', 'var(--cds-chart-grid)');
-    LX.clean(svg.append('g').attr('transform', `translate(${left},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(LX.int).tickSize(0))).call((g) => g.select('.domain').remove());
-    LX.clean(svg.append('g').attr('transform', `translate(0,${H - 24})`).call(d3.axisBottom(x).tickValues(years.filter((v, i) => W >= 480 || i % 2 === 0)).tickSize(0).tickPadding(8)))
-      .call((g) => g.select('.domain').attr('stroke', 'var(--cds-chart-axis)'));
-    const tip = LX.tip(el);
-    svg.append('g').selectAll('g').data(series).join('g').attr('fill', (s) => LX.finColor(s.key))
-      .selectAll('rect').data((s) => s.map((d) => ({ ...d, f: s.key }))).join('rect')
-      .attr('x', (d) => x(d.data.y)).attr('width', x.bandwidth()).attr('y', (d) => y(d[1])).attr('height', (d) => Math.max(0, y(d[0]) - y(d[1]) - (d[1] > d[0] ? 1 : 0)))
-      .on('pointermove', (event, d) => tip.show(event, [d.data.y, ...LX.FIN.map((f) => `${LX.FIN_NAME[f]}: ${LX.msek(d.data[f])}`)]))
-      .on('pointerleave', () => tip.hide());
-  });
-  dash.draw('uni_funds_legend', (el) => {
-    const rows = fundsFor();
-    if (!rows) { el.replaceChildren(); return; }
-    const tot = LX.FIN.map((f) => [f, d3.sum(rows.filter((r) => r.finansiar === f), (r) => Number(r.msek) || 0)]);
-    const all = d3.sum(tot, (d) => d[1]);
-    el.replaceChildren(...tot.map(([f, v]) => {
-      const s = document.createElement('span');
-      const i = document.createElement('i');
-      i.style.background = LX.finColor(f);
-      s.append(i, document.createTextNode(`${LX.FIN_NAME[f]} ${LX.msek(v)} (${all ? LX.pct(v / all, 0) : '—'})`));
-      return s;
-    }));
-  });
-  dash.draw('uni_area', (el) => {
-    if (!LX.index()) { el.replaceChildren(); return; }
-    const items = ['1', '2', '3', '4', '5', '6'].map((a) => {
-      const r = LX.m(LX.get(LX.where({ omrade: a, grupp: '*' })));
-      const all = LX.m(LX.get(LX.where({ omrade: a, grupp: '*', larosate: '*' })));
-      if (!r || r.n < 20) return null;
-      return { key: a, label: LX.name('omrade', a), v: r.rate, lo: r.lo, hi: r.hi, n: r.n, ring: all ? all.rate : null, color: dash.colors[0],
-        tip: [`${LX.t('Lärosätet', 'University')}: ${LX.pct(r.rate)} (${LX.pct(r.lo)}–${LX.pct(r.hi)})`, `${LX.t('Alla', 'All')}: ${all ? LX.pct(all.rate) : '—'}`] };
-    }).filter(Boolean);
-    LX.dotChart(el, items, { fmt: (v) => LX.pct(v, 0), rows: 30 });
   });
 
   // Sex: odds ratios from the precomputed models
@@ -990,9 +1219,8 @@
     for (const f of LX.FIN) for (const [m, c, ml] of metods) {
       const r = rows.find((q) => q.finansiar === f && q.omrade === '*' && q.metod === m);
       if (r) items.push({ key: f + m, label: m === 'within_call' ? LX.FIN_NAME[f] : '', v: r.or, lo: r.lag, hi: r.hog, color: c,
-        tip: [`${ml}: OR ${orFmt(r.or)} (${orFmt(r.lag)}–${orFmt(r.hog)})`, `p = ${r.p < 0.001 ? '< 0.001' : orFmt(r.p)}`] });
+        tip: [LX.FIN_NAME[f], `${ml}: OR ${orFmt(r.or)} (${orFmt(r.lag)}–${orFmt(r.hog)})`, `p = ${r.p < 0.001 ? '< 0.001' : orFmt(r.p)}`] });
     }
-    for (const it of items) it.tip.unshift(LX.FIN_NAME[it.key.replace(/(crude|within_call|adjusted)$/, '')]);
     LX.dotChart(el, items, { fmt: orFmt, ref: 1, logX: true, rows: 14 });
   });
   dash.draw('sex_area', (el) => {
@@ -1001,14 +1229,18 @@
     const p = LX.p();
     const fins = p.fin === '*' ? LX.FIN : [p.fin];
     const items = [];
-    for (const a of ['1', '2', '3', '4', '5', '6']) for (const f of fins) {
-      const r = rows.find((q) => q.finansiar === f && String(q.omrade) === a && q.metod === 'within_call');
-      if (!r || !(r.hog / r.lag < 6)) continue;
-      items.push({ key: a + f, label: (f === fins.find((ff) => rows.some((q) => q.finansiar === ff && String(q.omrade) === a && q.hog / q.lag < 6)) ? LX.name('omrade', a) : '') , v: r.or, lo: r.lag, hi: r.hog, n: r.n, color: LX.finColor(f),
-        tip: [`${LX.FIN_NAME[f]}, ${LX.name('omrade', a)}`,
-          `${LX.t('Inom utlysning', 'Within call')}: OR ${orFmt(r.or)} (${orFmt(r.lag)}–${orFmt(r.hog)}), p ${r.p < 0.001 ? '< 0.001' : '= ' + orFmt(r.p)}`,
-          ...((j) => (j ? [`${LX.t('Justerad (år, bidragstyp)', 'Adjusted (year, grant type)')}: OR ${orFmt(j.or)} (${orFmt(j.lag)}–${orFmt(j.hog)}), p ${j.p < 0.001 ? '< 0.001' : '= ' + orFmt(j.p)}`] : []))(
-            rows.find((q) => q.finansiar === f && String(q.omrade) === a && q.metod === 'adjusted'))] });
+    for (const a of ['1', '2', '3', '4', '5', '6']) {
+      let first = true;
+      for (const f of fins) {
+        const r = rows.find((q) => q.finansiar === f && String(q.omrade) === a && q.metod === 'within_call');
+        if (!r || !(r.hog / r.lag < 6)) continue;
+        const j = rows.find((q) => q.finansiar === f && String(q.omrade) === a && q.metod === 'adjusted');
+        items.push({ key: a + f, label: first ? LX.name('omrade', a) : '', v: r.or, lo: r.lag, hi: r.hog, n: r.n, color: LX.finColor(f),
+          tip: [`${LX.FIN_NAME[f]}, ${LX.name('omrade', a)}`,
+            `${LX.t('Inom utlysning', 'Within call')}: OR ${orFmt(r.or)} (${orFmt(r.lag)}–${orFmt(r.hog)}), p ${r.p < 0.001 ? '< 0.001' : '= ' + orFmt(r.p)}`,
+            ...(j ? [`${LX.t('Justerad (år, bidragstyp)', 'Adjusted (year, grant type)')}: OR ${orFmt(j.or)} (${orFmt(j.lag)}–${orFmt(j.hog)}), p ${j.p < 0.001 ? '< 0.001' : '= ' + orFmt(j.p)}`] : [])] });
+        first = false;
+      }
     }
     LX.dotChart(el, items, { fmt: orFmt, ref: 1, logX: true, rows: 14 });
   });
@@ -1025,66 +1257,11 @@
     LX.lineChart(el, [{ key: 'diff', label: LX.t('Kvinnor − män', 'Women − men'), color: dash.colors[0], points: pts }],
       { yFmt: (v) => LX.loc[LX.lang()].format('+.0f')(v), zero: true, refY: 0 });
   });
-
-  // Open the tab named in the link, and keep the link in step with the tab
-  const named = location.hash.slice(1);
-  if (['overview', 'compare', 'trends', 'funds', 'types', 'university', 'sex', 'interdisc', 'competition', 'method', 'technical'].includes(named)) dash.setParams({ tab: named });
-  for (const b of document.querySelectorAll('.lx-tabs [data-param="tab"]')) b.addEventListener('click', () => dash.setLink(b.dataset.value));
 </script>
 
 <script>
-  // Funds, grant types, interdisciplinarity and competition
-  LX.TYP = {
-    projekt_oppen: ['Projektbidrag, öppen utlysning', 'Project grants, open call'],
-    projekt_riktad: ['Riktade projektsatsningar', 'Project grants, targeted call'],
-    karriar_postdok: ['Karriär: postdok', 'Career: postdoc'],
-    karriar_tidig: ['Karriär: tidig (etablering)', 'Career: early (establishment)'],
-    karriar_mellan: ['Karriär: mellan (konsolidering)', 'Career: mid (consolidation)'],
-    karriar_senior: ['Karriär: senior', 'Career: senior'],
-    miljo: ['Forskningsmiljöer, program', 'Research environments, programmes'],
-    samverkan: ['Nätverk, konferenser, gäster', 'Networks, conferences, guests'],
-    innovation: ['Innovation, nyttiggörande', 'Innovation, utilisation'],
-    infrastruktur: ['Infrastruktur, tidskrifter', 'Infrastructure, journals'],
-    kommunikation: ['Kommunikation', 'Communication'],
-    vinnova: ['Vinnovas program', 'Vinnova programmes'],
-  };
-  LX.typName = (k) => (LX.TYP[k] ? LX.TYP[k][LX.lang() === 'en' ? 1 : 0] : k);
-  LX.rows = (id) => {
-    const g = dash.data(id);
-    return g.status === 'ok' ? g.data : null;
-  };
-  LX.num = (v) => (v === '' || v == null ? null : Number(v));
-  LX.fins = () => (LX.p().fin === '*' ? LX.FIN : [LX.p().fin]);
+  // 3. The money
   LX.bn = (x) => LX.loc[LX.lang()].format(',.1f')(x);
-
-  // Stacked bars per year. value(key, year) -> number
-  LX.stackChart = (el, years, keys, value, color, { yFmt, tipFmt, label }) => {
-    el.replaceChildren();
-    const rows = years.map((y) => Object.fromEntries([['y', y], ...keys.map((k) => [k, value(k, y) || 0])]));
-    if (!rows.some((r) => keys.some((k) => r[k] > 0))) return LX.empty(el, 'Inga data för det här urvalet.', 'No data for this selection.');
-    const W = Math.max(280, el.clientWidth), H = 300;
-    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-    const series = d3.stack().keys(keys)(rows);
-    const top = d3.max(series.at(-1), (d) => d[1]) || 1;
-    const y = d3.scaleLinear([0, top * 1.08], [H - 24, 8]).nice();
-    const left = Math.max(...y.ticks(5).map((v) => LX.textWidth(svg, yFmt(v)))) + 10;
-    const x = d3.scaleBand(years.map(String), [left, W - 4]).padding(0.25);
-    svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1', left).attr('x2', W - 4).attr('y1', y).attr('y2', y).attr('stroke', 'var(--cds-chart-grid)');
-    LX.clean(svg.append('g').attr('transform', `translate(${left},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(yFmt).tickSize(0))).call((g) => g.select('.domain').remove());
-    LX.clean(svg.append('g').attr('transform', `translate(0,${H - 24})`).call(d3.axisBottom(x).tickValues(years.map(String).filter((v, i) => W >= 480 || i % 2 === 0)).tickSize(0).tickPadding(8)))
-      .call((g) => g.select('.domain').attr('stroke', 'var(--cds-chart-axis)'));
-    const tip = LX.tip(el);
-    svg.append('g').selectAll('g').data(series).join('g').attr('fill', (s) => color(s.key))
-      .selectAll('rect').data((s) => s).join('rect')
-      .attr('x', (d) => x(String(d.data.y))).attr('width', x.bandwidth()).attr('y', (d) => y(d[1]))
-      .attr('height', (d) => Math.max(0, y(d[0]) - y(d[1]) - (d[1] > d[0] ? 1 : 0)))
-      .on('pointermove', (event, d) => tip.show(event, [String(d.data.y), ...keys.map((k) => `${label(k)}: ${tipFmt(d.data[k])}`),
-        ...(keys.length > 1 ? [`${LX.t('Totalt', 'Total')}: ${tipFmt(d3.sum(keys, (k) => d.data[k]))}`] : [])]))
-      .on('pointerleave', () => tip.hide());
-    if (W >= 420) svg.append('g').selectAll('text').data(rows).join('text').attr('text-anchor', 'middle')
-      .attr('x', (r) => x(String(r.y)) + x.bandwidth() / 2).attr('y', (r) => y(d3.sum(keys, (k) => r[k])) - 4)
-      .text((r) => { const v = d3.sum(keys, (k) => r[k]); return v > 0 ? yFmt(v) : ''; });
-  };
   const fundsTime = (matt) => {
     const rows = LX.rows('funds_time');
     if (!rows) return null;
@@ -1114,99 +1291,113 @@
   dash.draw('f_grant', grantLines('median_grant'));
   dash.draw('f_grant_year', grantLines('median_grant_year', 'fast'));
 
-  // Grant types
-  const typeRows = (ar) => {
-    const rows = LX.rows('grant_types');
+  // Funds against prices: three-year moving averages (big calls come every other year), indexed to 2017–2019 = 100
+  const indexSeries = () => {
+    const rows = LX.rows('funds_time');
     if (!rows) return null;
-    const p = LX.p();
-    return rows.filter((r) => r.finansiar === p.fin && String(r.ar) === String(ar) && r.kon === p.kon);
+    const fins = LX.fins();
+    const funds = new Map(d3.range(2017, 2026).map((y) => [y, d3.sum(rows.filter((r) => r.matt === 'committed' && +r.ar === y && fins.includes(r.finansiar)), (r) => LX.num(r.lopande))]));
+    const kpi = new Map(rows.filter((r) => r.matt === 'kpi').map((r) => [+r.ar, LX.num(r.lopande)]));
+    const mv = (m, y) => d3.mean([y - 2, y - 1, y], (t) => m.get(t));
+    const yrs = d3.range(2019, 2026).filter((y) => [y - 2, y - 1, y].every((t) => funds.get(t) > 0 && kpi.get(t)));
+    if (!yrs.length) return null;
+    const f0 = mv(funds, 2019), k0 = mv(kpi, 2019);
+    return {
+      funds: yrs.map((y) => ({ x: y, y: (mv(funds, y) / f0) * 100 })),
+      kpi: yrs.map((y) => ({ x: y, y: (mv(kpi, y) / k0) * 100 })),
+    };
   };
-  dash.draw('types', (el) => {
-    const rows = typeRows(LX.p().ar);
-    if (!rows) { el.replaceChildren(); return; }
-    const tot = rows.find((r) => r.bidragstyp === '*');
-    const totMsek = tot ? LX.num(tot.msek) : null;
-    const items = Object.keys(LX.TYP).map((k) => {
-      const r = rows.find((q) => q.bidragstyp === k);
-      if (!r || LX.num(r.n) < 20) return null;
-      const n = LX.num(r.n), bev = LX.num(r.bev);
-      const [v, lo, hi] = LX.wilson(bev, n);
-      const med = LX.num(r.median_msek), ms = LX.num(r.msek);
-      return { key: k, label: LX.typName(k), v, lo, hi, n, color: dash.colors[0],
-        tip: [`${LX.t('Beviljandegrad', 'Grant rate')}: ${LX.pct(v)} (${LX.pct(lo)}–${LX.pct(hi)})`,
-          `${LX.t('Beviljade', 'Granted')}: ${LX.int(bev)} / ${LX.int(n)}`,
-          `${LX.t('Typiskt bidrag (median)', 'Typical grant (median)')}: ${med != null ? LX.loc[LX.lang()].format(',.1f')(med) + LX.t(' mnkr', ' m SEK') : '—'}`,
-          `${LX.t('Andel av medlen', 'Share of funds')}: ${totMsek && ms != null ? LX.pct(ms / totMsek, 0) : '—'}`] };
-    }).filter(Boolean);
-    LX.dotChart(el, items, { fmt: (v) => LX.pct(v, 0), ref: tot ? LX.num(tot.bev) / LX.num(tot.n) : null });
+  dash.draw('f_index', (el) => {
+    const s = indexSeries();
+    if (!s) { el.replaceChildren(); return; }
+    LX.lineChart(el, [
+      { key: 'funds', label: LX.t('Beviljade medel', 'Funds granted'), color: dash.colors[0], points: s.funds },
+      { key: 'kpi', label: LX.t('Priser (KPI)', 'Prices (CPI)'), color: 'var(--cds-chart-muted)', dash: true, points: s.kpi },
+    ], { yFmt: (v) => LX.int(v), band: false, refY: 100 });
   });
-  dash.draw('types_trend', (el) => {
-    const rows = LX.rows('grant_types');
-    if (!rows) { el.replaceChildren(); return; }
-    const p = LX.p();
-    const typer = ['projekt_oppen', 'projekt_riktad', 'karriar_postdok', 'karriar_tidig', 'vinnova'];
-    const series = typer.map((k, i) => ({
-      key: k, label: LX.typName(k), color: dash.colors[i],
-      points: rows.filter((r) => r.finansiar === p.fin && r.kon === p.kon && r.bidragstyp === k && r.ar !== '*' && LX.num(r.n) >= 20)
-        .map((r) => { const [v, lo, hi] = LX.wilson(LX.num(r.bev), LX.num(r.n)); return { x: +r.ar, y: v, lo, hi, n: LX.num(r.n) }; })
-        .sort((a, b) => a.x - b.x),
-    })).filter((s) => s.points.length);
-    LX.lineChart(el, series, { yFmt: (v) => LX.pct(v, 0), band: false });
+  dash.draw('index_headline', (el) => {
+    const s = indexSeries();
+    if (!s || !s.funds.length) { el.textContent = '—'; return; }
+    const at = (arr, y) => (arr.find((p) => p.x === y) || {}).y;
+    // Last point (2023–2025) against the first (2017–2019), deflated by the price index
+    const real = at(s.funds, 2025) / at(s.kpi, 2025) - 1;
+    if (isNaN(real)) { el.textContent = '—'; return; }
+    LX.sentence(el, LX.lang() === 'en'
+      ? ['Adjusted for prices, the funds granted per year in 2023–2025 were ', [LX.pct(Math.abs(real), 0)], real < 0 ? ' lower' : ' higher', ' than in 2017–2019', LX.p().fin === '*' ? ' (all four funders).' : ` (${LX.FIN_NAME[LX.p().fin]}).`]
+      : ['Räknat i fast pris var de beviljade medlen per år 2023–2025 ', [LX.pct(Math.abs(real), 0)], real < 0 ? ' lägre' : ' högre', ' än 2017–2019', LX.p().fin === '*' ? ' (alla fyra finansiärer).' : ` (${LX.FIN_NAME[LX.p().fin]}).`]);
   });
-  LX.wilson = (k, n) => {
-    if (n == null || k == null || !(n > 0)) return [null, null, null];
-    const z = 1.96, q = k / n, d = 1 + (z * z) / n;
-    const c = (q + (z * z) / (2 * n)) / d;
-    const h = (z * Math.sqrt((q * (1 - q)) / n + (z * z) / (4 * n * n))) / d;
-    return [q, Math.max(0, c - h), Math.min(1, c + h)];
-  };
 
-  // Interdisciplinarity
-  const BREDD = { one: ['Ett ämne', 'One subject'], subjects: ['Flera ämnen, samma ämnesgrupp', 'Several subjects, same group'],
-    groups: ['Flera ämnesgrupper, samma område', 'Several groups, same area'], areas: ['Flera forskningsområden', 'Several research areas'] };
-  dash.draw('breadth', (el) => {
-    const rows = LX.rows('interdisciplinarity');
-    if (!rows) { el.replaceChildren(); return; }
-    const p = LX.p();
-    const sel = rows.filter((r) => r.finansiar === p.fin && String(r.ar) === String(p.ar));
-    const totRad = sel.find((r) => r.typ === '*');  // exact total, also when a class is suppressed
-    const all = totRad ? LX.num(totRad.n) : null;
-    const items = Object.keys(BREDD).map((k) => {
-      const r = sel.find((q) => q.typ === k);
-      if (!r || LX.num(r.n) < 20) return null;
-      const [v, lo, hi] = LX.wilson(LX.num(r.bev), LX.num(r.n));
-      return { key: k, label: BREDD[k][LX.lang() === 'en' ? 1 : 0], v, lo, hi, n: LX.num(r.n), color: dash.colors[0],
-        tip: [`${LX.t('Beviljandegrad', 'Grant rate')}: ${LX.pct(v)} (${LX.pct(lo)}–${LX.pct(hi)})`, `${LX.t('Andel av ansökningarna', 'Share of applications')}: ${LX.pct(LX.num(r.n) / all, 0)}`] };
-    }).filter(Boolean);
-    LX.dotChart(el, items, { fmt: (v) => LX.pct(v, 0), ref: totRad ? LX.num(totRad.bev) / all : null, rows: 30 });
+  // Where the money goes: 20 universities, share per funder (or amount for one funder)
+  const uniMix = () => {
+    const rows = LX.rows('funds');
+    if (!rows) return null;
+    const fins = LX.fins();
+    const m = d3.rollup(rows.filter((r) => fins.includes(r.finansiar)), (v) => d3.sum(v, (r) => LX.num(r.msek) || 0), (r) => r.larosate, (r) => r.finansiar);
+    return [...m].map(([u, byF]) => ({ u, byF, tot: d3.sum([...byF.values()]) })).sort((a, b) => b.tot - a.tot).slice(0, 20);
+  };
+  dash.draw('uni_mix', (el) => {
+    const data = uniMix();
+    el.replaceChildren();
+    if (!data) return;
+    const fins = LX.fins();
+    const share = fins.length > 1;
+    const W = Math.max(280, el.clientWidth), rowH = 22, H = data.length * rowH + 30;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    const labW = Math.min(W * 0.42, Math.max(...data.map((d) => LX.textWidth(svg, d.u))) + 10);
+    const totW = Math.max(...data.map((d) => LX.textWidth(svg, LX.msek(d.tot)))) + 10;
+    const x = d3.scaleLinear([0, share ? 1 : d3.max(data, (d) => d.tot)], [labW, W - totW - 4]);
+    const tip = LX.tip(el);
+    data.forEach((d, i) => {
+      const y = 4 + i * rowH;
+      svg.append('text').attr('x', labW - 8).attr('y', y + rowH / 2 + 4).attr('text-anchor', 'end').text(d.u);
+      let acc = 0;
+      for (const f of fins) {
+        const v = d.byF.get(f) || 0;
+        const w = share ? v / d.tot : v;
+        svg.append('rect').attr('x', x(acc)).attr('y', y + 3).attr('height', rowH - 6).attr('width', Math.max(0, x(acc + w) - x(acc) - (share ? 1 : 0)))
+          .attr('fill', LX.finColor(f))
+          .on('pointermove', (event) => tip.show(event, [d.u, ...fins.map((g) => `${LX.FIN_NAME[g]}: ${LX.msek(d.byF.get(g) || 0)} (${LX.pct((d.byF.get(g) || 0) / d.tot, 0)})`)]))
+          .on('pointerleave', () => tip.hide());
+        acc += w;
+      }
+      svg.append('text').attr('x', W - 2).attr('y', y + rowH / 2 + 4).attr('text-anchor', 'end').text(LX.msek(d.tot));
+    });
+    LX.clean(svg.append('g').attr('transform', `translate(0,${H - 24})`).call(d3.axisBottom(x).ticks(5).tickFormat(share ? (v) => LX.pct(v, 0) : (v) => LX.msek(v)).tickSize(0).tickPadding(8)))
+      .call((g) => g.select('.domain').attr('stroke', 'var(--cds-chart-axis)'));
   });
-  dash.draw('breadth_trend', (el) => {
-    const rows = LX.rows('interdisciplinarity');
-    if (!rows) { el.replaceChildren(); return; }
-    const series = LX.fins().map((f) => ({
-      key: f, label: LX.FIN_NAME[f], color: LX.finColor(f),
-      points: d3.range(2016, 2027).map((y) => {
-        const sel = rows.filter((r) => r.finansiar === f && String(r.ar) === String(y));
-        const tot = sel.find((r) => r.typ === '*');
-        const n = tot ? LX.num(tot.n) : 0;
-        const a = sel.find((r) => r.typ === 'areas');
-        return n >= 20 && a ? { x: y, y: LX.num(a.n) / n, n } : null;
-      }).filter(Boolean),
+  dash.draw('uni_mix_legend', (el) => {
+    if (!LX.rows('funds')) { el.replaceChildren(); return; }
+    el.replaceChildren(...LX.fins().map((f) => {
+      const s = document.createElement('span');
+      const i = document.createElement('i');
+      i.style.background = LX.finColor(f);
+      s.append(i, document.createTextNode(LX.FIN_NAME[f]));
+      return s;
     }));
-    LX.lineChart(el, series, { yFmt: (v) => LX.pct(v, 0), band: false, zero: true });
   });
+</script>
 
-  // Competition
+<script>
+  // 4. Competition
+  const perGrant = () => LX.fins().map((f) => ({
+    key: f, label: LX.FIN_NAME[f], color: LX.finColor(f),
+    points: LX.values('ar').map((y) => {
+      const r = LX.mFirst(LX.get(LX.whereOnly({ finansiar: f, ar: y })));
+      return r && r.bev > 0 && r.n >= 20 ? { x: +y, y: r.n / r.bev, n: r.n } : null;
+    }).filter(Boolean),
+  }));
   dash.draw('per_grant', (el) => {
     if (!LX.index()) { el.replaceChildren(); return; }
-    const series = LX.fins().map((f) => ({
-      key: f, label: LX.FIN_NAME[f], color: LX.finColor(f),
-      points: LX.values('ar').map((y) => {
-        const r = LX.m(LX.get(LX.where({ finansiar: f, ar: y })));
-        return r && r.bev > 0 && r.n >= 20 ? { x: +y, y: r.n / r.bev, n: r.n } : null;
-      }).filter(Boolean),
-    }));
-    LX.lineChart(el, series, { yFmt: (v) => LX.loc[LX.lang()].format('.1f')(v), band: false, zero: true });
+    LX.lineChart(el, perGrant(), { yFmt: (v) => LX.dec(v), band: false, zero: true });
+  });
+  dash.draw('comp_headline', (el) => {
+    if (!LX.index()) { el.textContent = '—'; return; }
+    const s = perGrant().map((x) => ({ x, a: x.points.find((q) => q.x === 2021), b: x.points.find((q) => q.x === 2025) })).filter((d) => d.a && d.b)
+      .sort((u, v) => (v.b.y / v.a.y) - (u.b.y / u.a.y))[0];
+    if (!s) { el.textContent = '—'; return; }
+    LX.sentence(el, LX.lang() === 'en'
+      ? ['Competition grew most at ', [s.x.label], ': from ', [LX.dec(s.a.y)], ' applications per grant in 2021 to ', [LX.dec(s.b.y)], ' in 2025.']
+      : ['Konkurrensen har ökat mest hos ', [s.x.label], ': från ', [LX.dec(s.a.y)], ' ansökningar per bidrag 2021 till ', [LX.dec(s.b.y)], ' 2025.']);
   });
   const callRows = () => {
     const rows = LX.rows('calls');
@@ -1240,8 +1431,6 @@
         `${LX.t('Beviljade', 'Granted')}: ${LX.int(r.beviljade)} / ${LX.int(r.beslutade)} (${LX.pct(r.rate)})`]))
       .on('pointerleave', () => tip.hide());
   });
-
-  // Calls table: search and sort live on the page, not in the filters
   dash.calc('call_rates', {
     inputs: ['calls'],
     title: 'Grant rate per call',
@@ -1270,7 +1459,7 @@
     tbody.replaceChildren(...rows.slice(0, 400).map((r) => {
       const tr = document.createElement('tr');
       tr.dataset.key = [r.finansiar, r.ar, r.utlysning].map(enc).join(',');
-      const cells = [LX.FIN_NAME[r.finansiar], r.ar, r.utlysning, LX.typName(r.bidragstyp), LX.int(r.beslutade), LX.int(r.beviljade), LX.pct(r.rate)];
+      const cells = [LX.FIN_NAME[r.finansiar], r.ar, r.utlysning, LX.name('bidragstyp', r.bidragstyp), LX.int(r.beslutade), LX.int(r.beviljade), LX.pct(r.rate)];
       cells.forEach((c, i) => {
         const td = document.createElement('td');
         td.textContent = c;
@@ -1283,7 +1472,103 @@
 </script>
 
 <script>
-  // Codebook: one row per file and variable, description in the chosen language
+  // 5. University: actual against expected grants
+  const ueRows = () => LX.rows('university_expected');
+  const ratioFmt = (v) => LX.dec(v, 2);
+  dash.draw('oe_rank', (el) => {
+    const rows = ueRows();
+    if (!rows) { el.replaceChildren(); return; }
+    const p = LX.p();
+    const items = rows.filter((r) => r.finansiar === p.fin && String(r.ar) === '*' && +r.n >= 100).map((r) => ({
+      key: r.larosate, label: r.larosate, v: +r.kvot, lo: +r.kvot_lag, hi: +r.kvot_hog, n: +r.n,
+      color: +r.kvot_lag > 1 ? dash.colors[2] : +r.kvot_hog < 1 ? dash.colors[1] : 'var(--cds-chart-muted)',
+      tip: [`${LX.t('Faktiskt', 'Actual')}: ${LX.int(+r.bev)} ${LX.t('beviljade', 'granted')} (${LX.pct(+r.bev / +r.n)})`,
+        `${LX.t('Förväntat', 'Expected')}: ${LX.dec(+r.forvantat, 0)} (${LX.pct(+r.forvantat / +r.n)})`,
+        `${LX.t('Kvot', 'Ratio')}: ${ratioFmt(+r.kvot)} (${ratioFmt(+r.kvot_lag)}–${ratioFmt(+r.kvot_hog)})`],
+    })).sort((a, b) => b.v - a.v);
+    LX.dotChart(el, items, { fmt: ratioFmt, ref: 1, logX: true, onClick: (d) => dash.setParams({ uni: d.key }) });
+  });
+  dash.draw('uni_tiles', (el) => {
+    const rows = ueRows();
+    if (!rows) { el.replaceChildren(); return; }
+    const p = LX.p();
+    const r = rows.find((q) => q.larosate === p.uni && q.finansiar === p.fin && String(q.ar) === '*');
+    if (!r) return LX.empty(el, 'För få ansökningar från lärosätet för den här finansiären (färre än 20).', 'Too few applications from the university for this funder (fewer than 20).');
+    const tile = (sv, en, big, note) => {
+      const d = document.createElement('div');
+      d.className = 'lx-kpi';
+      const l = document.createElement('span'); l.className = 'lbl'; l.textContent = LX.t(sv, en);
+      const b = document.createElement('span'); b.className = 'big'; b.textContent = big;
+      const n = document.createElement('span'); n.className = 'note'; n.textContent = note;
+      d.append(l, b, n);
+      return d;
+    };
+    el.replaceChildren(
+      tile('Faktisk beviljandegrad', 'Actual grant rate', LX.pct(+r.bev / +r.n), LX.t(`${LX.int(+r.bev)} av ${LX.int(+r.n)} ansökningar`, `${LX.int(+r.bev)} of ${LX.int(+r.n)} applications`)),
+      tile('Förväntad beviljandegrad', 'Expected grant rate', LX.pct(+r.forvantat / +r.n), LX.t(`${LX.dec(+r.forvantat, 0)} förväntade beviljade`, `${LX.dec(+r.forvantat, 0)} expected grants`)),
+      tile('Faktiskt / förväntat', 'Actual / expected', ratioFmt(+r.kvot), LX.t(`95 % KI ${ratioFmt(+r.kvot_lag)}–${ratioFmt(+r.kvot_hog)}`, `95 % CI ${ratioFmt(+r.kvot_lag)}–${ratioFmt(+r.kvot_hog)}`)),
+    );
+  });
+  dash.draw('uni_trend', (el) => {
+    const rows = ueRows();
+    if (!rows) { el.replaceChildren(); return; }
+    const u = rows.filter((q) => q.larosate === LX.p().uni && q.finansiar === '*' && String(q.ar) !== '*').sort((a, b) => +a.ar - +b.ar);
+    LX.lineChart(el, [
+      { key: 'act', label: LX.t('Faktisk', 'Actual'), color: dash.colors[0], points: u.map((r) => ({ x: +r.ar, y: +r.bev / +r.n, n: +r.n })) },
+      { key: 'exp', label: LX.t('Förväntad', 'Expected'), color: 'var(--cds-chart-muted)', dash: true, points: u.map((r) => ({ x: +r.ar, y: +r.forvantat / +r.n, n: +r.n })) },
+    ], { yFmt: (v) => LX.pct(v, 0), band: false });
+  });
+  dash.draw('uni_oe_fin', (el) => {
+    const rows = ueRows();
+    if (!rows) { el.replaceChildren(); return; }
+    const items = LX.FIN.map((f) => rows.find((q) => q.larosate === LX.p().uni && q.finansiar === f && String(q.ar) === '*')).filter(Boolean).map((r) => ({
+      key: r.finansiar, label: LX.FIN_NAME[r.finansiar], v: +r.kvot, lo: +r.kvot_lag, hi: +r.kvot_hog, n: +r.n, color: LX.finColor(r.finansiar),
+      tip: [`${LX.t('Faktisk', 'Actual')}: ${LX.pct(+r.bev / +r.n)}, ${LX.t('förväntad', 'expected')}: ${LX.pct(+r.forvantat / +r.n)}`, `${LX.t('Kvot', 'Ratio')}: ${ratioFmt(+r.kvot)} (${ratioFmt(+r.kvot_lag)}–${ratioFmt(+r.kvot_hog)})`],
+    }));
+    LX.dotChart(el, items, { fmt: ratioFmt, ref: 1, logX: true, rows: 30 });
+  });
+  const fundsFor = () => {
+    const rows = LX.rows('funds');
+    return rows ? rows.filter((r) => r.larosate === LX.p().uni) : null;
+  };
+  dash.draw('uni_funds', (el) => {
+    const rows = fundsFor();
+    if (!rows) { el.replaceChildren(); return; }
+    if (!rows.length) return LX.empty(el, 'Inga beviljade medel registrerade för lärosätet.', 'No granted funds recorded for this university.');
+    LX.stackChart(el, d3.range(2016, 2027), LX.FIN, (f, y) => {
+      const r = rows.find((q) => String(q.ar) === String(y) && q.finansiar === f);
+      return r ? LX.num(r.msek) || 0 : 0;
+    }, LX.finColor, { yFmt: (x) => LX.int(x), tipFmt: (x) => LX.msek(x), label: (f) => LX.FIN_NAME[f] });
+  });
+  dash.draw('uni_funds_legend', (el) => {
+    const rows = fundsFor();
+    if (!rows) { el.replaceChildren(); return; }
+    const tot = LX.FIN.map((f) => [f, d3.sum(rows.filter((r) => r.finansiar === f), (r) => LX.num(r.msek) || 0)]);
+    const all = d3.sum(tot, (d) => d[1]);
+    el.replaceChildren(...tot.map(([f, v]) => {
+      const s = document.createElement('span');
+      const i = document.createElement('i');
+      i.style.background = LX.finColor(f);
+      s.append(i, document.createTextNode(`${LX.FIN_NAME[f]} ${LX.msek(v)} (${all ? LX.pct(v / all, 0) : '—'})`));
+      return s;
+    }));
+  });
+  dash.draw('uni_area', (el) => {
+    if (!LX.index()) { el.replaceChildren(); return; }
+    const p = LX.p();
+    const items = ['1', '2', '3', '4', '5', '6'].map((a) => {
+      const r = LX.mFirst(LX.get(LX.whereOnly({ finansiar: p.fin, larosate: p.uni, omrade: a })));
+      const all = LX.mFirst(LX.get(LX.whereOnly({ finansiar: p.fin, omrade: a })));
+      if (!r || r.n < 20) return null;
+      return { key: a, label: LX.name('omrade', a), v: r.rate, lo: r.lo, hi: r.hi, n: r.n, ring: all ? all.rate : null, color: dash.colors[0],
+        tip: [`${LX.t('Lärosätet', 'University')}: ${LX.pct(r.rate)} (${LX.pct(r.lo)}–${LX.pct(r.hi)})`, `${LX.t('Alla', 'All')}: ${all ? LX.pct(all.rate) : '—'}`] };
+    }).filter(Boolean);
+    LX.dotChart(el, items, { fmt: (v) => LX.pct(v, 0), rows: 30 });
+  });
+</script>
+
+<script>
+  // 6. About the data: codebook
   dash.draw('codebook', (tbody) => {
     const rows = LX.rows('codebook');
     if (!rows) { tbody.replaceChildren(); return; }
@@ -1298,4 +1583,9 @@
       return tr;
     }));
   });
+
+  // Open the tab named in the link
+  const named = location.hash.slice(1);
+  if (LX.TABS.includes(named)) dash.setParams({ tab: named });
 </script>
+

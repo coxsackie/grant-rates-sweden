@@ -38,3 +38,8 @@ def con():
     c = duckdb.connect(str(DB), read_only=True)
     yield c
     c.close()
+
+
+@pytest.fixture(scope="session")
+def exportera():
+    return ladda("05_exportera.py")

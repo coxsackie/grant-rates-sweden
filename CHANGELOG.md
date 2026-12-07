@@ -97,3 +97,16 @@ Review: 66 automated tests (`tests/`, run with `.venv/bin/python -m pytest`) and
 - Fetching no longer retries hopeless 401/403/404 responses.
 - `02_bygg_databas.py` builds from full fetches by default.
 - Small fixes to rounding in `grant_rate_ssif3.csv`, a stale docstring and the data model in CLAUDE.md.
+
+## 1.3 – 2026-12-07
+
+Dashboard rebuilt in six tabs instead of eleven, so each question is answered in one place: Overview, Grant rates, The money, Competition, University and About the data.
+
+- **Overview:** five key findings in plain words, each with a button to the tab that shows it, small grant-rate charts per funder, and applications per year for the chosen filters.
+- **Grant rates:** one chart for all comparisons (funder, area, subject group, university, sex, grant type, subject breadth), as a ranking or over time. The sex analysis is gathered here, with a short explanation of why the crude and within-call figures differ.
+- **The money:** funds against prices as three-year moving averages (single years jumped with large calls), funds per decision year and per payment year, typical grant size, and where the money goes.
+- **Competition:** applications per grant, calls by size and grant rate, and a searchable table of all calls.
+- **University (new analysis):** expected grant rate by indirect standardisation. Each application gets the grant rate of everyone in the same call, year and grant form; the ratio of actual to expected grants shows whether a university is granted more or less often than others in the same calls. New file `results/dashboard/university_expected.csv`; method in `docs/method.md` and `docs/technical.md`.
+- `funds_time.csv` now also holds the price index (`matt = 'kpi'`), used for the inflation chart.
+- The page is published as separate files (style sheet and eight scripts) because it outgrew the size limit for one file.
+- 8 new tests: the Byar interval against exact Poisson limits, internal consistency of `university_expected.csv`, and an independent recomputation of expected grants for one university. 74 tests pass.
