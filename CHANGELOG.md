@@ -83,3 +83,17 @@
 ## 1.2 – 2026-11-02
 
 - The AI work (abstract fetching, AI term list, validation) is moved to a separate project, `../anslag-ai/`, with its own Git repository and private folder `../anslag-ai-privat/`. Removed here: `src/07_hamta_sammanfattningar.py`, `src/08_ai_identifiering.py`, `config/ai_termer.csv` and `results/ai_*.csv`. Abstracts are no longer stored in this project's private folder. The AI project reads this project's database.
+
+## 1.1 – 2026-12-07
+
+Review: 66 automated tests (`tests/`, run with `.venv/bin/python -m pytest`) and an independent review that recomputed the key figures directly from the database. All headline numbers matched (grant rates per funder and year, the cube, subject groups, the odds ratios with an own Mantel–Haenszel implementation, fixed prices, SSIF recoding of all 255,923 subject rows, grant types of all 140,175 applications). Fixed:
+
+- **Amounts on fewer than 5 grants were published.** Granted amounts and medians are now blanked when they rest on fewer than 5 grants, in the cube, the grant-type file, the calls files, the university funds table and the grant-size table, as the documentation promised. `03_kontroller.py` and the tests now check this.
+- **Formas applications without any organisation.** For 3,575 Formas applications (15.5 %, from 2019) the API lists no organisation. They were counted as "other organisations"; they now have their own category `_missing` ("No information") and the documentation says so.
+- Subjects without a group (split SSIF 2011 codes) now count as a group of their own in the breadth classes, so 50 applications with two subjects are no longer classed "one subject".
+- The dashboard's interdisciplinarity view uses exact totals (new '*' rows) instead of sums of possibly suppressed classes.
+- Fixed prices use only full years of the price index, and payments after 2030 are no longer dropped.
+- The competition classes are left-closed (a call at exactly 10 % is "10–20 %").
+- Fetching no longer retries hopeless 401/403/404 responses.
+- `02_bygg_databas.py` builds from full fetches by default.
+- Small fixes to rounding in `grant_rate_ssif3.csv`, a stale docstring and the data model in CLAUDE.md.

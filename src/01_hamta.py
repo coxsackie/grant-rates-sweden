@@ -67,12 +67,13 @@ def hamta(finansiar, sokvag, params, forsok=6):
             if r.status_code == 200:
                 time.sleep(PAUS)
                 return r.json(), int(r.headers.get("x-totalrecords", -1))
-            if r.status_code not in (429, 500, 502, 503, 504):
-                r.raise_for_status()
         except requests.RequestException as e:
             if i == forsok - 1:
                 raise
             print(f"  network error ({type(e).__name__}), retrying", flush=True)
+        else:
+            if r.status_code not in (429, 500, 502, 503, 504):
+                r.raise_for_status()  # 401, 403, 404 and the like: retrying will not help
         vanta = 2 ** i * 2
         print(f"  HTTP error, waiting {vanta}s", flush=True)
         time.sleep(vanta)

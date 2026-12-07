@@ -66,4 +66,4 @@ Amounts are decided for the whole grant period, in current prices. Fixed 2025 pr
 
 ## Privacy and publication
 
-Published tables and the dashboard use aggregated files only. Cells with fewer than 5 applications are removed. Removed cells can in some cases be worked out by subtracting published cells from a total; there is no secondary suppression yet.
+Published tables and the dashboard use aggregated files only. Cells with fewer than 5 applications are removed, and amounts resting on fewer than 5 grants are blanked. Removed cells can in some cases be worked out by subtracting published cells from a total; there is no secondary suppression yet.

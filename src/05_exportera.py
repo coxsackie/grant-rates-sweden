@@ -39,7 +39,11 @@ def main():
             FROM organisation o JOIN larosate l ON l.organisationsnummer = o.organisationsnummer
             WHERE o.sokande_org GROUP BY 1)
         SELECT a.finansiar, a.beslutsar::VARCHAR AS ar,
-               coalesce(s.larosate, '_other') AS larosate,
+               -- '_other': another kind of applicant organisation; '_missing': the API lists no organisation
+               -- at all (about 15 % of Formas applications from 2019)
+               CASE WHEN s.larosate IS NOT NULL THEN s.larosate
+                    WHEN a.ansokan_id IN (SELECT ansokan_id FROM organisation) THEN '_other'
+                    ELSE '_missing' END AS larosate,
                CASE a.sokande_kon WHEN 'Kvinna' THEN 'K' WHEN 'Man' THEN 'M' ELSE '_unknown' END AS kon,
                coalesce(m.ssif_niva1, '_none') AS omrade, coalesce(m.ssif_niva3, '_none') AS grupp,
                CASE WHEN m.ordning IS NULL OR m.ordning = 1 THEN 1.0 ELSE 0.0 END AS w1,
@@ -61,6 +65,9 @@ def main():
         GROUP BY CUBE (finansiar, ar, larosate, kon), ROLLUP (omrade, grupp)""").df()
     fore = len(kub)
     kub = kub[(kub.n >= MIN_N) | (kub.nf >= MIN_N)].copy()
+    # Amounts also need at least 5 grants, or one grant's amount could be read off
+    kub.loc[kub.bev < MIN_N, "msek"] = None
+    kub.loc[kub.bevf < MIN_N, "msekf"] = None
     kub.loc[kub.n < MIN_N, ["n", "bev", "msek"]] = None
     kub.loc[kub.nf < MIN_N, ["nf", "bevf", "msekf"]] = None
     for c in ("n", "bev"):
@@ -145,26 +152,27 @@ def exportera_tillagg(res):
         FROM ansokan WHERE status IN ('Beviljad', 'Avslagen')
         GROUP BY CUBE (finansiar, beslutsar, CASE sokande_kon WHEN 'Kvinna' THEN 'K' WHEN 'Man' THEN 'M' ELSE '_unknown' END, bidragstyp)
         HAVING count(*) >= 5""").df()
-    typer.loc[typer.bev < 5, "median_msek"] = None
+    typer.loc[typer.bev < MIN_N, ["msek", "median_msek"]] = None
     typer.sort_values(["finansiar", "ar", "kon", "bidragstyp"]).to_csv(UT / "grant_types.csv", index=False)
 
     tvar = con.execute("""
         WITH a AS (
             SELECT a.finansiar, a.beslutsar, (a.status = 'Beviljad')::INT AS bev,
+                   -- a subject without a group (split SSIF 2011 code) counts as its own group
                    CASE WHEN count(DISTINCT m.ssif_niva1) > 1 THEN 'areas'
-                        WHEN count(DISTINCT m.ssif_niva3) > 1 THEN 'groups'
-                        WHEN count(m.ssif_niva3) > 1 THEN 'subjects' ELSE 'one' END AS typ
+                        WHEN count(DISTINCT coalesce(m.ssif_niva3, m.ssif_kod_original)) > 1 THEN 'groups'
+                        WHEN count(*) > 1 THEN 'subjects' ELSE 'one' END AS typ
             FROM ansokan a JOIN amne m USING (ansokan_id)
             WHERE a.status IN ('Beviljad', 'Avslagen') GROUP BY a.ansokan_id, 1, 2, 3)
-        SELECT coalesce(finansiar, '*') AS finansiar, coalesce(beslutsar::VARCHAR, '*') AS ar, typ,
+        SELECT coalesce(finansiar, '*') AS finansiar, coalesce(beslutsar::VARCHAR, '*') AS ar, coalesce(typ, '*') AS typ,
                count(*) AS n, sum(bev) AS bev
-        FROM a GROUP BY CUBE (finansiar, beslutsar), typ HAVING count(*) >= 5""").df()
+        FROM a GROUP BY CUBE (finansiar, beslutsar), ROLLUP (typ) HAVING count(*) >= 5""").df()
     tvar.sort_values(["finansiar", "ar", "typ"]).to_csv(UT / "interdisciplinarity.csv", index=False)
     con.close()
 
     calls = pd.read_csv(res / "calls.csv")
     calls = calls[calls.beslutade >= MIN_N][["finansiar", "ar", "utlysning", "bidragstyp", "beslutade", "beviljade", "msek"]]
-    calls["msek"] = calls.msek.round(1)
+    calls["msek"] = calls.msek.round(1).where(calls.beviljade >= MIN_N)
     calls.to_csv(UT / "calls.csv", index=False)
     print(f"funds_time.csv {len(tid)}, grant_types.csv {len(typer)}, interdisciplinarity.csv {len(tvar)}, "
           f"calls.csv {len(calls)} rows")

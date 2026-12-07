@@ -41,9 +41,11 @@ TYPORDNING = list(TYPNAMN)
 
 
 def kpi_faktor():
-    kpi = pd.read_csv(PROJEKT / "config" / "kpi.csv").set_index("ar").kpi
+    """Factor to fixed BASAR prices. Only full years of the index are used; later years use the latest full year."""
+    kpi = pd.read_csv(PROJEKT / "config" / "kpi.csv")
+    kpi = kpi[kpi.manader == 12].set_index("ar").kpi
     bas = kpi[BASAR]
-    return lambda ar: bas / kpi.get(ar, kpi.iloc[-1])  # later years without index use the latest year
+    return lambda ar: bas / kpi.get(ar, kpi.iloc[-1])
 
 
 def mh_or(df, grupp, exponering):
@@ -76,7 +78,7 @@ def belopp(con):
     u = con.execute("""
         SELECT a.finansiar, b.ar, sum(b.belopp) / 1e6 AS msek
         FROM beviljat_belopp b JOIN ansokan a USING (ansokan_id)
-        WHERE b.ar BETWEEN 2016 AND 2030 GROUP BY 1, 2 ORDER BY 1, 2""").df()
+        WHERE b.ar >= 2016 GROUP BY 1, 2 ORDER BY 1, 2""").df()
     u[f"msek_{BASAR}"] = u.msek * u.ar.map(fakt)
     u.round(1).to_csv(A.RES / "funds_per_payment_year.csv", index=False)
 
@@ -92,7 +94,7 @@ def belopp(con):
                                               median_msek_real=("msek_real", "median"),
                                               median_per_ar_real=("per_ar_real", "median"),
                                               median_ar=("ar_langd", "median")).reset_index())
-    proj.round(3).to_csv(A.RES / "grant_size_open_project_grants.csv", index=False)
+    proj[proj.n >= A.MIN_N].round(3).to_csv(A.RES / "grant_size_open_project_grants.csv", index=False)
 
     # Figure 11: total commitments per decision year, current vs fixed prices
     fig, axs = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
@@ -220,7 +222,7 @@ def typer(con):
     # Figure 15: grant rate over time, open vs targeted project grants and early career
     per_ar = (df[df.bidragstyp.isin(["projekt_oppen", "projekt_riktad", "karriar_tidig"])]
               .groupby(["finansiar", "bidragstyp", "ar"]).beviljad.agg(["sum", "size"]).reset_index())
-    per_ar.to_csv(A.RES / "grant_types_per_year.csv", index=False)
+    per_ar[per_ar["size"] >= A.MIN_N].to_csv(A.RES / "grant_types_per_year.csv", index=False)
     fig, axs = plt.subplots(1, 3, figsize=(12, 3.8), sharey=True)
     stil = {"projekt_oppen": ("-", "Open call"), "projekt_riktad": ("--", "Targeted call"), "karriar_tidig": (":", "Early career")}
     for ax, f in zip(axs, fins):
@@ -244,7 +246,8 @@ def typer(con):
 def tvarvetenskap(con):
     df = con.execute("""
         SELECT a.finansiar, a.beslutsar AS ar, a.utlysning_titel AS utlysning, (a.status = 'Beviljad')::INT AS beviljad,
-               count(m.ssif_niva3) AS amnen, count(DISTINCT m.ssif_niva3) AS grupper, count(DISTINCT m.ssif_niva1) AS omraden
+               count(*) AS amnen, count(DISTINCT coalesce(m.ssif_niva3, m.ssif_kod_original)) AS grupper,
+               count(DISTINCT m.ssif_niva1) AS omraden
         FROM ansokan a JOIN amne m USING (ansokan_id)
         WHERE a.status IN ('Beviljad', 'Avslagen') GROUP BY a.ansokan_id, 1, 2, 3, 4""").df()
     df["typ"] = np.select([df.omraden > 1, df.grupper > 1, df.amnen > 1],
@@ -309,14 +312,18 @@ def konkurrens(con):
         FROM ansokan WHERE status IN ('Beviljad', 'Avslagen') GROUP BY 1, 2, 3""").df()
     df["beviljandegrad"] = df.beviljade / df.beslutade
     df["sokande_per_bidrag"] = df.beslutade / df.beviljade.replace(0, np.nan)
-    pub = df[df.beslutade >= A.MIN_N].sort_values(["finansiar", "ar", "beslutade", "utlysning"], ascending=[True, True, False, True])
+    pub = df[df.beslutade >= A.MIN_N].sort_values(["finansiar", "ar", "beslutade", "utlysning"], ascending=[True, True, False, True]).copy()
+    pub["msek"] = pub.msek.where(pub.beviljade >= A.MIN_N)
     pub.round(4).to_csv(A.RES / "calls.csv", index=False)
 
     # Share of applications that go to calls with low grant rates
-    df["klass"] = pd.cut(df.beviljandegrad, [-0.01, 0.10, 0.20, 0.35, 1.0], labels=["< 10 %", "10–20 %", "20–35 %", "> 35 %"])
+    # Left-closed bins: a call at exactly 10 % belongs to "10–20 %"
+    df["klass"] = pd.cut(df.beviljandegrad, [0, 0.10, 0.20, 0.35, 1.0001], right=False,
+                         labels=["< 10 %", "10–20 %", "20–35 %", "> 35 %"])
     fordel = df.groupby(["finansiar", "ar", "klass"], observed=False).beslutade.sum().reset_index()
     fordel["andel"] = fordel.beslutade / fordel.groupby(["finansiar", "ar"]).beslutade.transform("sum")
-    fordel.round(4).to_csv(A.RES / "calls_competition_per_year.csv", index=False)
+    fordel.round(4).assign(beslutade=fordel.beslutade.where(fordel.beslutade >= A.MIN_N),
+                           andel=fordel.andel.where(fordel.beslutade >= A.MIN_N)).to_csv(A.RES / "calls_competition_per_year.csv", index=False)
 
     fig, axs = plt.subplots(1, 2, figsize=(12, 4.6), gridspec_kw={"width_ratios": [1.2, 1]})
     ax = axs[0]

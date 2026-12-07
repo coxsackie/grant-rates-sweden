@@ -8,8 +8,8 @@ Codes from SSIF 2011 that map to several SSIF 2025 subjects keep only the levels
 that are unambiguous (area and, where possible, group).
 
 Usage:
-    python src/02_bygg_databas.py            # all raw files
-    python src/02_bygg_databas.py --typ sample50
+    python src/02_bygg_databas.py                 # full fetches (default)
+    python src/02_bygg_databas.py --typ sample50  # a sample
 """
 import argparse
 import json
@@ -98,13 +98,13 @@ def bidragstyp(finansiar, bidragsform, utlysning, kat, oppna):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--typ", default=None, help="only files of this type, e.g. sample50 or full")
+    ap.add_argument("--typ", default="full", help="file type to build from: full (default) or e.g. sample50; 'all' mixes types")
     args = ap.parse_args()
     ssif_namn, ssif_nyckel = ladda_ssif()
     kat, oppna = ladda_bidragstyper()
 
     ansokan, amne, org, belopp, nyckelord, program, kategori = [], [], [], [], [], [], []
-    filer = senaste_filer(args.typ)
+    filer = senaste_filer(None if args.typ == "all" else args.typ)
     sedda, dubbletter = set(), 0
     for fil in filer:
         for rad in open(fil, encoding="utf-8"):

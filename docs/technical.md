@@ -72,7 +72,7 @@ Applied in `src/01_hamta.py`, function `rensa()`:
 - **Duplicates:** the first row per (funder, `diarienummer`) is kept.
 - **Decision date:** the latest `datum` in `beslut[]`; `beslutsar` is its year.
 - **Granted amount:** `beviljat_belopp_totalt` = sum of all yearly amounts for the application.
-- **Applicant university:** the organisation with role `SökandeKoordinator` (rejected) or `Koordinator` (granted); exactly one per application at all four funders. Canonical name per organisation number (`larosate` table): the name on the most recent decision.
+- **Applicant university:** the organisation with role `SökandeKoordinator` (rejected) or `Koordinator` (granted), at most one per application. Canonical name per organisation number (`larosate` table): the name on the most recent decision. For 3,575 Formas applications from 2019 onwards (15.5 % of Formas, 41 % in 2024) the API lists no organisation at all; in the dashboard cube they are `_missing` ("No information"), apart from `_other` (other kinds of applicant organisation). One Vinnova application (2016) lists only a funded organisation of unspecified type.
 
 ### 4.1 SSIF recoding (`omkoda()`)
 
@@ -102,7 +102,7 @@ Result on the full data: 8.9 % of subject rows recoded, 5.4 % without a 5-digit 
 - Category `karriar`: `karriar_<stage>` with stage postdok, tidig, mellan or senior.
 - Other categories as named: miljo, samverkan, innovation, infrastruktur, kommunikation. All grant forms in the data are mapped (no `okand`).
 
-## 5. Checks (`src/03_kontroller.py`)
+## 5. Checks (`src/03_kontroller.py`) and tests (`tests/`)
 
 1. Each fetched period has as many applications as `x-totalrecords` (sample: min(N, total)).
 2. Each fully fetched funder-year equals the year total in `checks/antal_per_status.csv`.
@@ -111,6 +111,9 @@ Result on the full data: 8.9 % of subject rows recoded, 5.4 % without a 5-digit 
 5. Published files (`results/**/*.csv`) contain no reference numbers and no application titles (titles identical to a call name excepted).
 6. Share of applications without the main applicant's sex, per funder and year.
 7. No organisation numbers outside public bodies, no names or numbers for types that may be private persons, no stored number that looks like a personal identity number.
+8. No published dashboard cell rests on fewer than 5 applications, and no published amount on fewer than 5 grants.
+
+The automated tests (`.venv/bin/python -m pytest`, install with `pip install -r requirements-dev.txt`) cover the cleaning and classification functions, the Wilson interval against statsmodels, the internal sums of the database and the cube, agreement with the API's totals, suppression, the odds ratios recomputed by hand, and the dashboard's own JavaScript run in node against Python.
 
 ## 6. Statistical methods
 
@@ -123,8 +126,8 @@ Notation: *k* granted of *n* decided; *p* = *k*/*n*; *z* = 1.96.
 - **Crude odds ratio:** Woolf (log) interval.
 - **Within-call odds ratio:** Mantel–Haenszel pooled OR over strata call title × decision year × grant form (`bidragsform`; for Vinnova only call × year), keeping strata with both sexes; Robins–Breslow–Greenland variance; Cochran–Mantel–Haenszel test (`statsmodels StratifiedTable`).
 - **Adjusted odds ratio:** binomial GLM with logit link (`statsmodels glm`), granted ~ woman + C(decision year) + C(research area of first subject) + C(grant type) per funder (Vinnova: programme instead of grant type; categories with < 50 applications folded into "Other"); per research area: granted ~ woman + C(decision year) + C(grant type). Wald interval and p-value.
-- **Interdisciplinarity:** classes from the number of distinct groups and areas among stated subjects (see method.md); Mantel–Haenszel OR for "several areas" vs the rest, strata call × year.
-- **Fixed prices:** amount × KPI(2025)/KPI(year), KPI = annual mean of the monthly consumer price index, 1980 = 100 (SCB table PR0101A/KPItotM, item 000004VU, fetched 2026-11-02). The decision year is used for commitments, the payment year for payments; years after 2025 use KPI(2025).
+- **Interdisciplinarity:** classes from the number of stated subjects and the distinct groups and areas among them (see method.md); a subject without a group (a split SSIF 2011 code) counts as a group of its own. Mantel–Haenszel OR for "several areas" vs the rest, strata call × year.
+- **Fixed prices:** amount × KPI(2025)/KPI(year), KPI = annual mean of the monthly consumer price index, 1980 = 100 (SCB table PR0101A/KPItotM, item 000004VU, fetched 2026-11-02). Only years with all 12 months are used; later years use the latest full year (2025). The decision year is used for commitments, the payment year for payments (all payment years from 2016, including years after 2026).
 - **Typical grant:** median of `beviljat_belopp_totalt` over granted applications with an amount > 0, for open-call project grants (Vinnova: all). Per year of funding: amount / number of distinct payment years.
 - **Competition:** a call is one normalised call title in one decision year; applications per grant = decided / granted.
 - **Funds per university:** the receiving organisation in `beviljat_belopp` (not the applicant), grouped on organisation number.
@@ -132,11 +135,14 @@ Notation: *k* granted of *n* decided; *p* = *k*/*n*; *z* = 1.96.
 ## 7. Publication and suppression
 
 - Only aggregated files are published (`results/`, `results/dashboard/`). The database and raw files stay in `../anslag-privat/`.
-- Cells with fewer than 5 decided applications (or 5 grants for amounts and medians) are removed or blanked.
+- Cells with fewer than 5 decided applications are removed or blanked. Amounts and medians are blanked when they rest on fewer than 5 grants, so no single grant's amount can be read off. `src/03_kontroller.py` and the tests check both rules on every published dashboard file.
 - The dashboard cube (`results/dashboard/cube.csv`) is built with `GROUP BY CUBE(funder, year, university, sex), ROLLUP(area, group)`, '*' marking "all", so each filter setting is one row and no aggregation happens in the browser.
 - **Known limitation:** there is no secondary suppression, so a removed small cell can sometimes be worked out by subtracting published cells from a total.
 
 ## 8. Known limitations
+
+- Formas lists no organisation for 15.5 % of its applications (from 2019), and the same 936 granted ones lack amounts. They cannot be attributed to a university; their grant rate (26 %) is higher than for other Formas applications (17 %).
+- In the per-group table `results/grant_rate_ssif3.csv`, the 0.1 % of subject rows without a group are left out, so those applications' fractional weights sum to less than one there (the dashboard cube keeps them under `_none`).
 
 - Formas: 22 % of grants (936 of 4,184, from 2019, mostly innovation and utilisation projects) have a funded-activity record without amounts; Vinnova 1.8 %. Formas funds are underestimated; grant rates are not affected.
 - Payments per calendar year lack grants decided before 2016, so the years up to about 2019 are too low.

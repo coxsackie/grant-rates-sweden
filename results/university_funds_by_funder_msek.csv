@@ -5,7 +5,7 @@ Uppsala universitet,8204.9,788.6,892.9,798.8,10685.2
 Göteborgs universitet,6086.6,994.4,893.5,320.5,8295.0
 Stockholms universitet,5082.8,1034.1,1189.1,156.0,7462.0
 Kungliga Tekniska Högskolan,3464.6,30.6,630.8,2080.8,6206.9
-Chalmers Tekniska Högskola AB,3029.2,9.7,747.5,2086.3,5872.7
+Chalmers Tekniska Högskola AB,3029.2,,747.5,2086.3,5872.7
 Linköpings universitet,3133.0,664.8,501.3,1241.8,5540.8
 Sveriges Lantbruksuniversitet,1187.7,21.8,3215.6,267.4,4692.4
 Umeå universitet,3166.9,553.8,504.7,145.8,4371.2
@@ -17,31 +17,31 @@ Mälardalens Universitet,104.0,115.5,19.6,470.1,709.3
 Karlstads universitet,377.8,61.0,92.8,92.1,623.8
 Mittuniversitetet,124.6,43.5,55.7,152.7,376.6
 Södertörns högskola,214.3,48.1,82.1,25.6,370.1
-Handelshögskolan i Stockholm,22.6,3.3,6.0,300.6,332.4
-Högskolan i Halmstad,52.2,25.8,7.7,221.2,306.9
-Högskolan Väst,63.1,33.7,3.8,153.9,254.5
+Handelshögskolan i Stockholm,22.6,,,300.6,332.4
+Högskolan i Halmstad,52.2,25.8,,221.2,306.9
+Högskolan Väst,63.1,33.7,,153.9,254.5
 Högskolan i Jönköping,116.2,112.0,6.8,7.8,242.9
 Högskolan i Borås,73.5,23.4,23.5,116.0,236.5
 Högskolan Dalarna,86.3,68.5,17.5,16.9,189.1
-Högskolan i Skövde,18.0,21.7,2.9,129.6,172.2
+Högskolan i Skövde,18.0,21.7,,129.6,172.2
 Högskolan i Gävle,31.0,54.0,18.4,21.8,125.2
-Gymnastik och Idrottshögskolan,80.0,40.4,0.0,0.0,120.4
-Tekniska Högskolan i Jönköping AB,0.0,0.0,0.0,112.4,112.4
-Blekinge Tekniska Högskola,7.1,5.8,3.0,66.8,82.7
-Högskolan i Kristianstad,45.7,23.3,1.8,11.6,82.5
-Marie Cederschiöld högskola,7.3,52.6,4.5,0.0,64.5
-Stockholms konstnärliga högskola,57.4,0.0,0.0,0.1,57.5
-Konstfack,47.0,0.0,0.0,1.3,48.3
-Kungl. Konsthögskolan,47.5,0.0,0.0,0.0,47.5
-Röda Korsets Högskola,0.0,47.0,0.0,0.4,47.4
-Försvarshögskolan,33.0,0.0,3.0,5.6,41.6
-Kungliga Musikhögskolan i Stockholm,19.6,0.0,0.0,4.4,24.0
-Sophiahemmet Ideell Förening,8.4,3.0,0.0,0.4,11.8
-Internationella Handelshögskolan i Jönköping AB,0.0,0.0,0.0,11.7,11.7
-Enskilda Högskolan Stockholm,11.4,0.0,0.0,0.0,11.4
-Ericastiftelsen,0.0,5.0,0.0,0.0,5.0
-Beckmans Skola AB,4.4,0.0,0.0,0.0,4.4
-Hälsohögskolan i Jönköping AB,0.0,0.0,0.0,2.3,2.3
-World Maritime University,0.0,0.0,1.0,0.0,1.0
-Högskolan För Lärande och Kommunikation i Jönköp,0.0,0.0,0.0,0.7,0.7
-Akademi För Ledarskap & Teologi,0.0,0.0,0.0,0.2,0.2
+Gymnastik och Idrottshögskolan,80.0,40.4,,,120.4
+Tekniska Högskolan i Jönköping AB,,,,112.4,112.4
+Blekinge Tekniska Högskola,,,,66.8,82.7
+Högskolan i Kristianstad,45.7,23.3,,11.6,82.5
+Marie Cederschiöld högskola,,52.6,,,64.5
+Stockholms konstnärliga högskola,57.4,,,,57.5
+Konstfack,47.0,,,1.3,48.3
+Kungl. Konsthögskolan,47.5,,,,47.5
+Röda Korsets Högskola,,47.0,,,47.4
+Försvarshögskolan,33.0,,,5.6,41.6
+Kungliga Musikhögskolan i Stockholm,19.6,,,,24.0
+Sophiahemmet Ideell Förening,,,,,11.8
+Internationella Handelshögskolan i Jönköping AB,,,,11.7,11.7
+Enskilda Högskolan Stockholm,11.4,,,,11.4
+Ericastiftelsen,,,,,
+Beckmans Skola AB,,,,,
+Hälsohögskolan i Jönköping AB,,,,2.3,2.3
+World Maritime University,,,,,
+Högskolan För Lärande och Kommunikation i Jönköp,,,,,
+Akademi För Ledarskap & Teologi,,,,,

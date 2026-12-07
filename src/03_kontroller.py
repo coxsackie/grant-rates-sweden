@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 import duckdb
+import pandas as pd
 
 PROJEKT = Path(__file__).resolve().parents[1]
 PRIVAT = PROJEKT.parent / "anslag-privat"
@@ -33,6 +34,7 @@ FACIT = [  # (funder, call title, applications, granted, decision window or None
     ("FORTE", "Projektbidrag 2025", 1019, 73, None),
 ]
 
+MIN_N = 5
 fel = []
 
 
@@ -142,6 +144,21 @@ def main():
         traff_titel = sum(1 for t in titlar if t in text)
         rapport(traff_dnr == 0 and traff_titel == 0,
                 f"{fil.name}: {traff_dnr} reference numbers, {traff_titel} application titles")
+    # Small cells: (count column, amount columns that need at least MIN_N grants, grant column)
+    SMA = {"cube.csv": [("n", []), ("nf", []), ("bev", ["msek"]), ("bevf", ["msekf"])],
+           "grant_types.csv": [("n", []), ("bev", ["msek", "median_msek"])],
+           "interdisciplinarity.csv": [("n", [])],
+           "calls.csv": [("beslutade", []), ("beviljade", ["msek"])],
+           "funds.csv": [("bidrag", ["msek"])]}
+    for namn, regler in SMA.items():
+        df = pd.read_csv(PROJEKT / "results" / "dashboard" / namn)
+        fel_n = 0
+        for kol, belopp in regler:
+            if not belopp:
+                fel_n += int((df[kol].dropna() < MIN_N).sum())
+            for b in belopp:
+                fel_n += int((df[b].notna() & (df[kol] < MIN_N)).sum())
+        rapport(fel_n == 0, f"dashboard/{namn}: {fel_n} cells or amounts resting on fewer than {MIN_N}")
 
     print("\n[4] Missing gender of main applicant (share)")
     rader = con.execute("SELECT finansiar, beslutsar, count(*), avg((sokande_kon IS NULL)::int) FROM ansokan "

@@ -2,7 +2,7 @@
 
 Two sources:
   - checks/antal_per_status.csv: exact counts per funder, year and status (whole population)
-  - the DuckDB database: row-level data (currently a random sample of 50 per funder and year)
+  - the DuckDB database: row-level data (all decided applications; or a sample, if built from sample files)
 
 Grant rate = granted / (granted + rejected). "Ej beslutad" is excluded.
 95 % confidence intervals use the Wilson method. Cells with fewer than 5
@@ -263,14 +263,19 @@ def figurer_stickprov(con):
 def figur_larosaten_medel(con):
     """Granted funds per university (receiving organisation), split by funder."""
     df = con.execute("""
-        SELECT l.namn, a.finansiar, sum(b.belopp) / 1e6 AS msek
+        SELECT l.namn, a.finansiar, sum(b.belopp) / 1e6 AS msek, count(DISTINCT b.ansokan_id) AS bidrag
         FROM beviljat_belopp b JOIN ansokan a USING (ansokan_id)
         JOIN larosate l ON l.organisationsnummer = b.organisationsnummer
         GROUP BY 1, 2""").df()
     tab = df.pivot(index="namn", columns="finansiar", values="msek").reindex(columns=FINANSIARER).fillna(0)
     tab["totalt"] = tab.sum(axis=1)
     tab = tab.sort_values("totalt", ascending=False)
-    tab.round(1).to_csv(RES / "university_funds_by_funder_msek.csv")
+    # Published table: cells resting on fewer than MIN_N grants are blanked (the figure uses all funds)
+    bidrag = df.pivot(index="namn", columns="finansiar", values="bidrag").reindex(index=tab.index, columns=FINANSIARER).fillna(0)
+    pub = tab.copy()
+    pub[FINANSIARER] = pub[FINANSIARER].where(bidrag >= MIN_N)
+    pub["totalt"] = pub.totalt.where(bidrag.sum(axis=1) >= MIN_N)
+    pub.round(1).to_csv(RES / "university_funds_by_funder_msek.csv")
     topp = tab.head(25)
     andel = topp[FINANSIARER].div(topp.totalt, axis=0) * 100
 
@@ -317,7 +322,7 @@ def figur_amnesgrupper(con):
     for typ in ("forsta", "frak"):
         sma = ut[f"beslutade_{typ}"] < MIN_N
         ut.loc[sma, [f"beslutade_{typ}", f"beviljade_{typ}", f"grad_{typ}", f"lag_{typ}", f"hog_{typ}"]] = math.nan
-    ut.sort_values(["grupp", "finansiar"]).to_csv(RES / "grant_rate_ssif3.csv", index=False, float_format="%.4g")
+    ut.sort_values(["grupp", "finansiar"]).round(4).to_csv(RES / "grant_rate_ssif3.csv", index=False)
 
     grupper = sorted(df.grupp.unique())
     namn = df.groupby("grupp").namn.first()

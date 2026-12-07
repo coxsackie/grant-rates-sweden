@@ -179,7 +179,7 @@ Applications by the grant rate of their call.
 
 ### `results/dashboard/calls.csv`
 
-Every call title and decision year with ≥ 5 decided applications.
+Every call title and decision year with ≥ 5 decided applications. Amounts blank if fewer than 5 grants.
 
 | Column | Description |
 |---|---|
@@ -199,7 +199,7 @@ Aggregate cube: every combination of funder × year × university × sex × area
 |---|---|
 | `finansiar` | Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all) |
 | `ar` | Decision year of the application (latest date in beslut[]); '*' = all years |
-| `larosate` | Coordinating applicant university (canonical name); '_other' = other organisations; '*' = all |
+| `larosate` | Coordinating applicant university (canonical name); '_other' = another kind of applicant organisation; '_missing' = the API lists no organisation (mostly Formas from 2019); '*' = all |
 | `kon` | Main applicant's sex: K = woman, M = man, _unknown, '*' = all |
 | `omrade` | SSIF 2025 research area (first digit of the subject code); '_none' = no subject; '*' = all |
 | `grupp` | SSIF 2025 subject group (first three digits); '_none' = no subject; '*' = all |
@@ -207,8 +207,8 @@ Aggregate cube: every combination of funder × year × university × sex × area
 | `bev` | Granted applications, first-subject count |
 | `nf` | Decided applications, fractional count (sum of 1/n) |
 | `bevf` | Granted applications, fractional count |
-| `msek` | Granted SEK millions (whole grant period), first-subject weights |
-| `msekf` | Granted SEK millions, fractional weights |
+| `msek` | Granted SEK millions (whole grant period), first-subject weights; blank if fewer than 5 grants |
+| `msekf` | Granted SEK millions, fractional weights; blank if fewer than 5 grants (fractional) |
 
 ### `results/dashboard/funds.csv`
 
@@ -247,7 +247,7 @@ Applications per funder × year × sex × grant type ('*' = all); cells < 5 remo
 | `bidragstyp` | Grant type: projekt_oppen, projekt_riktad, karriar_postdok, karriar_tidig, karriar_mellan, karriar_senior, miljo, samverkan, innovation, infrastruktur, kommunikation, vinnova (see config/bidragsform_kategori.csv) |
 | `n` | Decided applications |
 | `bev` | Granted applications |
-| `msek` | Granted amount, SEK millions, current prices, whole grant period |
+| `msek` | Granted SEK millions (blank if < 5 grants) |
 | `median_msek` | Median granted amount, SEK millions (blank if < 5 grants) |
 
 ### `results/dashboard/interdisciplinarity.csv`
@@ -258,7 +258,7 @@ Applications per funder × year × breadth of subjects ('*' = all).
 |---|---|
 | `finansiar` | Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all) |
 | `ar` | Decision year of the application (latest date in beslut[]); '*' = all years |
-| `typ` | Breadth: one, subjects (same group), groups (same area), areas (several areas) |
+| `typ` | Breadth: one, subjects (same group), groups (same area), areas (several areas), '*' = all classes |
 | `n` | Decided applications |
 | `bev` | Granted applications |
 

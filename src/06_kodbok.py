@@ -183,13 +183,14 @@ FILER = {
 DASH = {
     "results/dashboard/cube.csv": (("Aggregate cube: every combination of funder × year × university × sex × area × group ('*' = all). Cells with < 5 applications removed.",
                                     "Aggregerad kub: varje kombination av finansiär × år × lärosäte × kön × område × grupp ('*' = alla). Celler med < 5 ansökningar borttagna."), {
-        "larosate": ("Coordinating applicant university (canonical name); '_other' = other organisations; '*' = all", "Koordinerande sökande lärosäte; '_other' = övriga organisationer; '*' = alla"),
+        "larosate": ("Coordinating applicant university (canonical name); '_other' = another kind of applicant organisation; '_missing' = the API lists no organisation (mostly Formas from 2019); '*' = all",
+                     "Koordinerande sökande lärosäte; '_other' = annan typ av sökande organisation; '_missing' = API:et anger ingen organisation (främst Formas från 2019); '*' = alla"),
         "n": ("Decided applications, first-subject count (blank if < 5)", "Beslutade ansökningar, räknat efter första ämne (tom om < 5)"),
         "bev": ("Granted applications, first-subject count", "Beviljade ansökningar, första ämne"),
         "nf": ("Decided applications, fractional count (sum of 1/n)", "Beslutade ansökningar, fraktionerad räkning (summa av 1/n)"),
         "bevf": ("Granted applications, fractional count", "Beviljade ansökningar, fraktionerad räkning"),
-        "msek": ("Granted SEK millions (whole grant period), first-subject weights", "Beviljade miljoner kronor (hela perioden), vikter efter första ämne"),
-        "msekf": ("Granted SEK millions, fractional weights", "Beviljade miljoner kronor, fraktionerade vikter")}),
+        "msek": ("Granted SEK millions (whole grant period), first-subject weights; blank if fewer than 5 grants", "Beviljade miljoner kronor (hela perioden), vikter efter första ämne; tom om färre än 5 bidrag"),
+        "msekf": ("Granted SEK millions, fractional weights; blank if fewer than 5 grants (fractional)", "Beviljade miljoner kronor, fraktionerade vikter; tom om färre än 5 bidrag")}),
     "results/dashboard/funds.csv": (("Granted SEK millions per receiving university, funder and decision year (cells with < 5 grants blank).",
                                      "Beviljade miljoner kronor per mottagande lärosäte, finansiär och beslutsår (celler med < 5 bidrag tomma)."), {
         "larosate": ("Receiving university", "Mottagande lärosäte"),
@@ -203,11 +204,12 @@ DASH = {
     "results/dashboard/grant_types.csv": (("Applications per funder × year × sex × grant type ('*' = all); cells < 5 removed.",
                                            "Ansökningar per finansiär × år × kön × bidragstyp ('*' = alla); celler < 5 borttagna."), {
         "n": ("Decided applications", "Beslutade ansökningar"), "bev": ("Granted applications", "Beviljade ansökningar"),
+        "msek": ("Granted SEK millions (blank if < 5 grants)", "Beviljade miljoner kronor (tom om < 5 bidrag)"),
         "median_msek": ("Median granted amount, SEK millions (blank if < 5 grants)", "Median beviljat belopp, miljoner kronor (tom om < 5 bidrag)")}),
     "results/dashboard/interdisciplinarity.csv": (("Applications per funder × year × breadth of subjects ('*' = all).", "Ansökningar per finansiär × år × ämnesbredd ('*' = alla)."), {
-        "typ": ("Breadth: one, subjects (same group), groups (same area), areas (several areas)", "Bredd: one (ett ämne), subjects (samma grupp), groups (samma område), areas (flera områden)"),
+        "typ": ("Breadth: one, subjects (same group), groups (same area), areas (several areas), '*' = all classes", "Bredd: one (ett ämne), subjects (samma grupp), groups (samma område), areas (flera områden), '*' = alla"),
         "n": ("Decided applications", "Beslutade ansökningar"), "bev": ("Granted applications", "Beviljade ansökningar")}),
-    "results/dashboard/calls.csv": (("Every call title and decision year with ≥ 5 decided applications.", "Varje utlysning och beslutsår med minst 5 beslutade ansökningar."), {}),
+    "results/dashboard/calls.csv": (("Every call title and decision year with ≥ 5 decided applications. Amounts blank if fewer than 5 grants.", "Varje utlysning och beslutsår med minst 5 beslutade ansökningar. Belopp tomt om färre än 5 bidrag."), {}),
     "results/dashboard/sex_or.csv": (("Odds ratios women vs men per funder ('*' area = overall) and research area.", "Oddskvoter kvinnor mot män per finansiär (område '*' = totalt) och forskningsområde."), {
         "omrade": ("Research area code; '*' = all areas", "Forskningsområdets kod; '*' = alla"),
         "metod": ("crude, within_call (Mantel–Haenszel: call × year × grant form) or adjusted (logistic regression)",

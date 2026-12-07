@@ -126,6 +126,7 @@
     <button type="button" data-param="tab" data-value="interdisc"><span class="sv">Tvärvetenskap</span><span class="en">Interdisciplinarity</span></button>
     <button type="button" data-param="tab" data-value="competition"><span class="sv">Konkurrens</span><span class="en">Competition</span></button>
     <button type="button" data-param="tab" data-value="method"><span class="sv">Metod</span><span class="en">Method</span></button>
+    <button type="button" data-param="tab" data-value="technical"><span class="sv">Teknisk metod</span><span class="en">Technical method</span></button>
   </nav>
 
   <section id="overview" data-tab="overview" hidden>
@@ -297,7 +298,7 @@
     <div class="lx-grid" id="lx-uniprofile">
       <div class="lx-card" id="card-funds">
         <h2><span class="sv">Beviljade medel per finansiär och år</span><span class="en">Granted funds per funder and year</span></h2>
-        <p class="note"><span class="sv">Miljoner kronor till lärosätet som mottagare, efter ansökans beslutsår. Celler med färre än 5 bidrag visas inte.</span><span class="en">SEK millions to the university as receiving organisation, by the application's decision year. Cells with fewer than 5 grants are not shown.</span></p>
+        <p class="note"><span class="sv">Miljoner kronor till lärosätet som mottagare, efter ansökans beslutsår. Celler med färre än 5 bidrag visas inte och ingår inte i summorna.</span><span class="en">SEK millions to the university as receiving organisation, by the application's decision year. Cells with fewer than 5 grants are not shown and are left out of the totals.</span></p>
         <div class="lx-chart" data-draw="uni_funds" data-source="funds"></div>
         <div class="lx-legend" data-draw="uni_funds_legend" data-source="funds"></div>
       </div>
@@ -334,6 +335,44 @@
     </div>
   </section>
 
+  <section id="technical" data-tab="technical" hidden>
+    <div class="lx-card lx-method">
+      <h2><span class="sv">Teknisk metod och replikering</span><span class="en">Technical method and replication</span></h2>
+      <p><span class="sv">Allt på sidan går att återskapa med egna, kostnadsfria API-nycklar från gdphub.se och projektets kod (Python 3.9, versioner låsta i requirements.txt). Ett skript, run_all.sh, kör hela kedjan. Koden och den fullständiga tekniska dokumentationen (docs/technical.md, docs/method.md, docs/codebook.md) publiceras i projektets kodförråd. Datan på radnivå publiceras inte. Uppgifterna här hämtades 2 november 2026.</span><span class="en">Everything on this page can be recreated with your own free API keys from gdphub.se and the project's code (Python 3.9, versions pinned in requirements.txt). One script, run_all.sh, runs the whole chain. The code and the full technical documentation (docs/technical.md, docs/method.md, docs/codebook.md) are published in the project's repository. Row-level data is not published. The data here was fetched on 2 November 2026.</span></p>
+      <h3><span class="sv">Kedjan</span><span class="en">The chain</span></h3>
+      <div class="lx-tablebox">
+        <table class="lx-table lx-mtable">
+          <thead><tr><th><span class="sv">Steg</span><span class="en">Step</span></th><th><span class="sv">Skript</span><span class="en">Script</span></th><th><span class="sv">Gör</span><span class="en">Does</span></th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>00_ssif.py, 00_kpi.py</td><td><span class="sv">Hämtar SCB:s SSIF-nyckel och konsumentprisindex</span><span class="en">Fetches Statistics Sweden's SSIF key and consumer price index</span></td></tr>
+            <tr><td>1</td><td>01_hamta.py, 01b_rakna_status.py</td><td><span class="sv">Hämtar ansökningar och belopp från GDP-API:erna, rensar personuppgifter i minnet, räknar årstotaler</span><span class="en">Fetches applications and amounts from the GDP APIs, removes personal data in memory, counts year totals</span></td></tr>
+            <tr><td>2</td><td>02_bygg_databas.py</td><td><span class="sv">Bygger DuckDB-databasen, kodar om ämnen, klassar bidragstyper</span><span class="en">Builds the DuckDB database, recodes subjects, classifies grant types</span></td></tr>
+            <tr><td>3</td><td>03_kontroller.py</td><td><span class="sv">Kontrollerar antal, rimlighet och integritetsregler</span><span class="en">Checks counts, reasonableness and privacy rules</span></td></tr>
+            <tr><td>4</td><td>04_analys.py, 04b_konsskillnader.py, 04c_belopp_och_typer.py</td><td><span class="sv">Analyser och figurer</span><span class="en">Analyses and figures</span></td></tr>
+            <tr><td>5–6</td><td>05_exportera.py, 06_kodbok.py</td><td><span class="sv">Aggregerade filer för sidan och kodboken nedan</span><span class="en">Aggregated files for this page and the codebook below</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3><span class="sv">Hämtning</span><span class="en">Fetching</span></h3>
+      <p><span class="sv">Endpoint /ansokningar per finansiär och månad, med franBeslutDatum och tillBeslutDatum. tillBeslutDatum är exklusivt i API:et, så varje period slutar på nästa månads första dag och överlapp tas bort via diarienumret. Sidindelning med limit=1000 och offset; totalen i svarshuvudet x-totalrecords. Anropen görs ett i taget med 0,4 sekunders paus och exponentiell väntan vid fel. Beviljade belopp per år och mottagare hämtas från /finansieradeaktiviteter och kopplas på diarienumret. "Ej öppna data" blir saknat värde.</span><span class="en">Endpoint /ansokningar per funder and month, with franBeslutDatum and tillBeslutDatum. tillBeslutDatum is exclusive in the API, so each period ends on the first day of the next month and overlaps are removed on the reference number. Paging with limit=1000 and offset; the total in the response header x-totalrecords. Calls are made one at a time with a 0.4 second pause and exponential backoff on errors. Granted amounts per year and recipient come from /finansieradeaktiviteter, matched on the reference number. "Ej öppna data" becomes a missing value.</span></p>
+      <h3><span class="sv">Härledda variabler</span><span class="en">Derived variables</span></h3>
+      <p><span class="sv">Beslutsår: senaste datum i ansökans beslutslista. Huvudsökandes kön: kön för rollen SökandeAnsvarigPerson eller AnsvarigPerson. Lärosäte: organisationen med rollen SökandeKoordinator eller Koordinator, ett namn per organisationsnummer. Ämnesgrupp och område: kodens tre första respektive första siffra, efter omkodning från SSIF 2011 med SCB:s nyckel. Bidragstyp: bidragsformens namn mot en tabell, och för projektbidrag utlysningens titel mot finansiärens mönster för den öppna utlysningen.</span><span class="en">Decision year: the latest date in the application's decision list. Main applicant's sex: the sex of the role SökandeAnsvarigPerson or AnsvarigPerson. University: the organisation with role SökandeKoordinator or Koordinator, one name per organisation number. Subject group and area: the code's first three and first digit, after recoding from SSIF 2011 with Statistics Sweden's key. Grant type: the grant form's name against a table, and for project grants the call title against the funder's open-call pattern.</span></p>
+      <h3><span class="sv">Statistik</span><span class="en">Statistics</span></h3>
+      <p><span class="sv">Beviljandegrad med Wilson-intervall (95 %). Skillnad mellan kvinnor och män: Newcombes intervall och chi²-test. Oddskvot inom utlysning: Mantel–Haenszel med strata utlysning × beslutsår × bidragsform, Robins–Breslow–Greenlands varians och Cochran–Mantel–Haenszels test. Justerad oddskvot: binomial GLM (logit) med fasta effekter för år, område och bidragstyp. Fraktionerad räkning: vikt 1/antal angivna ämnen. Fast pris: belopp × KPI(2025) / KPI(år), KPI som årsmedel. Celler med färre än 5 ansökningar, och belopp som bygger på färre än 5 bidrag, tas bort innan något publiceras.</span><span class="en">Grant rate with Wilson intervals (95 %). Difference between women and men: Newcombe interval and chi-square test. Within-call odds ratio: Mantel–Haenszel with strata call × decision year × grant form, Robins–Breslow–Greenland variance and Cochran–Mantel–Haenszel test. Adjusted odds ratio: binomial GLM (logit) with fixed effects for year, area and grant type. Fractional count: weight 1/number of stated subjects. Fixed prices: amount × CPI(2025) / CPI(year), CPI as annual mean. Cells with fewer than 5 applications, and amounts resting on fewer than 5 grants, are removed before anything is published.</span></p>
+      <h3><span class="sv">Kodbok för sidans datafiler</span><span class="en">Codebook for this page's data files</span></h3>
+      <p><span class="sv">Varje variabel i filerna bakom sidan. Filerna kan laddas ned under Källor.</span><span class="en">Every variable in the files behind this page. The files can be downloaded under Sources.</span></p>
+      <div class="lx-tablebox">
+        <table class="lx-table" data-source="codebook" data-row-key="fil,kolumn">
+          <thead><tr>
+            <th data-field="fil"><span class="sv">Fil</span><span class="en">File</span></th>
+            <th data-field="kolumn"><span class="sv">Variabel</span><span class="en">Variable</span></th>
+            <th data-field="beskrivning"><span class="sv">Beskrivning</span><span class="en">Description</span></th>
+          </tr></thead>
+          <tbody data-draw="codebook" data-source="codebook"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
   <section id="method" data-tab="method" hidden>
     <div class="lx-card lx-method">
       <h2><span class="sv">Metod i korthet</span><span class="en">Method in brief</span></h2>
@@ -373,7 +412,7 @@
       </div>
       <p><span class="sv">Ämnena är sökandens egen klassning, och hur många ämnen som anges beror också på finansiärens ansökningsformulär. Hos Forte anger nästan alla bara ett ämne, så låg ämnesbredd där säger lite om hur tvärvetenskaplig forskningen är.</span><span class="en">Subjects are the applicant's own classification, and how many are stated also depends on the funder's application form. At Forte nearly everyone states a single subject, so low breadth there says little about how interdisciplinary the research is.</span></p>
       <h3><span class="sv">Lärosäte och kön</span><span class="en">University and sex</span></h3>
-      <p><span class="sv">Lärosäte är den koordinerande sökande organisationen. Andra sökande, som företag och myndigheter, visas som Övriga organisationer. Kön avser huvudsökande. Inga andra uppgifter om personer ingår.</span><span class="en">University is the coordinating applicant organisation. Other applicants, such as companies and public agencies, appear as Other organisations. Sex refers to the main applicant. No other personal data is included.</span></p>
+      <p><span class="sv">Lärosäte är den koordinerande sökande organisationen. Andra sökande, som företag och myndigheter, visas som Övriga organisationer. För 15 % av Formas ansökningar från 2019 anger API:et ingen organisation alls; de visas som Uppgift saknas. Kön avser huvudsökande. Inga andra uppgifter om personer ingår.</span><span class="en">University is the coordinating applicant organisation. Other applicants, such as companies and public agencies, appear as Other organisations. For 15 % of Formas applications from 2019 the API lists no organisation at all; they appear as No information. Sex refers to the main applicant. No other personal data is included.</span></p>
       <h3><span class="sv">Beviljade medel</span><span class="en">Granted funds</span></h3>
       <p><span class="sv">Beslutade belopp för hela bidragsperioden, i löpande priser. För 22 % av Formas beviljade bidrag (från 2019, främst innovations- och nyttiggörandeprojekt) saknas belopp i API:et, så Formas medel är underskattade.</span><span class="en">Amounts decided for the whole grant period, in current prices. For 22 % of Formas grants (from 2019, mainly innovation and utilisation projects) the API gives no amount, so Formas funds are underestimated.</span></p>
       <h3><span class="sv">Bidragstyper och karriärfaser</span><span class="en">Grant types and career stages</span></h3>
@@ -381,7 +420,7 @@
       <h3><span class="sv">Fast pris och konkurrens</span><span class="en">Fixed prices and competition</span></h3>
       <p><span class="sv">Fast pris räknas med SCB:s konsumentprisindex (KPI) som årsmedel, i 2025 års priser. Forskningens kostnader är mest löner, så urholkningen kan se något annorlunda ut med ett lönekostnadsindex. En utlysning är en utlysningstitel ett visst beslutsår.</span><span class="en">Fixed prices use Statistics Sweden's consumer price index (CPI) as annual averages, in 2025 prices. Research costs are mostly salaries, so the erosion may look somewhat different with a labour cost index. A call is one call title in one decision year.</span></p>
       <h3><span class="sv">Integritet</span><span class="en">Privacy</span></h3>
-      <p><span class="sv">Sidan bygger på aggregerade tabeller. Celler med färre än 5 ansökningar visas inte. Inga diarienummer, titlar eller namn finns i datan bakom sidan.</span><span class="en">This page is built on aggregated tables. Cells with fewer than 5 applications are not shown. No reference numbers, titles or names are in the data behind the page.</span></p>
+      <p><span class="sv">Sidan bygger på aggregerade tabeller. Celler med färre än 5 ansökningar visas inte, och belopp visas bara när de bygger på minst 5 bidrag. Inga diarienummer, titlar eller namn finns i datan bakom sidan.</span><span class="en">This page is built on aggregated tables. Cells with fewer than 5 applications are not shown, and amounts only when they rest on at least 5 grants. No reference numbers, titles or names are in the data behind the page.</span></p>
     </div>
   </section>
 </div>
@@ -422,7 +461,8 @@
     if (v === '*') return LX.t('Alla', 'All');
     if (dim === 'finansiar') return LX.FIN_NAME[v] || v;
     if (dim === 'kon') return v === 'K' ? LX.t('Kvinnor', 'Women') : v === 'M' ? LX.t('Män', 'Men') : LX.t('Okänt', 'Unknown');
-    if (dim === 'larosate') return v === '_other' ? LX.t('Övriga organisationer', 'Other organisations') : v;
+    if (dim === 'larosate') return v === '_other' ? LX.t('Övriga organisationer', 'Other organisations')
+      : v === '_missing' ? LX.t('Uppgift saknas', 'No information') : v;
     if (v === '_none') return LX.t('Inget ämne angivet', 'No subject stated');
     const r = LX.labels().get(v);
     if (!r) return v;
@@ -691,8 +731,9 @@
     fillSelect(sel, [['*', LX.t('Alla år (2016–2026)', 'All years (2016–2026)')], ...yrs.map((y) => [y, y + (y === '2016' ? LX.t(' (ofullst.)', ' (incomplete)') : y === '2026' ? LX.t(' (jan–okt)', ' (Jan–Oct)') : '')])], LX.p().ar, 'ar');
   });
   dash.draw('uni', (sel) => {
-    const unis = LX.values('larosate').filter((u) => u !== '_other');
-    fillSelect(sel, [['*', LX.t('Alla sökande', 'All applicants')], ...unis.map((u) => [u, u]), ['_other', LX.name('larosate', '_other')]], LX.p().uni, 'uni');
+    const unis = LX.values('larosate').filter((u) => !u.startsWith('_'));
+    fillSelect(sel, [['*', LX.t('Alla sökande', 'All applicants')], ...unis.map((u) => [u, u]),
+      ['_other', LX.name('larosate', '_other')], ['_missing', LX.name('larosate', '_missing')]], LX.p().uni, 'uni');
   });
   dash.draw('omr', (sel) => {
     const lab = dash.data('labels');
@@ -987,7 +1028,7 @@
 
   // Open the tab named in the link, and keep the link in step with the tab
   const named = location.hash.slice(1);
-  if (['overview', 'compare', 'trends', 'funds', 'types', 'university', 'sex', 'interdisc', 'competition', 'method'].includes(named)) dash.setParams({ tab: named });
+  if (['overview', 'compare', 'trends', 'funds', 'types', 'university', 'sex', 'interdisc', 'competition', 'method', 'technical'].includes(named)) dash.setParams({ tab: named });
   for (const b of document.querySelectorAll('.lx-tabs [data-param="tab"]')) b.addEventListener('click', () => dash.setLink(b.dataset.value));
 </script>
 
@@ -1128,7 +1169,8 @@
     if (!rows) { el.replaceChildren(); return; }
     const p = LX.p();
     const sel = rows.filter((r) => r.finansiar === p.fin && String(r.ar) === String(p.ar));
-    const all = d3.sum(sel, (r) => LX.num(r.n));
+    const totRad = sel.find((r) => r.typ === '*');  // exact total, also when a class is suppressed
+    const all = totRad ? LX.num(totRad.n) : null;
     const items = Object.keys(BREDD).map((k) => {
       const r = sel.find((q) => q.typ === k);
       if (!r || LX.num(r.n) < 20) return null;
@@ -1136,8 +1178,7 @@
       return { key: k, label: BREDD[k][LX.lang() === 'en' ? 1 : 0], v, lo, hi, n: LX.num(r.n), color: dash.colors[0],
         tip: [`${LX.t('Beviljandegrad', 'Grant rate')}: ${LX.pct(v)} (${LX.pct(lo)}–${LX.pct(hi)})`, `${LX.t('Andel av ansökningarna', 'Share of applications')}: ${LX.pct(LX.num(r.n) / all, 0)}`] };
     }).filter(Boolean);
-    const bev = d3.sum(sel, (r) => LX.num(r.bev));
-    LX.dotChart(el, items, { fmt: (v) => LX.pct(v, 0), ref: all ? bev / all : null, rows: 30 });
+    LX.dotChart(el, items, { fmt: (v) => LX.pct(v, 0), ref: totRad ? LX.num(totRad.bev) / all : null, rows: 30 });
   });
   dash.draw('breadth_trend', (el) => {
     const rows = LX.rows('interdisciplinarity');
@@ -1146,7 +1187,8 @@
       key: f, label: LX.FIN_NAME[f], color: LX.finColor(f),
       points: d3.range(2016, 2027).map((y) => {
         const sel = rows.filter((r) => r.finansiar === f && String(r.ar) === String(y));
-        const n = d3.sum(sel, (r) => LX.num(r.n));
+        const tot = sel.find((r) => r.typ === '*');
+        const n = tot ? LX.num(tot.n) : 0;
         const a = sel.find((r) => r.typ === 'areas');
         return n >= 20 && a ? { x: y, y: LX.num(a.n) / n, n } : null;
       }).filter(Boolean),
@@ -1235,6 +1277,24 @@
         if (i >= 4) td.className = 'num';
         tr.appendChild(td);
       });
+      return tr;
+    }));
+  });
+</script>
+
+<script>
+  // Codebook: one row per file and variable, description in the chosen language
+  dash.draw('codebook', (tbody) => {
+    const rows = LX.rows('codebook');
+    if (!rows) { tbody.replaceChildren(); return; }
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = [r.fil, r.kolumn].map(encodeURIComponent).join(',');
+      for (const c of [r.fil, r.kolumn, LX.lang() === 'en' ? r.description : r.beskrivning]) {
+        const td = document.createElement('td');
+        td.textContent = c;
+        tr.appendChild(td);
+      }
       return tr;
     }));
   });
