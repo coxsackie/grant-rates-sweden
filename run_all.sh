@@ -19,9 +19,14 @@ if [ "${1:-}" != "--no-fetch" ]; then
 fi
 $PY src/02_bygg_databas.py --typ full
 $PY src/03_kontroller.py
+$PY src/03b_jamfor_versioner.py || echo "Look at the warning above before publishing."
 $PY src/04_analys.py
 $PY src/04b_konsskillnader.py
 $PY src/04c_belopp_och_typer.py
 $PY src/05_exportera.py
 $PY src/06_kodbok.py
 $PY src/03_kontroller.py   # again, now covering the exported files
+$PY web/bygg_testsida.py    # local test page in web/build/
+if [ "${1:-}" != "--no-fetch" ]; then
+  $PY src/09_rensa_radata.py --ta-bort   # keep the two latest fetches
+fi

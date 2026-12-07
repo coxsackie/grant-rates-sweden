@@ -40,6 +40,27 @@
    .venv/bin/python src/04_analys.py
    ```
 
+## Regular updates
+
+Funders register most decisions in October and November (VR about 90 %, Formas about 70 %, Forte about 60 %), with smaller rounds in March to June. Decisions are often registered some weeks after the decision date, and payments are updated every year. Two updates a year are therefore enough:
+
+- **mid-January:** catches the autumn decisions, including late registrations. This is the main update.
+- **early July:** catches the spring decisions.
+
+An update is one command, which fetches everything from 2016 again (about 40 minutes), so corrections to older records are included:
+
+```bash
+./run_all.sh
+```
+
+Then look at the output of `src/03b_jamfor_versioner.py`. It compares the new data with the previous fetch, per funder and decision year. The latest year is expected to grow; if an older year changed by more than 1 % or lost applications, find out why before publishing. All dates, years and shares in the dashboard's text come from `results/dashboard/meta.csv`, so the page needs no hand edits. The latest full year is the year before the fetch. Check the local test page (`web/build/test.html`, see below), then publish the files in `results/dashboard/` and `web/page/`. Older raw files are removed automatically; the two latest fetches are kept.
+
+To view the test page:
+
+```bash
+cd web/build && python3 -m http.server 8799   # then open http://127.0.0.1:8799/test.html
+```
+
 ## API notes (verified 2026-10-30)
 
 - Authentication header: `Authorization: <key>` (not `Ocp-Apim-Subscription-Key`).

@@ -14,3 +14,4 @@ __pycache__/
 .DS_Store
 # Pilot data with row-level grants
 referens/*.xlsx
+web/build/

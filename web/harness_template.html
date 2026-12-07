@@ -1,0 +1,51 @@
+<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>
+<script src="d3.min.js"></script>
+<style>
+:root{--color-fg:#1a1a19;--color-fg-muted:#6b6a65;--color-bg:#fcfcfb;--color-panel:#ffffff;--color-border-line:#e4e3df;
+--cds-radius:8px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:16px;--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;
+--cds-font-size-caption:12px;--cds-font-size-body:14px;--cds-font-size-heading:16px;--cds-font-size-title:28px;--cds-font-weight-medium:500;
+--cds-chart-grid:#ecebe7;--cds-chart-axis:#c9c8c2;--cds-chart-reference:#8a8984;--cds-chart-muted:#a3a29c;--cds-surface-popover:#fff;--cds-border:#ddd;
+--cds-shadow-popover:0 2px 8px rgba(0,0,0,.15);--cds-text-secondary:#6b6a65;--font-anthropic-sans:system-ui,sans-serif;--font-anthropic-serif:Georgia,serif;--cds-dur-slow:.3s}
+body{background:var(--color-bg);color:var(--color-fg);font-family:system-ui;margin:0;padding:16px}
+</style>
+<script>
+window.__errors = [];
+window.addEventListener('error', (e) => window.__errors.push(String(e.message)));
+const RAW = __RAW__;
+const params = {"fin": "*", "ar": "*", "uni": "*", "kon": "*", "omr": "*", "grp": "*", "met": "first", "dim": "finansiar", "view": "rank", "tab": "overview", "lang": "sv", "tvals": [], "pris": "fast"};
+const defaults = JSON.parse(JSON.stringify(params));
+const parsed = {}, calcs = {}, calcCache = {}, draws = {}, onDatas = [];
+window.dash = {
+  colors: ['#2a78d6','#eb6834','#1baf7a','#eda100','#e87ba4','#008300','#6250d6','#e34948'],
+  data(id) {
+    if (calcs[id]) { if (!calcCache[id]) calcCache[id] = calcs[id].fn(...calcs[id].inputs.map((i) => dash.data(i).data)); return { status: 'ok', data: calcCache[id] }; }
+    if (!(id in RAW)) return { status: 'missing', data: [] };
+    if (!parsed[id]) parsed[id] = d3.csvParse(RAW[id]);
+    return { status: 'ok', data: parsed[id], columns: parsed[id].columns };
+  },
+  calc(id, o) { calcs[id] = o; },
+  draw(name, fn) { if (fn) draws[name] = fn; else runDraw(name); },
+  onData(fn) { onDatas.push(fn); },
+  params() { return { ...params }; },
+  setParams(o) { Object.assign(params, o); schedule(); },
+  resetParams() { Object.keys(params).forEach((k) => delete params[k]); Object.assign(params, defaults); schedule(); },
+  setLink() {},
+};
+let pending = false;
+function schedule() { if (!pending) { pending = true; setTimeout(() => { pending = false; runAll(); }, 0); } }
+function runDraw(name) {
+  for (const el of document.querySelectorAll(`[data-draw="${name}"]`)) {
+    if (el.closest('[hidden]')) continue;
+    try { draws[name](el); } catch (e) { window.__errors.push(name + ': ' + e.message); }
+  }
+}
+function runAll() {
+  for (const f of onDatas) { try { f(); } catch (e) { window.__errors.push('onData: ' + e.message); } }
+  for (const n of Object.keys(draws)) runDraw(n);
+  window.__done = (window.__done || 0) + 1;
+}
+document.addEventListener('DOMContentLoaded', runAll);
+</script>
+<div id='dash-root'>
+__PAGE__
+</div>

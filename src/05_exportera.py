@@ -114,6 +114,7 @@ def main():
 
     exportera_tillagg(res)
     exportera_forvantat()
+    exportera_meta()
 
     sv = pd.read_csv(CONFIG / "ssif2025.csv", dtype=str).query("niva in ['1', '3']")
     en = pd.read_csv(CONFIG / "ssif2025_en.csv", dtype=str).set_index("kod").namn_en
@@ -231,6 +232,34 @@ def exportera_forvantat():
     ut = pd.DataFrame(rader).sort_values(["larosate", "finansiar", "ar"])
     ut.to_csv(UT / "university_expected.csv", index=False)
     print(f"university_expected.csv: {len(ut)} rows")
+
+
+def exportera_meta():
+    """Facts about this data version that the dashboard's texts use (dates, years, shares), so no
+    date or share has to be written by hand into the page. One row per key."""
+    con = duckdb.connect(str(DB), read_only=True)
+    q = lambda sql: con.execute(sql).fetchone()[0]
+    hamtad = q("SELECT max(datum) FROM korning WHERE typ = 'full'")
+    sista = q("SELECT max(beslutsdatum) FROM ansokan")
+    rader = {
+        "hamtad": hamtad.isoformat(),
+        "sista_beslut": sista.isoformat(),
+        "forsta_ar": 2016,
+        "sista_ar": q("SELECT max(beslutsar) FROM ansokan"),
+        # The year before the fetch is the latest full year (decisions in the fetch year are still coming in)
+        "sista_hela_ar": hamtad.year - 1,
+        "antal_ansokningar": q("SELECT count(*) FROM ansokan"),
+        "andel_formas_utan_organisation": q("""SELECT avg((NOT EXISTS (SELECT 1 FROM organisation o
+            WHERE o.ansokan_id = a.ansokan_id))::INT) FROM ansokan a WHERE finansiar = 'FORMAS'"""),
+        "andel_formas_beviljade_utan_belopp": q("""SELECT avg((beviljat_belopp_totalt IS NULL)::INT) FROM ansokan
+            WHERE finansiar = 'FORMAS' AND status = 'Beviljad'"""),
+        "andel_amnen_ssif2011": q("SELECT avg(omkodad_fran_2011::INT) FROM amne WHERE ssif_kod_original IS NOT NULL"),
+        "andel_amnen_utan_grupp": q("SELECT avg((ssif_niva3 IS NULL)::INT) FROM amne WHERE ssif_kod_original IS NOT NULL"),
+    }
+    con.close()
+    ut = pd.DataFrame({"nyckel": list(rader), "varde": [round(v, 4) if isinstance(v, float) else v for v in rader.values()]})
+    ut.to_csv(UT / "meta.csv", index=False)
+    print("meta.csv:", dict(zip(ut.nyckel, ut.varde)))
 
 
 if __name__ == "__main__":

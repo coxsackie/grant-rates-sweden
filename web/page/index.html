@@ -1,0 +1,388 @@
+<meta name="dash-one-writer">
+<link rel="stylesheet" href="app.css">
+
+<div class="lx lang-sv" id="lx">
+  <header class="lx-head">
+    <div>
+      <h1><span class="sv">Beviljandegrad i svensk forskningsfinansiering</span><span class="en">Grant rates in Swedish research funding</span></h1>
+      <p class="lx-sub"><span class="sv">Alla ansökningar med beslut hos VR, Forte, Formas och Vinnova <span data-draw="meta" data-k="period" data-source="meta">—</span>, både beviljade och avslagna. Källa: finansiärernas öppna data (GDP).</span><span class="en">All decided applications to VR, Forte, Formas and Vinnova from <span data-draw="meta" data-k="period" data-source="meta">—</span>, granted and rejected. Source: the funders' open data (GDP).</span></p>
+    </div>
+    <div class="lx-seg" role="group" aria-label="Språk / Language">
+      <button type="button" data-param="lang" data-value="sv">Svenska</button>
+      <button type="button" data-param="lang" data-value="en">English</button>
+    </div>
+  </header>
+
+  <nav class="lx-tabs" aria-label="Vyer / Views">
+    <button type="button" data-param="tab" data-value="overview"><span class="sv">Översikt</span><span class="en">Overview</span></button>
+    <button type="button" data-param="tab" data-value="rate"><span class="sv">Beviljandegrad</span><span class="en">Grant rates</span></button>
+    <button type="button" data-param="tab" data-value="money"><span class="sv">Pengarna</span><span class="en">The money</span></button>
+    <button type="button" data-param="tab" data-value="competition"><span class="sv">Konkurrens</span><span class="en">Competition</span></button>
+    <button type="button" data-param="tab" data-value="university"><span class="sv">Lärosäte</span><span class="en">University</span></button>
+    <button type="button" data-param="tab" data-value="about"><span class="sv">Om datan</span><span class="en">About the data</span></button>
+  </nav>
+
+  <section class="lx-filters" aria-label="Filter">
+    <div class="lx-field" data-filter="fin"><span class="lbl"><span class="sv">Finansiär</span><span class="en">Funder</span></span>
+      <div class="lx-seg" role="group">
+        <button type="button" data-param="fin" data-value="*"><span class="sv">Alla</span><span class="en">All</span></button>
+        <button type="button" data-param="fin" data-value="VR">VR</button>
+        <button type="button" data-param="fin" data-value="FORTE">Forte</button>
+        <button type="button" data-param="fin" data-value="FORMAS">Formas</button>
+        <button type="button" data-param="fin" data-value="VINNOVA">Vinnova</button>
+      </div>
+    </div>
+    <label class="lx-field" data-filter="ar"><span class="lbl"><span class="sv">Beslutsår</span><span class="en">Decision year</span></span>
+      <select id="lx-year" data-draw="year" data-source="cube" aria-label="Beslutsår / Decision year"></select></label>
+    <label class="lx-field" data-filter="uni"><span class="lbl"><span class="sv">Lärosäte (sökande)</span><span class="en">University (applicant)</span></span>
+      <select id="lx-uni" data-draw="uni" data-source="cube" aria-label="Lärosäte / University"></select></label>
+    <div class="lx-field" data-filter="kon"><span class="lbl"><span class="sv">Huvudsökandes kön</span><span class="en">Main applicant's sex</span></span>
+      <div class="lx-seg" role="group">
+        <button type="button" data-param="kon" data-value="*"><span class="sv">Alla</span><span class="en">All</span></button>
+        <button type="button" data-param="kon" data-value="K"><span class="sv">Kvinnor</span><span class="en">Women</span></button>
+        <button type="button" data-param="kon" data-value="M"><span class="sv">Män</span><span class="en">Men</span></button>
+      </div>
+    </div>
+    <label class="lx-field" data-filter="omr"><span class="lbl"><span class="sv">Forskningsområde</span><span class="en">Research area</span></span>
+      <select id="lx-omr" data-draw="omr" data-source="labels" aria-label="Forskningsområde / Research area"></select></label>
+    <label class="lx-field" data-filter="grp"><span class="lbl"><span class="sv">Ämnesgrupp</span><span class="en">Subject group</span></span>
+      <select id="lx-grp" data-draw="grp" data-source="labels" aria-label="Ämnesgrupp / Subject group"></select></label>
+    <div class="lx-field" data-filter="met"><span class="lbl"><span class="sv">Räknesätt för ämnen</span><span class="en">Subject counting</span></span>
+      <div class="lx-seg" role="group">
+        <button type="button" data-param="met" data-value="first"><span class="sv">Första ämne</span><span class="en">First subject</span></button>
+        <button type="button" data-param="met" data-value="frac"><span class="sv">Fraktionerad</span><span class="en">Fractional</span></button>
+      </div>
+    </div>
+    <button type="button" class="lx-reset" id="lx-resetall"><span class="sv">Återställ filter</span><span class="en">Reset filters</span></button>
+  </section>
+  <p class="lx-filternote" data-draw="filternote">—</p>
+
+  <div class="lx-selbar" role="status" aria-live="polite">
+    <span class="lx-sellabel"><span class="sv">Graferna visar</span><span class="en">Charts show</span></span>
+    <p class="lx-sel" data-draw="selection" data-source="rates">—</p>
+  </div>
+
+  <!-- 1. Overview -->
+  <section id="overview" data-tab="overview" hidden>
+    <div class="lx-kpis">
+      <div class="lx-kpi"><span class="lbl"><span class="sv">Beslutade ansökningar</span><span class="en">Decided applications</span></span>
+        <span class="big" data-draw="kpi_n" data-source="rates">—</span></div>
+      <div class="lx-kpi"><span class="lbl"><span class="sv">Beviljade</span><span class="en">Granted</span></span>
+        <span class="big" data-draw="kpi_bev" data-source="rates">—</span></div>
+      <div class="lx-kpi"><span class="lbl"><span class="sv">Beviljandegrad</span><span class="en">Grant rate</span></span>
+        <span class="big" data-draw="kpi_rate" data-source="rates">—</span>
+        <span class="note"><span class="sv">95 % KI</span><span class="en">95 % CI</span> <span data-draw="kpi_ci" data-source="rates">—</span></span></div>
+      <div class="lx-kpi"><span class="lbl"><span class="sv">Beviljade medel</span><span class="en">Granted funds</span></span>
+        <span class="big" data-draw="kpi_msek" data-source="rates">—</span>
+        <span class="note"><span class="sv">Formas underskattas, se Om datan</span><span class="en">Formas is underestimated, see About the data</span></span></div>
+    </div>
+    <div class="lx-card" id="card-headlines">
+      <h2><span class="sv">Det viktigaste</span><span class="en">Key findings</span></h2>
+      <p class="note"><span class="sv">Räknat på alla ansökningar, oberoende av filtren. <span data-draw="meta" data-k="full" data-source="meta">—</span> är det senaste hela året.</span><span class="en">Computed on all applications, regardless of the filters. <span data-draw="meta" data-k="full" data-source="meta">—</span> is the latest full year.</span></p>
+      <ul class="lx-hls" data-draw="headlines" data-source="rates funds_time sex_or university_expected"></ul>
+    </div>
+    <div class="lx-card" id="card-sparks">
+      <h2><span class="sv">Beviljandegrad per finansiär och år</span><span class="en">Grant rate per funder and year</span></h2>
+      <p class="note"><span class="sv">Alla ansökningar, oberoende av filtren. 2016 är ofullständigt, <span data-draw="meta" data-k="partial" data-source="meta">—</span></span><span class="en">All applications, regardless of the filters. 2016 is incomplete, <span data-draw="meta" data-k="partial" data-source="meta">—</span></span></p>
+      <div class="lx-sparks" data-draw="sparks" data-source="rates"></div>
+    </div>
+    <div class="lx-card" id="card-volume">
+      <h2><span class="sv">Beslutade ansökningar per år, för filtren ovan</span><span class="en">Decided applications per year, for the filters above</span></h2>
+      <p class="note"><span class="sv">Mörk del: beviljade.</span><span class="en">Dark part: granted.</span></p>
+      <div class="lx-chart" data-draw="ov_volume" data-source="rates"></div>
+    </div>
+  </section>
+
+  <!-- 2. Grant rates -->
+  <section id="rate" data-tab="rate" hidden>
+    <div class="lx-card" id="card-rate">
+      <h2><span class="sv">Var är det lättast och svårast att få bidrag?</span><span class="en">Where is it easiest and hardest to get a grant?</span></h2>
+      <div class="lx-trendbar">
+        <span class="lbl lx-info"><span class="sv">Jämför efter</span><span class="en">Compare by</span></span>
+        <div class="lx-seg" role="group" aria-label="Jämför efter / Compare by">
+          <button type="button" data-param="dim" data-value="finansiar"><span class="sv">Finansiär</span><span class="en">Funder</span></button>
+          <button type="button" data-param="dim" data-value="omrade"><span class="sv">Område</span><span class="en">Area</span></button>
+          <button type="button" data-param="dim" data-value="grupp"><span class="sv">Ämnesgrupp</span><span class="en">Subject group</span></button>
+          <button type="button" data-param="dim" data-value="larosate"><span class="sv">Lärosäte</span><span class="en">University</span></button>
+          <button type="button" data-param="dim" data-value="kon"><span class="sv">Kön</span><span class="en">Sex</span></button>
+          <button type="button" data-param="dim" data-value="bidragstyp"><span class="sv">Bidragstyp</span><span class="en">Grant type</span></button>
+          <button type="button" data-param="dim" data-value="bredd"><span class="sv">Ämnesbredd</span><span class="en">Subject breadth</span></button>
+        </div>
+      </div>
+      <div class="lx-trendbar">
+        <span class="lbl lx-info"><span class="sv">Visa som</span><span class="en">Show as</span></span>
+        <div class="lx-seg" role="group" aria-label="Visa som / Show as">
+          <button type="button" data-param="view" data-value="rank"><span class="sv">Rangordning, alla år</span><span class="en">Ranking, all years</span></button>
+          <button type="button" data-param="view" data-value="time"><span class="sv">Utveckling över tid</span><span class="en">Change over time</span></button>
+        </div>
+      </div>
+      <p class="lx-lead" data-draw="rate_headline" data-source="rates grant_types interdisciplinarity">—</p>
+      <div class="lx-trendbar" id="lx-timectl">
+        <select id="lx-tadd" data-draw="trend_add" data-source="rates grant_types interdisciplinarity" aria-label="Lägg till / Add"></select>
+        <button type="button" class="lx-reset" data-param="tvals" data-value="default"><span class="sv">Visa standardval</span><span class="en">Show default set</span></button>
+      </div>
+      <div class="lx-pins" id="lx-pinrow" data-draw="pins" data-source="labels"></div>
+      <div class="lx-chart tall" data-draw="rate_chart" data-source="rates grant_types interdisciplinarity labels"></div>
+      <details class="lx-info">
+        <summary><span class="sv">Hur läser jag diagrammet?</span><span class="en">How do I read the chart?</span></summary>
+        <p><span class="sv">Beviljandegrad är andelen beviljade av alla beslutade ansökningar. Strecket runt varje punkt är ett 95-procentigt konfidensintervall: ju färre ansökningar, desto bredare streck och desto osäkrare siffra. Två grupper vars streck överlappar mycket skiljer sig troligen inte på riktigt. n är antalet beslutade ansökningar. Grupper med färre än 20 beslut visas inte. I rangordningen är den streckade linjen hela urvalet. Klicka på en rad för att följa den över tid.</span><span class="en">The grant rate is the share granted of all decided applications. The line around each dot is a 95 % confidence interval: the fewer applications, the wider the line and the less certain the figure. Two groups whose lines overlap a lot probably do not really differ. n is the number of decided applications. Groups with fewer than 20 decisions are not shown. In the ranking, the dashed line is the whole selection. Click a row to follow it over time.</span></p>
+        <p><span class="sv">Bidragstyp skiljer öppna utlysningar från riktade satsningar och karriärbidrag. Ämnesbredd visar om ansökan angett ämnen från en eller flera ämnesgrupper eller forskningsområden. För dem gäller färre filter, se raden under filtren.</span><span class="en">Grant type separates open calls from targeted calls and career grants. Subject breadth shows whether the application stated subjects from one or several subject groups or research areas. Fewer filters apply to these, see the line below the filters.</span></p>
+      </details>
+    </div>
+    <div id="lx-sexbox">
+      <div class="lx-card" id="card-sexwhy">
+        <h2><span class="sv">Varför skiljer sig siffrorna för kvinnor och män?</span><span class="en">Why do the figures for women and men differ?</span></h2>
+        <p class="lx-lead"><span class="sv">En skillnad i beviljandegrad kan bero på två saker: att kvinnor och män bedöms olika, eller att de söker i olika utlysningar med olika hård konkurrens. För att skilja dem åt jämförs kvinnor och män också inom samma utlysning, samma år och samma bidragsform. Hos VR beviljas kvinnor något mer sällan totalt, men inom samma utlysning försvinner skillnaden: kvinnor söker oftare där konkurrensen är hårdare.</span><span class="en">A difference in grant rate can have two causes: women and men being assessed differently, or applying to different calls with different competition. To tell them apart, women and men are also compared within the same call, year and grant form. At VR women are granted slightly less often overall, but within the same call the difference disappears: women apply more often where competition is stiffer.</span></p>
+        <p class="note"><span class="sv">Oddskvot över 1 betyder att kvinnor beviljas oftare. Okorrigerad; inom samma utlysning, år och bidragsform (Mantel–Haenszel); justerad för år, område och bidragstyp (logistisk regression). Alla år och lärosäten.</span><span class="en">An odds ratio above 1 means women are granted more often. Crude; within the same call, year and grant form (Mantel–Haenszel); adjusted for year, area and grant type (logistic regression). All years and universities.</span></p>
+        <div class="lx-chart" data-draw="sex_or" data-source="sex_or"></div>
+        <div class="lx-legend">
+          <span><i style="background: var(--cds-chart-muted)"></i><span class="sv">Okorrigerad</span><span class="en">Crude</span></span>
+          <span><i style="background: var(--color-fg)"></i><span class="sv">Inom utlysning, år och bidragsform</span><span class="en">Within call, year and grant form</span></span>
+          <span><i style="background: var(--cds-chart-reference)"></i><span class="sv">Justerad</span><span class="en">Adjusted</span></span>
+        </div>
+      </div>
+      <div class="lx-grid">
+        <div class="lx-card" id="card-sexarea">
+          <h2><span class="sv">Per forskningsområde, inom utlysning</span><span class="en">Per research area, within call</span></h2>
+          <p class="note"><span class="sv">Mantel–Haenszels oddskvot per finansiär och område. Håll muspekaren över en punkt för den justerade modellen. Många jämförelser: tolka enskilda intervall försiktigt.</span><span class="en">Mantel–Haenszel odds ratio per funder and area. Hover a dot for the adjusted model. Many comparisons: read single intervals with care.</span></p>
+          <div class="lx-chart" data-draw="sex_area" data-source="sex_or labels"></div>
+        </div>
+        <div class="lx-card" id="card-sexyear">
+          <h2><span class="sv">Skillnad per år, kvinnor minus män</span><span class="en">Difference per year, women minus men</span></h2>
+          <p class="note"><span class="sv">Procentenheter med 95 % konfidensintervall, för filtren ovan (könsfiltret ignoreras). Över noll: kvinnor beviljas oftare.</span><span class="en">Percentage points with 95 % confidence interval, for the filters above (the sex filter is ignored). Above zero: women are granted more often.</span></p>
+          <div class="lx-chart" data-draw="sex_year" data-source="rates"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Money -->
+  <section id="money" data-tab="money" hidden>
+    <div class="lx-trendbar">
+      <div class="lx-seg" role="group" aria-label="Priser / Prices">
+        <button type="button" data-param="pris" data-value="fast"><span class="sv">Fast pris (2025, KPI)</span><span class="en">Fixed 2025 prices (CPI)</span></button>
+        <button type="button" data-param="pris" data-value="lopande"><span class="sv">Löpande priser</span><span class="en">Current prices</span></button>
+      </div>
+    </div>
+    <div class="lx-card" id="card-index">
+      <h2><span class="sv">Har pengarna hängt med inflationen?</span><span class="en">Have the funds kept up with inflation?</span></h2>
+      <p class="lx-lead" data-draw="index_headline" data-source="funds_time">—</p>
+      <p class="note"><span class="sv">Beviljade medel i löpande priser och konsumentprisindex, som glidande treårsmedel (2019 = medel 2017–2019) med index 100 för 2017–2019. Treårsmedel jämnar ut år med stora utlysningar som bara görs vissa år. När linjen för medlen ligger under KPI-linjen räcker pengarna till mindre än 2017–2019.</span><span class="en">Funds granted in current prices and the consumer price index, as three-year moving averages (2019 = mean of 2017–2019), indexed to 100 for 2017–2019. Three-year averages smooth out years with big calls that only run some years. When the funds line is below the CPI line, the money buys less than in 2017–2019.</span></p>
+      <div class="lx-chart" data-draw="f_index" data-source="funds_time"></div>
+    </div>
+    <div class="lx-grid">
+      <div class="lx-card" id="card-committed">
+        <h2><span class="sv">Beviljade medel per beslutsår</span><span class="en">Granted funds per decision year</span></h2>
+        <p class="note"><span class="sv">Miljarder kronor för hela bidragsperioden, räknat det år beslutet fattades. 2016 är ofullständigt, <span data-draw="meta" data-k="partial" data-source="meta">—</span> Formas underskattas från 2019.</span><span class="en">SEK billion for the whole grant period, counted in the year of the decision. 2016 is incomplete, <span data-draw="meta" data-k="partial" data-source="meta">—</span> Formas is underestimated from 2019.</span></p>
+        <div class="lx-chart" data-draw="f_committed" data-source="funds_time"></div>
+      </div>
+      <div class="lx-card" id="card-paid">
+        <h2><span class="sv">Utbetalt per kalenderår</span><span class="en">Paid out per calendar year</span></h2>
+        <p class="note"><span class="sv">Miljarder kronor per år, för bidrag beslutade från 2016. De första åren saknar utbetalningar av äldre bidrag, så ökningen fram till cirka 2019 är delvis skenbar.</span><span class="en">SEK billion per year, for grants decided from 2016. The first years lack payments of older grants, so the rise to about 2019 is partly built in.</span></p>
+        <div class="lx-chart" data-draw="f_paid" data-source="funds_time"></div>
+      </div>
+      <div class="lx-card" id="card-grantsize">
+        <h2><span class="sv">Ett typiskt projektbidrag (median)</span><span class="en">A typical project grant (median)</span></h2>
+        <p class="note"><span class="sv">Miljoner kronor per bidrag i öppna utlysningar. För Vinnova alla bidrag. År med färre än 20 bidrag visas inte.</span><span class="en">SEK million per grant in open calls. For Vinnova all grants. Years with fewer than 20 grants are not shown.</span></p>
+        <div class="lx-chart" data-draw="f_grant" data-source="funds_time"></div>
+      </div>
+      <div class="lx-card" id="card-grantyear">
+        <h2><span class="sv">Per bidragsår, fast pris (median)</span><span class="en">Per year of funding, fixed prices (median)</span></h2>
+        <p class="note"><span class="sv">Miljoner kronor per år som bidraget löper, i 2025 års priser.</span><span class="en">SEK million per year the grant runs, in 2025 prices.</span></p>
+        <div class="lx-chart" data-draw="f_grant_year" data-source="funds_time"></div>
+      </div>
+    </div>
+    <div class="lx-card" id="card-unimix">
+      <h2><span class="sv">Vart går pengarna?</span><span class="en">Where does the money go?</span></h2>
+      <p class="note"><span class="sv">De 20 lärosäten som fått mest, alla beslutsår, i löpande priser. Med alla finansiärer valda: andel från varje finansiär. Med en finansiär vald: belopp. Celler med färre än 5 bidrag ingår inte.</span><span class="en">The 20 universities that received most, all decision years, in current prices. With all funders: the share from each funder. With one funder: amounts. Cells with fewer than 5 grants are left out.</span></p>
+      <div class="lx-chart tall" data-draw="uni_mix" data-source="funds"></div>
+      <div class="lx-legend" data-draw="uni_mix_legend" data-source="funds"></div>
+    </div>
+  </section>
+
+  <!-- 4. Competition -->
+  <section id="competition" data-tab="competition" hidden>
+    <div class="lx-grid">
+      <div class="lx-card" id="card-perGrant">
+        <h2><span class="sv">Hur många ansökningar går det på ett bidrag?</span><span class="en">How many applications per grant?</span></h2>
+        <p class="lx-lead" data-draw="comp_headline" data-source="rates">—</p>
+        <p class="note"><span class="sv">Beslutade ansökningar per beviljat bidrag och beslutsår. Högre värde betyder hårdare konkurrens.</span><span class="en">Decided applications per granted application and decision year. A higher value means stiffer competition.</span></p>
+        <div class="lx-chart" data-draw="per_grant" data-source="rates"></div>
+      </div>
+      <div class="lx-card" id="card-calls">
+        <h2><span class="sv">Utlysningar: storlek och beviljandegrad</span><span class="en">Calls: size and grant rate</span></h2>
+        <p class="note"><span class="sv">En punkt per utlysning och år med minst 20 beslut. Håll muspekaren över en punkt för utlysningens namn.</span><span class="en">One dot per call and year with at least 20 decisions. Hover a dot for the call's name.</span></p>
+        <div class="lx-chart" data-draw="calls_scatter" data-source="calls"></div>
+      </div>
+    </div>
+    <div class="lx-card" id="card-calltable">
+      <h2><span class="sv">Alla utlysningar</span><span class="en">All calls</span></h2>
+      <p class="note"><span class="sv">Utlysningar med minst 5 beslutade ansökningar. Klicka på en rubrik för att sortera.</span><span class="en">Calls with at least 5 decided applications. Click a heading to sort.</span></p>
+      <input type="search" id="lx-callq" class="lx-search" aria-label="Sök utlysning / Search calls" placeholder="Sök / Search">
+      <div class="lx-tablebox">
+        <table class="lx-table" data-source="calls" data-row-key="finansiar,ar,utlysning">
+          <thead><tr>
+            <th data-field="finansiar"><button type="button" data-sort="finansiar"><span class="sv">Finansiär</span><span class="en">Funder</span></button></th>
+            <th data-field="ar"><button type="button" data-sort="ar"><span class="sv">År</span><span class="en">Year</span></button></th>
+            <th data-field="utlysning"><button type="button" data-sort="utlysning"><span class="sv">Utlysning</span><span class="en">Call</span></button></th>
+            <th data-field="bidragstyp"><button type="button" data-sort="bidragstyp"><span class="sv">Typ</span><span class="en">Type</span></button></th>
+            <th data-field="beslutade" class="num"><button type="button" data-sort="beslutade"><span class="sv">Beslutade</span><span class="en">Decided</span></button></th>
+            <th data-field="beviljade" class="num"><button type="button" data-sort="beviljade"><span class="sv">Beviljade</span><span class="en">Granted</span></button></th>
+            <th data-source="call_rates" data-field="rate" class="num"><button type="button" data-sort="rate"><span class="sv">Beviljandegrad</span><span class="en">Grant rate</span></button></th>
+          </tr></thead>
+          <tbody data-draw="calls_table" data-source="calls call_rates"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. University -->
+  <section id="university" data-tab="university" hidden>
+    <div class="lx-card">
+      <h2><span class="sv">Beviljas lärosätet oftare eller mer sällan än väntat?</span><span class="en">Is the university granted more or less often than expected?</span></h2>
+      <p class="lx-lead"><span class="sv">Lärosäten söker i olika utlysningar, och konkurrensen skiljer sig mycket mellan dem. En rå beviljandegrad säger därför lite. Den förväntade beviljandegraden räknas ut genom att varje ansökan får beviljandegraden för alla som sökte i samma utlysning, samma år och samma bidragsform. Kvoten mellan faktiskt och förväntat antal beviljade visar om lärosätet lyckas bättre (över 1) eller sämre (under 1) än andra med samma ansökningar.</span><span class="en">Universities apply to different calls, and competition differs a lot between them. A raw grant rate therefore says little. The expected grant rate gives each application the grant rate of everyone who applied in the same call, year and grant form. The ratio of actual to expected grants shows whether the university does better (above 1) or worse (below 1) than others with the same applications.</span></p>
+    </div>
+    <div id="lx-uniall">
+      <div class="lx-card" id="card-oerank">
+        <h2><span class="sv">Alla lärosäten: faktiskt jämfört med förväntat</span><span class="en">All universities: actual compared with expected</span></h2>
+        <p class="note"><span class="sv">Lärosäten med minst 100 ansökningar, alla år. Finansiärsfiltret gäller. Strecket är ett 95-procentigt konfidensintervall. Grön: tydligt oftare än väntat. Orange: tydligt mer sällan. Grå: ingen säker skillnad. Klicka på ett lärosäte för att se dess profil.</span><span class="en">Universities with at least 100 applications, all years. The funder filter applies. The line is a 95 % confidence interval. Green: clearly more often than expected. Orange: clearly less often. Grey: no clear difference. Click a university to see its profile.</span></p>
+        <div class="lx-chart tall" data-draw="oe_rank" data-source="university_expected"></div>
+      </div>
+    </div>
+    <div id="lx-uniprofile">
+      <div class="lx-tiles" data-draw="uni_tiles" data-source="university_expected"></div>
+      <div class="lx-grid">
+        <div class="lx-card" id="card-unitrend">
+          <h2><span class="sv">Faktisk och förväntad beviljandegrad per år</span><span class="en">Actual and expected grant rate per year</span></h2>
+          <p class="note"><span class="sv">Alla finansiärer. År med färre än 20 ansökningar visas inte.</span><span class="en">All funders. Years with fewer than 20 applications are not shown.</span></p>
+          <div class="lx-chart" data-draw="uni_trend" data-source="university_expected"></div>
+        </div>
+        <div class="lx-card" id="card-unioefin">
+          <h2><span class="sv">Faktiskt jämfört med förväntat, per finansiär</span><span class="en">Actual compared with expected, per funder</span></h2>
+          <p class="note"><span class="sv">Kvot över 1: lärosätet beviljas oftare än andra i samma utlysningar.</span><span class="en">Ratio above 1: the university is granted more often than others in the same calls.</span></p>
+          <div class="lx-chart" data-draw="uni_oe_fin" data-source="university_expected"></div>
+        </div>
+        <div class="lx-card" id="card-funds">
+          <h2><span class="sv">Beviljade medel per finansiär och år</span><span class="en">Granted funds per funder and year</span></h2>
+          <p class="note"><span class="sv">Miljoner kronor till lärosätet som mottagare, efter ansökans beslutsår. Celler med färre än 5 bidrag visas inte och ingår inte i summorna.</span><span class="en">SEK millions to the university as receiving organisation, by the application's decision year. Cells with fewer than 5 grants are not shown and are left out of the totals.</span></p>
+          <div class="lx-chart" data-draw="uni_funds" data-source="funds"></div>
+          <div class="lx-legend" data-draw="uni_funds_legend" data-source="funds"></div>
+        </div>
+        <div class="lx-card" id="card-uniarea">
+          <h2><span class="sv">Beviljandegrad per område jämfört med alla</span><span class="en">Grant rate per area compared with everyone</span></h2>
+          <p class="note"><span class="sv">Färgad punkt: lärosätet. Grå ring: alla sökande. Finansiärsfiltret gäller. Detta är rå beviljandegrad, inte justerad för utlysning.</span><span class="en">Coloured dot: the university. Grey ring: all applicants. The funder filter applies. This is the raw grant rate, not adjusted for calls.</span></p>
+          <div class="lx-chart" data-draw="uni_area" data-source="rates labels"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. About the data -->
+  <section id="about" data-tab="about" hidden>
+    <div class="lx-card lx-method">
+      <h2><span class="sv">Metod i korthet</span><span class="en">Method in brief</span></h2>
+      <h3><span class="sv">Data</span><span class="en">Data</span></h3>
+      <p><span class="sv">Alla ansökningar med beslut från finansiärernas gemensamma öppna API:er (GDP, Gemensamma dataprojektet), hämtade <span data-draw="meta" data-k="hamtad" data-source="meta">—</span>. VR, Forte och Formas har data från 2016 (2016 är ofullständigt), Vinnova från 2010; här visas <span data-draw="meta" data-k="period" data-source="meta">—</span>. Återtagna ansökningar, ansökningar som avslagits av formella skäl och avböjda bidrag finns inte i API:erna, så antalen är något lägre än i finansiärernas egen statistik. Varje år stämmer med API:ets årstotal, och två utlysningar har kontrollerats mot finansiärernas egna siffror.</span><span class="en">All decided applications from the funders' shared open APIs (GDP, Gemensamma dataprojektet), fetched on <span data-draw="meta" data-k="hamtad" data-source="meta">—</span>. VR, Forte and Formas have data from 2016 (2016 is incomplete), Vinnova from 2010; this page shows <span data-draw="meta" data-k="period" data-source="meta">—</span>. Withdrawn applications, applications rejected on formal grounds and declined grants are not in the APIs, so counts are slightly lower than the funders' own statistics. Every year matches the API's year total, and two calls have been checked against the funders' own figures.</span></p>
+      <h3><span class="sv">Beviljandegrad</span><span class="en">Grant rate</span></h3>
+      <p><span class="sv">Beviljade delat med beviljade plus avslagna. Konfidensintervallen (95 %) är Wilson-intervall. Ett brett intervall betyder få ansökningar.</span><span class="en">Granted divided by granted plus rejected. Confidence intervals (95 %) are Wilson intervals. A wide interval means few applications.</span></p>
+      <h3><span class="sv">Forskningsämnen, ämnesgrupper och forskningsområden</span><span class="en">Research subjects, subject groups and research areas</span></h3>
+      <p><span class="sv">Sökanden anger själv ett till tre forskningsämnen enligt SCB:s Standard för svensk indelning av forskningsämnen (SSIF 2025). Ämnesgrupp och forskningsområde är inte en egen indelning, utan början av ämnets kod: de tre första siffrorna är ämnesgruppen och den första siffran är forskningsområdet. Det finns 6 områden, 42 ämnesgrupper och knappt 300 ämnen.</span><span class="en">Applicants state one to three research subjects from Statistics Sweden's Standard for Swedish classification of research subjects (SSIF 2025). Subject group and research area are not a separate classification but the start of the subject's code: the first three digits are the subject group and the first digit is the research area. There are 6 areas, 42 subject groups and just under 300 subjects.</span></p>
+      <div class="lx-tablebox">
+        <table class="lx-table lx-mtable">
+          <thead><tr><th><span class="sv">Nivå</span><span class="en">Level</span></th><th><span class="sv">Siffror</span><span class="en">Digits</span></th><th><span class="sv">Exempel</span><span class="en">Example</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="sv">Forskningsämne</span><span class="en">Research subject</span></td><td>5</td><td><span class="sv">30215 Psykiatri</span><span class="en">30215 Psychiatry</span></td></tr>
+            <tr><td><span class="sv">Ämnesgrupp</span><span class="en">Subject group</span></td><td><span class="sv">de 3 första</span><span class="en">first 3</span></td><td><span class="sv">302 Klinisk medicin</span><span class="en">302 Clinical medicine</span></td></tr>
+            <tr><td><span class="sv">Forskningsområde</span><span class="en">Research area</span></td><td><span class="sv">den första</span><span class="en">first 1</span></td><td><span class="sv">3 Medicin och hälsovetenskap</span><span class="en">3 Medical and health sciences</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><span class="sv">Namnen kommer från SCB. De engelska namnen är projektets egna översättningar, baserade på OECD:s indelning av forskningsområden, som SSIF bygger på.</span><span class="en">The Swedish names come from Statistics Sweden. The English names are the project's own translations, based on the OECD fields of research that SSIF builds on.</span></p>
+      <h3><span class="sv">Äldre ämneskoder (SSIF 2011)</span><span class="en">Older subject codes (SSIF 2011)</span></h3>
+      <p><span class="sv">Omkring <span data-draw="meta" data-k="pct_ssif" data-source="meta">—</span> av ämnena är angivna enligt den äldre standarden från 2011 och har översatts med SCB:s översättningsnyckel. Motsvarar ett gammalt ämne ett nytt används det nya. Har ett gammalt ämne delats upp på flera nya behålls bara ämnesgruppen och området: gruppen sätts när alla nya ämnen ligger i samma grupp, eller när ett av dem ligger kvar i den ursprungliga gruppen. Exempel: 30302 Folkhälsovetenskap, global hälsa, socialmedicin och epidemiologi delades upp i epidemiologi (grupp 301) och folkhälsovetenskap (grupp 303), och räknas till grupp 303. Bara <span data-draw="meta" data-k="pct_utan_grupp" data-source="meta">—</span> av ämnena saknar ämnesgrupp efter översättningen.</span><span class="en">About <span data-draw="meta" data-k="pct_ssif" data-source="meta">—</span> of subjects were stated in the older 2011 standard and have been translated with Statistics Sweden's translation key. Where an old subject matches one new subject, the new one is used. Where an old subject was split into several new ones, only the subject group and area are kept: the group is set when all new subjects lie in one group, or when one of them stays in the original group. Example: 30302 Public health, global health, social medicine and epidemiology was split into epidemiology (group 301) and public health (group 303), and is counted in group 303. Only <span data-draw="meta" data-k="pct_utan_grupp" data-source="meta">—</span> of subjects lack a subject group after translation.</span></p>
+      <h3><span class="sv">Räknesätt för ansökningar med flera ämnen</span><span class="en">Counting applications with several subjects</span></h3>
+      <p><span class="sv">Exempel: en ansökan anger 30215 Psykiatri först och 50101 Psykologi som andra ämne. <b>Första ämne</b>: hela ansökan räknas till ämnesgrupp 302 och område 3. <b>Fraktionerad</b>: ansökan räknas till hälften i grupp 302 och område 3, och till hälften i grupp 501 och område 5. Med tre ämnen blir det en tredjedel var, och två ämnen i samma grupp ger gruppen båda delarna. Beviljandegraden blir de beviljade delarna delat med alla beslutade delar. Båda räknesätten summerar till samma totala antal ansökningar. Det fraktionerade ger mer vikt åt ämnen som ofta anges som andra eller tredje ämne. Ansökningar utan ämne visas som Inget ämne angivet. Valet av räknesätt påverkar bara siffror per område eller ämnesgrupp.</span><span class="en">Example: an application lists 30215 Psychiatry first and 50101 Psychology second. <b>First subject</b>: the whole application counts in subject group 302 and area 3. <b>Fractional</b>: the application counts as one half in group 302 and area 3, and one half in group 501 and area 5. With three subjects each gets one third, and two subjects in the same group give that group both shares. The grant rate is the granted shares divided by all decided shares. Both methods add up to the same total number of applications. The fractional count gives more weight to subjects often listed second or third. Applications without a subject appear as No subject stated. The counting method only changes figures per area or subject group.</span></p>
+      <h3><span class="sv">Ämnesbredd (under Beviljandegrad)</span><span class="en">Breadth of subjects (under Grant rates)</span></h3>
+      <p><span class="sv">Varje ansökan med minst ett ämne placeras i en av fyra klasser, efter hur många olika ämnesgrupper och forskningsområden dess ämnen täcker:</span><span class="en">Every application with at least one subject is placed in one of four classes, by how many different subject groups and research areas its subjects cover:</span></p>
+      <div class="lx-tablebox">
+        <table class="lx-table lx-mtable">
+          <thead><tr><th><span class="sv">Klass</span><span class="en">Class</span></th><th><span class="sv">Regel</span><span class="en">Rule</span></th><th><span class="sv">Exempel</span><span class="en">Example</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="sv">Ett ämne</span><span class="en">One subject</span></td><td><span class="sv">bara ett ämne angivet</span><span class="en">only one subject stated</span></td><td>30215</td></tr>
+            <tr><td><span class="sv">Flera ämnen, samma ämnesgrupp</span><span class="en">Several subjects, same group</span></td><td><span class="sv">alla ämnen har samma tre första siffror</span><span class="en">all subjects share the first three digits</span></td><td>30215 + 30212</td></tr>
+            <tr><td><span class="sv">Flera ämnesgrupper, samma område</span><span class="en">Several groups, same area</span></td><td><span class="sv">olika grupper men samma första siffra</span><span class="en">different groups, same first digit</span></td><td>30215 + 30305</td></tr>
+            <tr><td><span class="sv">Flera forskningsområden</span><span class="en">Several research areas</span></td><td><span class="sv">ämnen med olika första siffra</span><span class="en">subjects with different first digits</span></td><td>30215 + 50101</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><span class="sv">Ämnena är sökandens egen klassning, och hur många ämnen som anges beror också på finansiärens ansökningsformulär. Hos Forte anger nästan alla bara ett ämne, så låg ämnesbredd där säger lite om hur tvärvetenskaplig forskningen är.</span><span class="en">Subjects are the applicant's own classification, and how many are stated also depends on the funder's application form. At Forte nearly everyone states a single subject, so low breadth there says little about how interdisciplinary the research is.</span></p>
+      <h3><span class="sv">Lärosäte och kön</span><span class="en">University and sex</span></h3>
+      <p><span class="sv">Lärosäte är den koordinerande sökande organisationen. Andra sökande, som företag och myndigheter, visas som Övriga organisationer. För <span data-draw="meta" data-k="pct_org" data-source="meta">—</span> av Formas ansökningar från 2019 anger API:et ingen organisation alls; de visas som Uppgift saknas. Kön avser huvudsökande. Inga andra uppgifter om personer ingår.</span><span class="en">University is the coordinating applicant organisation. Other applicants, such as companies and public agencies, appear as Other organisations. For <span data-draw="meta" data-k="pct_org" data-source="meta">—</span> of Formas applications from 2019 the API lists no organisation at all; they appear as No information. Sex refers to the main applicant. No other personal data is included.</span></p>
+      <h3><span class="sv">Beviljade medel</span><span class="en">Granted funds</span></h3>
+      <p><span class="sv">Beslutade belopp för hela bidragsperioden, i löpande priser. För <span data-draw="meta" data-k="pct_belopp" data-source="meta">—</span> av Formas beviljade bidrag (från 2019, främst innovations- och nyttiggörandeprojekt) saknas belopp i API:et, så Formas medel är underskattade.</span><span class="en">Amounts decided for the whole grant period, in current prices. For <span data-draw="meta" data-k="pct_belopp" data-source="meta">—</span> of Formas grants (from 2019, mainly innovation and utilisation projects) the API gives no amount, so Formas funds are underestimated.</span></p>
+      <h3><span class="sv">Bidragstyper och karriärfaser</span><span class="en">Grant types and career stages</span></h3>
+      <p><span class="sv">Bidragsformerna är grupperade efter namn. Projektbidrag i finansiärens årliga öppna utlysning (VR:s stora utlysning, Fortes och Formas årliga öppna utlysningar) skiljs från projektbidrag i riktade utlysningar inom ett visst tema. Karriärbidrag delas in i postdok, tidig fas (till exempel etableringsbidrag), mellanfas (till exempel konsolideringsbidrag) och senior (till exempel rådsprofessor). Vinnova har inga bidragsformer i datan.</span><span class="en">Grant forms are grouped by name. Project grants in the funder's annual open call (VR's large call, Forte's and Formas' annual open calls) are kept apart from project grants in targeted calls on a theme. Career grants are split into postdoc, early stage (such as establishment grants), mid stage (such as consolidation grants) and senior (such as council professorships). Vinnova has no grant forms in the data.</span></p>
+      <h3><span class="sv">Fast pris och konkurrens</span><span class="en">Fixed prices and competition</span></h3>
+      <p><span class="sv">Fast pris räknas med SCB:s konsumentprisindex (KPI) som årsmedel, i 2025 års priser. Forskningens kostnader är mest löner, så urholkningen kan se något annorlunda ut med ett lönekostnadsindex. En utlysning är en utlysningstitel ett visst beslutsår.</span><span class="en">Fixed prices use Statistics Sweden's consumer price index (CPI) as annual averages, in 2025 prices. Research costs are mostly salaries, so the erosion may look somewhat different with a labour cost index. A call is one call title in one decision year.</span></p>
+      <h3><span class="sv">Integritet</span><span class="en">Privacy</span></h3>
+      <p><span class="sv">Sidan bygger på aggregerade tabeller. Celler med färre än 5 ansökningar visas inte, och belopp visas bara när de bygger på minst 5 bidrag. Inga diarienummer, titlar eller namn finns i datan bakom sidan.</span><span class="en">This page is built on aggregated tables. Cells with fewer than 5 applications are not shown, and amounts only when they rest on at least 5 grants. No reference numbers, titles or names are in the data behind the page.</span></p>
+    </div>
+    <div class="lx-card lx-method">
+      <h3><span class="sv">Förväntad beviljandegrad (Lärosäte-fliken)</span><span class="en">Expected grant rate (University tab)</span></h3>
+      <p><span class="sv">Indirekt standardisering. Varje ansökan får beviljandegraden för alla som sökte i samma utlysning, samma beslutsår och samma bidragsform (lärosätets egna ansökningar ingår). Lärosätets förväntade antal beviljade är summan av dessa sannolikheter. Kvoten faktiskt/förväntat redovisas med ett 95-procentigt intervall enligt Byars approximation av Poissonfördelningen. Lärosäte är den koordinerande sökande organisationen. Bara lärosäten och år med minst 20 ansökningar visas.</span><span class="en">Indirect standardisation. Every application gets the grant rate of everyone who applied in the same call, decision year and grant form (the university's own applications included). The university's expected number of grants is the sum of these probabilities. The ratio actual/expected is shown with a 95 % interval from Byar's approximation to the Poisson distribution. University is the coordinating applicant organisation. Only universities and years with at least 20 applications are shown.</span></p>
+    </div>
+    <div class="lx-card lx-method">
+      <h2><span class="sv">Teknisk metod och replikering</span><span class="en">Technical method and replication</span></h2>
+      <p><span class="sv">Allt på sidan går att återskapa med egna, kostnadsfria API-nycklar från gdphub.se och projektets kod (Python 3.9, versioner låsta i requirements.txt). Ett skript, run_all.sh, kör hela kedjan. Koden och den fullständiga tekniska dokumentationen (docs/technical.md, docs/method.md, docs/codebook.md) publiceras i projektets kodförråd. Datan på radnivå publiceras inte. Uppgifterna här hämtades <span data-draw="meta" data-k="hamtad" data-source="meta">—</span>.</span><span class="en">Everything on this page can be recreated with your own free API keys from gdphub.se and the project's code (Python 3.9, versions pinned in requirements.txt). One script, run_all.sh, runs the whole chain. The code and the full technical documentation (docs/technical.md, docs/method.md, docs/codebook.md) are published in the project's repository. Row-level data is not published. The data here was fetched on <span data-draw="meta" data-k="hamtad" data-source="meta">—</span>.</span></p>
+      <h3><span class="sv">Kedjan</span><span class="en">The chain</span></h3>
+      <div class="lx-tablebox">
+        <table class="lx-table lx-mtable">
+          <thead><tr><th><span class="sv">Steg</span><span class="en">Step</span></th><th><span class="sv">Skript</span><span class="en">Script</span></th><th><span class="sv">Gör</span><span class="en">Does</span></th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>00_ssif.py, 00_kpi.py</td><td><span class="sv">Hämtar SCB:s SSIF-nyckel och konsumentprisindex</span><span class="en">Fetches Statistics Sweden's SSIF key and consumer price index</span></td></tr>
+            <tr><td>1</td><td>01_hamta.py, 01b_rakna_status.py</td><td><span class="sv">Hämtar ansökningar och belopp från GDP-API:erna, rensar personuppgifter i minnet, räknar årstotaler</span><span class="en">Fetches applications and amounts from the GDP APIs, removes personal data in memory, counts year totals</span></td></tr>
+            <tr><td>2</td><td>02_bygg_databas.py</td><td><span class="sv">Bygger DuckDB-databasen, kodar om ämnen, klassar bidragstyper</span><span class="en">Builds the DuckDB database, recodes subjects, classifies grant types</span></td></tr>
+            <tr><td>3</td><td>03_kontroller.py</td><td><span class="sv">Kontrollerar antal, rimlighet och integritetsregler</span><span class="en">Checks counts, reasonableness and privacy rules</span></td></tr>
+            <tr><td>4</td><td>04_analys.py, 04b_konsskillnader.py, 04c_belopp_och_typer.py</td><td><span class="sv">Analyser och figurer</span><span class="en">Analyses and figures</span></td></tr>
+            <tr><td>5–6</td><td>05_exportera.py, 06_kodbok.py</td><td><span class="sv">Aggregerade filer för sidan och kodboken nedan</span><span class="en">Aggregated files for this page and the codebook below</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3><span class="sv">Hämtning</span><span class="en">Fetching</span></h3>
+      <p><span class="sv">Endpoint /ansokningar per finansiär och månad, med franBeslutDatum och tillBeslutDatum. tillBeslutDatum är exklusivt i API:et, så varje period slutar på nästa månads första dag och överlapp tas bort via diarienumret. Sidindelning med limit=1000 och offset; totalen i svarshuvudet x-totalrecords. Anropen görs ett i taget med 0,4 sekunders paus och exponentiell väntan vid fel. Beviljade belopp per år och mottagare hämtas från /finansieradeaktiviteter och kopplas på diarienumret. "Ej öppna data" blir saknat värde.</span><span class="en">Endpoint /ansokningar per funder and month, with franBeslutDatum and tillBeslutDatum. tillBeslutDatum is exclusive in the API, so each period ends on the first day of the next month and overlaps are removed on the reference number. Paging with limit=1000 and offset; the total in the response header x-totalrecords. Calls are made one at a time with a 0.4 second pause and exponential backoff on errors. Granted amounts per year and recipient come from /finansieradeaktiviteter, matched on the reference number. "Ej öppna data" becomes a missing value.</span></p>
+      <h3><span class="sv">Härledda variabler</span><span class="en">Derived variables</span></h3>
+      <p><span class="sv">Beslutsår: senaste datum i ansökans beslutslista. Huvudsökandes kön: kön för rollen SökandeAnsvarigPerson eller AnsvarigPerson. Lärosäte: organisationen med rollen SökandeKoordinator eller Koordinator, ett namn per organisationsnummer. Ämnesgrupp och område: kodens tre första respektive första siffra, efter omkodning från SSIF 2011 med SCB:s nyckel. Bidragstyp: bidragsformens namn mot en tabell, och för projektbidrag utlysningens titel mot finansiärens mönster för den öppna utlysningen.</span><span class="en">Decision year: the latest date in the application's decision list. Main applicant's sex: the sex of the role SökandeAnsvarigPerson or AnsvarigPerson. University: the organisation with role SökandeKoordinator or Koordinator, one name per organisation number. Subject group and area: the code's first three and first digit, after recoding from SSIF 2011 with Statistics Sweden's key. Grant type: the grant form's name against a table, and for project grants the call title against the funder's open-call pattern.</span></p>
+      <h3><span class="sv">Statistik</span><span class="en">Statistics</span></h3>
+      <p><span class="sv">Beviljandegrad med Wilson-intervall (95 %). Skillnad mellan kvinnor och män: Newcombes intervall och chi²-test. Oddskvot inom utlysning: Mantel–Haenszel med strata utlysning × beslutsår × bidragsform, Robins–Breslow–Greenlands varians och Cochran–Mantel–Haenszels test. Justerad oddskvot: binomial GLM (logit) med fasta effekter för år, område och bidragstyp. Fraktionerad räkning: vikt 1/antal angivna ämnen. Fast pris: belopp × KPI(2025) / KPI(år), KPI som årsmedel. Celler med färre än 5 ansökningar, och belopp som bygger på färre än 5 bidrag, tas bort innan något publiceras.</span><span class="en">Grant rate with Wilson intervals (95 %). Difference between women and men: Newcombe interval and chi-square test. Within-call odds ratio: Mantel–Haenszel with strata call × decision year × grant form, Robins–Breslow–Greenland variance and Cochran–Mantel–Haenszel test. Adjusted odds ratio: binomial GLM (logit) with fixed effects for year, area and grant type. Fractional count: weight 1/number of stated subjects. Fixed prices: amount × CPI(2025) / CPI(year), CPI as annual mean. Cells with fewer than 5 applications, and amounts resting on fewer than 5 grants, are removed before anything is published.</span></p>
+      <h3><span class="sv">Kodbok för sidans datafiler</span><span class="en">Codebook for this page's data files</span></h3>
+      <p><span class="sv">Varje variabel i filerna bakom sidan. Filerna kan laddas ned under Källor.</span><span class="en">Every variable in the files behind this page. The files can be downloaded under Sources.</span></p>
+      <div class="lx-tablebox">
+        <table class="lx-table" data-source="codebook" data-row-key="fil,kolumn">
+          <thead><tr>
+            <th data-field="fil"><span class="sv">Fil</span><span class="en">File</span></th>
+            <th data-field="kolumn"><span class="sv">Variabel</span><span class="en">Variable</span></th>
+            <th data-field="beskrivning"><span class="sv">Beskrivning</span><span class="en">Description</span></th>
+          </tr></thead>
+          <tbody data-draw="codebook" data-source="codebook"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="s1.js"></script>
+
+<script src="s2.js"></script>
+
+<script src="s3.js"></script>
+
+<script src="s4.js"></script>
+
+<script src="s5.js"></script>
+
+<script src="s6.js"></script>
+
+<script src="s7.js"></script>
+
+<script src="s8.js"></script>
+

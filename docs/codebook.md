@@ -273,6 +273,15 @@ Names of SSIF 2025 research areas and subject groups.
 | `sv` | Swedish name (Statistics Sweden) |
 | `en` | English name (project translation) |
 
+### `results/dashboard/meta.csv`
+
+Facts about the data version used in the dashboard's texts. Keys: hamtad (fetch date), sista_beslut (latest decision date), forsta_ar and sista_ar (first and last decision year), sista_hela_ar (latest full year: the year before the fetch), antal_ansokningar, andel_formas_utan_organisation (share of Formas applications with no organisation), andel_formas_beviljade_utan_belopp (share of Formas grants with no amount), andel_amnen_ssif2011 (share of subjects recoded from SSIF 2011), andel_amnen_utan_grupp (share of subjects without a subject group after recoding).
+
+| Column | Description |
+|---|---|
+| `nyckel` | Name of the fact |
+| `varde` | Value (date, year, count or share 0-1) |
+
 ### `results/dashboard/sex_or.csv`
 
 Odds ratios women vs men per funder ('*' area = overall) and research area.
