@@ -377,6 +377,84 @@ RISE Research Institutes of Sweden,*,2024,370,169,142.18,1.1886,1.0161,1.3819
 RISE Research Institutes of Sweden,*,2025,314,146,121.94,1.1974,1.011,1.4081
 RISE Research Institutes of Sweden,*,2026,356,170,153.63,1.1065,0.9464,1.286
 RISE Research Institutes of Sweden,VINNOVA,*,3880,2037,1815.29,1.1221,1.0739,1.1719
+Region Blekinge,*,*,27,5,5.81,0.86,0.2772,2.007
+Region Dalarna,*,*,51,11,11.11,0.9901,0.4936,1.7716
+Region Dalarna,FORTE,*,22,5,3.15,1.5861,0.5112,3.7015
+Region Gävleborg,*,*,20,2,5.64,0.3544,0.0398,1.2797
+Region Halland,*,*,45,5,9.15,0.5466,0.1761,1.2755
+Region Halland,VINNOVA,*,22,3,6.06,0.4954,0.0996,1.4475
+Region Jämtland Härjedalen,*,*,23,6,6.38,0.9402,0.3433,2.0465
+Region Jönköpings län,*,*,76,14,19.43,0.7205,0.3936,1.209
+Region Jönköpings län,FORTE,*,31,3,4.41,0.6796,0.1366,1.9857
+Region Jönköpings län,VINNOVA,*,20,6,7.3,0.8223,0.3003,1.7898
+Region Jönköpings län,VR,*,25,5,7.72,0.6477,0.2087,1.5115
+Region Kronoberg,*,*,32,3,7.42,0.4042,0.0812,1.1811
+Region Norrbotten,*,*,33,6,8.24,0.728,0.2658,1.5847
+Region Skåne,*,*,378,82,84.86,0.9663,0.7685,1.1994
+Region Skåne,*,2019,24,8,6.9,1.1587,0.4989,2.2832
+Region Skåne,*,2020,29,5,6.67,0.7498,0.2416,1.7497
+Region Skåne,*,2021,33,7,7.32,0.9558,0.3829,1.9693
+Region Skåne,*,2022,32,5,7.55,0.6623,0.2134,1.5455
+Region Skåne,*,2023,43,12,11.38,1.0548,0.5444,1.8427
+Region Skåne,*,2024,46,12,10.26,1.1698,0.6038,2.0436
+Region Skåne,*,2025,67,11,11.79,0.9331,0.4652,1.6697
+Region Skåne,*,2026,59,8,9.71,0.824,0.3548,1.6237
+Region Skåne,FORTE,*,86,12,10.37,1.1574,0.5973,2.0218
+Region Skåne,VINNOVA,*,108,36,32.9,1.0943,0.7663,1.515
+Region Skåne,VR,*,183,34,41.45,0.8202,0.568,1.1463
+Region Stockholm,*,*,628,151,128.23,1.1776,0.9972,1.3811
+Region Stockholm,*,2016,28,6,5.85,1.0251,0.3743,2.2312
+Region Stockholm,*,2017,24,6,6.9,0.8693,0.3174,1.8922
+Region Stockholm,*,2018,23,11,8.6,1.2784,0.6373,2.2876
+Region Stockholm,*,2019,36,10,9.71,1.0296,0.4929,1.8937
+Region Stockholm,*,2020,35,11,6.28,1.7518,0.8733,3.1347
+Region Stockholm,*,2021,71,22,17.57,1.2523,0.7845,1.8961
+Region Stockholm,*,2022,44,9,9.61,0.9361,0.4271,1.777
+Region Stockholm,*,2023,57,14,12.44,1.1252,0.6146,1.8879
+Region Stockholm,*,2024,79,15,13.35,1.124,0.6286,1.854
+Region Stockholm,*,2025,121,22,17.24,1.2757,0.7992,1.9316
+Region Stockholm,*,2026,110,25,20.67,1.2098,0.7827,1.7859
+Region Stockholm,FORTE,*,218,45,29.26,1.5382,1.1219,2.0583
+Region Stockholm,VINNOVA,*,204,70,55.86,1.2532,0.9769,1.5834
+Region Stockholm,VR,*,204,36,42.79,0.8414,0.5892,1.1649
+Region Sörmland,*,*,60,7,11.2,0.6248,0.2503,1.2874
+Region Sörmland,FORTE,*,23,0,3.1,0.0,0.0,1.185
+Region Sörmland,VINNOVA,*,28,6,6.56,0.9149,0.3341,1.9914
+Region Uppsala,*,*,174,41,46.64,0.879,0.6307,1.1925
+Region Uppsala,*,2020,20,5,4.9,1.0207,0.3289,2.3821
+Region Uppsala,*,2024,21,4,5.21,0.7683,0.2067,1.9671
+Region Uppsala,*,2025,27,2,5.46,0.3665,0.0412,1.3232
+Region Uppsala,*,2026,25,5,6.14,0.8145,0.2625,1.9007
+Region Uppsala,FORTE,*,32,4,3.89,1.027,0.2763,2.6293
+Region Uppsala,VINNOVA,*,90,28,28.68,0.9761,0.6485,1.4108
+Region Uppsala,VR,*,52,9,14.06,0.6399,0.292,1.2149
+Region Värmland,*,*,35,13,11.63,1.1181,0.5947,1.912
+Region Värmland,VINNOVA,*,29,13,10.85,1.1982,0.6374,2.0492
+Region Västerbotten,*,*,205,64,53.5,1.1962,0.9212,1.5275
+Region Västerbotten,*,2018,23,10,8.11,1.2326,0.5901,2.267
+Region Västerbotten,*,2019,26,8,5.25,1.525,0.6566,3.0051
+Region Västerbotten,*,2021,24,7,6.32,1.1078,0.4438,2.2827
+Region Västerbotten,*,2025,22,2,4.21,0.4748,0.0533,1.7141
+Region Västerbotten,*,2026,21,4,3.86,1.0349,0.2784,2.6497
+Region Västerbotten,FORTE,*,27,4,3.86,1.0368,0.2789,2.6544
+Region Västerbotten,VINNOVA,*,143,54,42.36,1.2748,0.9576,1.6633
+Region Västerbotten,VR,*,34,6,7.14,0.8404,0.3069,1.8293
+Region Västmanland,*,*,49,10,11.27,0.8871,0.4247,1.6315
+Region Västmanland,FORTE,*,20,3,2.7,1.1121,0.2235,3.2494
+Region Örebro län,*,*,223,31,46.31,0.6694,0.4547,0.9502
+Region Örebro län,*,2019,24,2,4.07,0.4908,0.0551,1.7722
+Region Örebro län,*,2020,21,3,4.38,0.6853,0.1377,2.0022
+Region Örebro län,*,2022,25,6,6.35,0.9452,0.3451,2.0573
+Region Örebro län,*,2023,29,3,6.69,0.4481,0.0901,1.3093
+Region Örebro län,*,2024,26,4,5.72,0.6996,0.1882,1.7911
+Region Örebro län,*,2025,27,3,3.66,0.8191,0.1646,2.3932
+Region Örebro län,*,2026,23,2,3.46,0.5781,0.0649,2.0871
+Region Örebro län,FORTE,*,89,7,12.74,0.5493,0.22,1.1317
+Region Örebro län,VINNOVA,*,42,14,13.27,1.0552,0.5764,1.7705
+Region Örebro län,VR,*,89,8,19.88,0.4024,0.1733,0.793
+Region Östergötland,*,*,112,31,29.48,1.0517,0.7145,1.4929
+Region Östergötland,VINNOVA,*,63,26,18.76,1.3863,0.9053,2.0313
+Region Östergötland,VR,*,27,1,7.65,0.1308,0.0017,0.7277
 Röda Korsets Högskola,*,*,48,9,7.05,1.276,0.5823,2.4225
 Röda Korsets Högskola,FORTE,*,36,8,5.17,1.547,0.6661,3.0484
 Sophiahemmet Högskola,*,*,66,4,10.96,0.3648,0.0981,0.934
@@ -508,6 +586,20 @@ Uppsala universitet,FORMAS,*,1612,221,241.93,0.9135,0.797,1.0422
 Uppsala universitet,FORTE,*,1089,199,183.6,1.0839,0.9385,1.2454
 Uppsala universitet,VINNOVA,*,562,224,208.61,1.0738,0.9378,1.224
 Uppsala universitet,VR,*,9570,1643,1643.17,0.9999,0.9521,1.0494
+Västra Götalandsregionen,*,*,595,115,137.91,0.8338,0.6884,1.0009
+Västra Götalandsregionen,*,2017,31,12,8.52,1.4091,0.7273,2.4616
+Västra Götalandsregionen,*,2018,29,7,6.36,1.1008,0.441,2.2682
+Västra Götalandsregionen,*,2019,28,6,8.36,0.7173,0.2619,1.5614
+Västra Götalandsregionen,*,2020,57,10,13.8,0.7246,0.3469,1.3326
+Västra Götalandsregionen,*,2021,70,10,15.25,0.6557,0.3139,1.2059
+Västra Götalandsregionen,*,2022,37,10,10.93,0.9145,0.4378,1.6819
+Västra Götalandsregionen,*,2023,67,9,15.18,0.5928,0.2705,1.1254
+Västra Götalandsregionen,*,2024,75,11,14.76,0.7452,0.3715,1.3334
+Västra Götalandsregionen,*,2025,92,11,17.55,0.6268,0.3124,1.1215
+Västra Götalandsregionen,*,2026,92,25,22.76,1.0982,0.7105,1.6213
+Västra Götalandsregionen,FORTE,*,165,20,24.06,0.8313,0.5076,1.2839
+Västra Götalandsregionen,VINNOVA,*,219,67,66.02,1.0149,0.7865,1.2888
+Västra Götalandsregionen,VR,*,197,25,45.23,0.5527,0.3576,0.816
 Örebro universitet,*,*,1584,234,273.37,0.856,0.7498,0.973
 Örebro universitet,*,2016,66,18,14.62,1.2311,0.7293,1.9458
 Örebro universitet,*,2017,102,12,18.29,0.6561,0.3386,1.1462

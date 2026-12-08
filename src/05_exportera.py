@@ -27,18 +27,20 @@ DB = PROJEKT.parent / "anslag-privat" / "db" / "anslag.duckdb"
 UT = PROJEKT / "results" / "dashboard"
 CONFIG = PROJEKT / "config"
 MIN_N = 5
-# The applicant organisation shown as 'larosate': a university (one name per organisation number) or
-# a research institute (config/institut.csv, matched by name in 02). Institutes that are companies
+# The applicant organisation shown as 'larosate': a university (one name per organisation number),
+# a region (config/regioner.csv, by organisation number) or a research institute (config/institut.csv,
+# matched by name in 02). Institutes that are companies
 # (RISE, Swerim, IVL) count only at Vinnova: at Formas, Forte and VR the API leaves out the name of
 # 13-30 % of rejected applicant companies but of no granted one, so their grant rates there would be
 # too high. Their other applications stay under '_other'.
 SOK = """
-            SELECT o.ansokan_id, any_value(coalesce(l.namn, i.namn)) AS larosate
+            SELECT o.ansokan_id, any_value(coalesce(l.namn, r.namn, i.namn)) AS larosate
             FROM organisation o
             JOIN ansokan a USING (ansokan_id)
             LEFT JOIN larosate l ON l.organisationsnummer = o.organisationsnummer
+            LEFT JOIN region r ON r.organisationsnummer = o.organisationsnummer
             LEFT JOIN institut i ON i.namn_original = o.namn AND (o.typ <> 'Företag' OR a.finansiar = 'VINNOVA')
-            WHERE o.sokande_org AND coalesce(l.namn, i.namn) IS NOT NULL GROUP BY 1"""
+            WHERE o.sokande_org AND coalesce(l.namn, r.namn, i.namn) IS NOT NULL GROUP BY 1"""
 
 
 def main():
@@ -92,12 +94,13 @@ def main():
           f"{(UT / 'cube.csv').stat().st_size / 1e6:.1f} MB")
 
     fonder = con.execute("""
-        SELECT coalesce(l.namn, i.namn) AS larosate, a.finansiar, a.beslutsar::VARCHAR AS ar,
+        SELECT coalesce(l.namn, r.namn, i.namn) AS larosate, a.finansiar, a.beslutsar::VARCHAR AS ar,
                count(DISTINCT b.ansokan_id) AS bidrag, round(sum(b.belopp) / 1e6, 1) AS msek
         FROM beviljat_belopp b JOIN ansokan a USING (ansokan_id)
         LEFT JOIN larosate l ON l.organisationsnummer = b.organisationsnummer
+        LEFT JOIN region r ON r.organisationsnummer = b.organisationsnummer
         LEFT JOIN institut i ON i.namn_original = b.organisation
-        WHERE coalesce(l.namn, i.namn) IS NOT NULL
+        WHERE coalesce(l.namn, r.namn, i.namn) IS NOT NULL
         GROUP BY 1, 2, 3""").df()
     fonder.loc[fonder.bidrag < MIN_N, "msek"] = None
     fonder.loc[fonder.bidrag < MIN_N, "bidrag"] = None
@@ -266,8 +269,9 @@ def exportera_meta():
         "andel_formas_beviljade_utan_belopp": q("""SELECT avg((beviljat_belopp_totalt IS NULL)::INT) FROM ansokan
             WHERE finansiar = 'FORMAS' AND status = 'Beviljad'"""),
         "andel_amnen_ssif2011": q("SELECT avg(omkodad_fran_2011::INT) FROM amne WHERE ssif_kod_original IS NOT NULL"),
-        # Research institutes among the 'larosate' values, so the dashboard can list them apart
+        # Research institutes and regions among the 'larosate' values, so the dashboard can list them apart
         "institut": q("SELECT string_agg(DISTINCT namn, '|' ORDER BY namn) FROM institut"),
+        "regioner": q("SELECT string_agg(DISTINCT namn, '|' ORDER BY namn) FROM region"),
         "andel_amnen_utan_grupp": q("SELECT avg((ssif_niva3 IS NULL)::INT) FROM amne WHERE ssif_kod_original IS NOT NULL"),
     }
     con.close()

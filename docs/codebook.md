@@ -142,6 +142,15 @@ Vinnova programmes (API: program[].titel).
 | `ansokan_id` | VARCHAR | 100% | Key to ansokan. |
 | `program` | VARCHAR | 100% | Programme title. |
 
+### `region` (21 rows)
+
+Regions (formerly county councils) shown next to the universities, from config/regioner.csv.
+
+| Column | Type | Filled | Description |
+|---|---|---|---|
+| `organisationsnummer` | VARCHAR | 100% | Region organisation number. |
+| `namn` | VARCHAR | 100% | Region name used in the results. |
+
 ## Raw files (local only, `../anslag-privat/raw/*.jsonl`)
 
 One JSON object per application, written by `src/01_hamta.py` after cleaning: `ansokan_id`, `diarienummer`, `finansiar`, `status`, `beslut[]` (`datum`, `typ`, `utfall`), `titel`, `titel_eng`, `sokt_belopp`, `sokt_belopp_valuta`, `sokande_kon`, `forskningsamnen[]` (`kod`, `namn`), `nyckelord[]`, `bidragsform`, `stodform`, `utlysning_titel`, `program[]`, `kategori_finansiar[]`, `organisationer[]` (`roll`, `typ`, `lan`, `landskod`, `namn`, `organisationsnummer`), `beviljat_belopp[]` (`ar`, `belopp`, `organisation`, `organisationsnummer`, `organisation_typ`). File names: `<fetch date>_<FUNDER>_<full|sampleN>_<period>.jsonl`.
@@ -209,7 +218,7 @@ Aggregate cube: every combination of funder × year × university × sex × area
 |---|---|
 | `finansiar` | Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all) |
 | `ar` | Decision year of the application (latest date in beslut[]); '*' = all years |
-| `larosate` | Coordinating applicant university (canonical name) or research institute (config/institut.csv; institutes that are companies only at Vinnova); '_other' = another kind of applicant organisation; '_missing' = the API lists no organisation (mostly Formas from 2019); '*' = all |
+| `larosate` | Coordinating applicant university (canonical name), region (config/regioner.csv) or research institute (config/institut.csv; institutes that are companies only at Vinnova); '_other' = another kind of applicant organisation; '_missing' = the API lists no organisation (mostly Formas from 2019); '*' = all |
 | `kon` | Main applicant's sex: K = woman, M = man, _unknown, '*' = all |
 | `omrade` | SSIF 2025 research area (first digit of the subject code); '_none' = no subject; '*' = all |
 | `grupp` | SSIF 2025 subject group (first three digits); '_none' = no subject; '*' = all |
@@ -222,7 +231,7 @@ Aggregate cube: every combination of funder × year × university × sex × area
 
 ### `results/dashboard/facts.csv`
 
-Facts about the data version used in the dashboard's texts. Keys: hamtad (fetch date), sista_beslut (latest decision date), forsta_ar and sista_ar (first and last decision year), sista_hela_ar (latest full year: the year before the fetch), antal_ansokningar, andel_formas_utan_organisation (share of Formas applications with no organisation), andel_formas_beviljade_utan_belopp (share of Formas grants with no amount), andel_amnen_ssif2011 (share of subjects recoded from SSIF 2011), andel_amnen_utan_grupp (share of subjects without a subject group after recoding), institut (research institutes among the larosate values, separated by |).
+Facts about the data version used in the dashboard's texts. Keys: hamtad (fetch date), sista_beslut (latest decision date), forsta_ar and sista_ar (first and last decision year), sista_hela_ar (latest full year: the year before the fetch), antal_ansokningar, andel_formas_utan_organisation (share of Formas applications with no organisation), andel_formas_beviljade_utan_belopp (share of Formas grants with no amount), andel_amnen_ssif2011 (share of subjects recoded from SSIF 2011), andel_amnen_utan_grupp (share of subjects without a subject group after recoding), institut and regioner (research institutes and regions among the larosate values, separated by |).
 
 | Column | Description |
 |---|---|
@@ -235,7 +244,7 @@ Granted SEK millions per receiving university, funder and decision year (cells w
 
 | Column | Description |
 |---|---|
-| `larosate` | Receiving university or research institute |
+| `larosate` | Receiving university, region or research institute |
 | `finansiar` | Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all) |
 | `ar` | Decision year of the application (latest date in beslut[]); '*' = all years |
 | `bidrag` | Number of grants |
@@ -313,7 +322,7 @@ Actual and expected grants per university (indirect standardisation: each applic
 
 | Column | Description |
 |---|---|
-| `larosate` | Coordinating applicant university or research institute |
+| `larosate` | Coordinating applicant university, region or research institute |
 | `finansiar` | Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all) |
 | `ar` | Decision year of the application (latest date in beslut[]); '*' = all years |
 | `n` | Decided applications |

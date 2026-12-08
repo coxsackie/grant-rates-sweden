@@ -39,6 +39,10 @@
   LX.lastDecision = () => (LX.meta() || {}).sista_beslut;
   // Research institutes among the applicant organisations (facts.csv, from config/institut.csv)
   LX.isInst = (v) => String((LX.meta() || {}).institut || '').split('|').includes(v);
+  // Regions (facts.csv, from config/regioner.csv)
+  LX.isRegion = (v) => String((LX.meta() || {}).regioner || '').split('|').includes(v);
+  // Universities only: not an institute, a region or a special value
+  LX.isUni = (v) => !LX.isInst(v) && !LX.isRegion(v) && !String(v).startsWith('_');
 
   // Which filters apply where. Filters that do not apply are greyed out and ignored.
   LX.ALL_FILTERS = ['fin', 'ar', 'uni', 'kon', 'omr', 'grp', 'met'];

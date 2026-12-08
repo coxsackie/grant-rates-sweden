@@ -52,7 +52,7 @@
     // 5: universities against expected
     const ue = LX.rows('university_expected');
     if (ue) {
-      const u = ue.filter((r) => r.finansiar === '*' && String(r.ar) === '*' && +r.n >= 300 && !LX.isInst(r.larosate));
+      const u = ue.filter((r) => r.finansiar === '*' && String(r.ar) === '*' && +r.n >= 300 && LX.isUni(r.larosate));
       const over = u.filter((r) => +r.kvot_lag > 1).length, under = u.filter((r) => +r.kvot_hog < 1).length;
       add(LX.lang() === 'en'
         ? ['Of ', [String(u.length)], ' universities with at least 300 applications, ', [String(over)], ' are granted clearly more often than expected from the calls they apply to, and ', [String(under)], ' clearly less often.']

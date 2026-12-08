@@ -184,6 +184,9 @@ def main():
         n AS (SELECT namn FROM organisation UNION SELECT organisation FROM beviljat_belopp)
         SELECT DISTINCT n.namn AS namn_original, m.namn
         FROM n JOIN m ON regexp_matches(n.namn, m.monster)""")
+    # Regions (formerly county councils), by organisation number from config/regioner.csv, so that
+    # old names (landsting) and units (e.g. a region's centre for clinical research) count as one.
+    con.execute(f"CREATE TABLE region AS SELECT * FROM read_csv('{CONFIG / 'regioner.csv'}', header = true, all_varchar = true)")
     dubbla = con.execute("SELECT namn_original FROM institut GROUP BY 1 HAVING count(*) > 1").fetchall()
     assert not dubbla, f"organisation names matching several institutes: {dubbla}"
     if LOGG.exists():

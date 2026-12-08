@@ -5,7 +5,7 @@
     const rows = ueRows();
     if (!rows) { el.replaceChildren(); return; }
     const p = LX.p();
-    const items = rows.filter((r) => r.finansiar === p.fin && String(r.ar) === '*' && +r.n >= 100 && !LX.isInst(r.larosate)).map((r) => ({
+    const items = rows.filter((r) => r.finansiar === p.fin && String(r.ar) === '*' && +r.n >= 100 && LX.isUni(r.larosate)).map((r) => ({
       key: r.larosate, label: r.larosate, v: +r.kvot, lo: +r.kvot_lag, hi: +r.kvot_hog, n: +r.n,
       color: +r.kvot_lag > 1 ? dash.colors[2] : +r.kvot_hog < 1 ? dash.colors[1] : 'var(--cds-chart-muted)',
       tip: [`${LX.t('Faktiskt', 'Actual')}: ${LX.int(+r.bev)} ${LX.t('beviljade', 'granted')} (${LX.pct(+r.bev / +r.n)})`,

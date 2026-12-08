@@ -295,3 +295,19 @@ def test_research_institutes_shown_apart(con):
     for namn in ("RISE Research Institutes of Sweden", "Swerim", "IVL Svenska Miljöinstitutet"):
         rader = kub[(kub.larosate == namn) & (kub.ar == "*") & (kub.kon == "*") & (kub.omrade == "*")]
         assert set(rader.finansiar) <= {"*", "VINNOVA"}, namn
+
+
+def test_regions_shown_apart(con):
+    kub = pd.read_csv(DASH / "cube.csv", dtype={"ar": str, "omrade": str, "grupp": str})
+    fakta = pd.read_csv(DASH / "facts.csv").set_index("nyckel").varde
+    regioner = fakta["regioner"].split("|")
+    assert len(regioner) == 21
+    alla = kub[(kub.finansiar == "*") & (kub.ar == "*") & (kub.kon == "*") & (kub.omrade == "*")]
+    # old county-council names are merged into the region by organisation number
+    sthlm = int(alla[alla.larosate == "Region Stockholm"].iloc[0].n)
+    n = con.execute("""SELECT count(DISTINCT o.ansokan_id) FROM organisation o JOIN ansokan a USING (ansokan_id)
+                       WHERE o.sokande_org AND o.organisationsnummer = '232100-0016'
+                       AND a.status IN ('Beviljad', 'Avslagen')""").fetchone()[0]
+    assert sthlm == n
+    larosaten = {r[0] for r in con.execute("SELECT namn FROM larosate").fetchall()}
+    assert not larosaten & set(regioner)

@@ -18,8 +18,9 @@
       return g;
     };
     sel.replaceChildren(new Option(LX.t('Alla sökande', 'All applicants'), '*'),
-      group(LX.t('Lärosäten', 'Universities'), orgs.filter((u) => !LX.isInst(u)).map((u) => [u, u])),
+      group(LX.t('Lärosäten', 'Universities'), orgs.filter(LX.isUni).map((u) => [u, u])),
       group(LX.t('Forskningsinstitut', 'Research institutes'), orgs.filter(LX.isInst).map((u) => [u, u])),
+      group(LX.t('Regioner', 'Regions'), orgs.filter(LX.isRegion).map((u) => [u, u])),
       group(LX.t('Övrigt', 'Other'), ['_other', '_missing'].map((v) => [v, LX.name('larosate', v)])));
     sel.value = LX.p().uni;
     sel.onchange = () => dash.setParams({ uni: sel.value });
