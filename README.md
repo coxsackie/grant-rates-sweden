@@ -66,6 +66,17 @@ The results are checked in three ways:
 
 Every commit in the history is marked with Claude as co-author.
 
+## Licence and how to cite
+
+- **Code and documentation** are under the [MIT License](LICENSE). You may use, change and share them freely, including commercially, as long as the copyright notice is kept.
+- **The aggregated results** in `results/` (tables, figures and the dashboard data) are dedicated to the public domain under [CC0 1.0](results/LICENSE). You may use them for any purpose without asking.
+
+The results are derived from the funders' open data via the GDP APIs. CC0 covers this project's own work, not the funders' source data.
+
+Citation is not required, but it is appreciated:
+
+> Papadopoulos, F. (2026). *Research funding applications in Sweden: grant rates by research area* (version 1.5). https://github.com/coxsackie/grant-rates-sweden
+
 ## Status
 
 Version 1.5: all 142,767 applications with a decision from 2016 to 7 December 2026 (fetched 7 December 2026) checked, with a bilingual dashboard in six tabs (Overview, Grant rates, The money, Competition, University, About the data). See [CHANGELOG.md](CHANGELOG.md).
