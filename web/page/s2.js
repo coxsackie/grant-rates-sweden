@@ -40,7 +40,7 @@
         "Vinnova's subjects are always counted fractionally, as Vinnova does not give the subjects in the applicant's order.") : '';
     const ignor = satta.length ? LX.t(`Gäller inte i den här vyn och ignoreras: ${namn}.`, `Not used in this view and ignored: ${namn}.`)
       + (p.tab === 'rate' && p.view === 'time' ? LX.t(' Över tid visas alla år.', ' Over time shows all years.') : '') : '';
-    el.textContent = [ignor, vinnova].filter(Boolean).join(' ') || ' ';
+    el.textContent = [ignor, vinnova].filter(Boolean).join(' ') || '\u00a0';
   });
 
   // The selection bar: one chip per filter; filters that narrow the data are filled, ignored ones struck through

@@ -11,9 +11,9 @@
   LX.finColor = (f) => dash.colors[LX.FIN.indexOf(f)] || 'var(--color-fg)';
   LX.CUBE_DIMS = ['finansiar', 'omrade', 'grupp', 'larosate', 'kon'];
 
-  // Facts about the data version (meta.csv): fetch date, last year, last full year, shares used in texts
+  // Facts about the data version (facts.csv): fetch date, last year, last full year, shares used in texts
   LX.meta = () => {
-    const r = LX.rows('meta');
+    const r = LX.rows('facts');
     if (!r) return null;
     if (LX._metaSrc !== r) { LX._metaSrc = r; LX._meta = Object.fromEntries(r.map((x) => [x.nyckel, x.varde])); }
     return LX._meta;

@@ -211,6 +211,15 @@ Aggregate cube: every combination of funder × year × university × sex × area
 | `msek` | Granted SEK millions (whole grant period), first-subject weights; blank if fewer than 5 grants |
 | `msekf` | Granted SEK millions, fractional weights; blank if fewer than 5 grants (fractional) |
 
+### `results/dashboard/facts.csv`
+
+Facts about the data version used in the dashboard's texts. Keys: hamtad (fetch date), sista_beslut (latest decision date), forsta_ar and sista_ar (first and last decision year), sista_hela_ar (latest full year: the year before the fetch), antal_ansokningar, andel_formas_utan_organisation (share of Formas applications with no organisation), andel_formas_beviljade_utan_belopp (share of Formas grants with no amount), andel_amnen_ssif2011 (share of subjects recoded from SSIF 2011), andel_amnen_utan_grupp (share of subjects without a subject group after recoding).
+
+| Column | Description |
+|---|---|
+| `nyckel` | Name of the fact |
+| `varde` | Value (date, year, count or share 0-1) |
+
 ### `results/dashboard/funds.csv`
 
 Granted SEK millions per receiving university, funder and decision year (cells with < 5 grants blank).
@@ -273,15 +282,6 @@ Names of SSIF 2025 research areas and subject groups.
 | `niva` | 1 = area, 3 = group |
 | `sv` | Swedish name (Statistics Sweden) |
 | `en` | English name (project translation) |
-
-### `results/dashboard/meta.csv`
-
-Facts about the data version used in the dashboard's texts. Keys: hamtad (fetch date), sista_beslut (latest decision date), forsta_ar and sista_ar (first and last decision year), sista_hela_ar (latest full year: the year before the fetch), antal_ansokningar, andel_formas_utan_organisation (share of Formas applications with no organisation), andel_formas_beviljade_utan_belopp (share of Formas grants with no amount), andel_amnen_ssif2011 (share of subjects recoded from SSIF 2011), andel_amnen_utan_grupp (share of subjects without a subject group after recoding).
-
-| Column | Description |
-|---|---|
-| `nyckel` | Name of the fact |
-| `varde` | Value (date, year, count or share 0-1) |
 
 ### `results/dashboard/sex_or.csv`
 

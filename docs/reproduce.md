@@ -53,7 +53,7 @@ An update is one command, which fetches everything from 2016 again (about 40 min
 ./run_all.sh
 ```
 
-Then look at the output of `src/03b_jamfor_versioner.py`. It compares the new data with the previous fetch, per funder and decision year. The latest year is expected to grow; if an older year changed by more than 1 % or lost applications, find out why before publishing. All dates, years and shares in the dashboard's text come from `results/dashboard/meta.csv`, so the page needs no hand edits. The latest full year is the year before the fetch. Check the local test page (`web/build/test.html`, see below), then publish the files in `results/dashboard/` and `web/page/`. Older raw files are removed automatically; the two latest fetches are kept.
+Then look at the output of `src/03b_jamfor_versioner.py`. It compares the new data with the previous fetch, per funder and decision year. The latest year is expected to grow; if an older year changed by more than 1 % or lost applications, find out why before publishing. All dates, years and shares in the dashboard's text come from `results/dashboard/facts.csv`, so the page needs no hand edits. The latest full year is the year before the fetch. Check the local test page (`web/build/test.html`, see below), then publish the files in `results/dashboard/` and `web/page/`. Older raw files are removed automatically; the two latest fetches are kept.
 
 To view the test page:
 

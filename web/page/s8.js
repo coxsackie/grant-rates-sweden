@@ -14,7 +14,7 @@
     }));
   });
 
-  // Dates, years and shares in the static text, from meta.csv. The language comes from the
+  // Dates, years and shares in the static text, from facts.csv. The language comes from the
   // surrounding .sv or .en span, so both versions are right whichever is shown.
   dash.draw('meta', (el) => {
     const m = LX.meta();

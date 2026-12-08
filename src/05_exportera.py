@@ -260,8 +260,8 @@ def exportera_meta():
     }
     con.close()
     ut = pd.DataFrame({"nyckel": list(rader), "varde": [round(v, 4) if isinstance(v, float) else v for v in rader.values()]})
-    ut.to_csv(UT / "meta.csv", index=False)
-    print("meta.csv:", dict(zip(ut.nyckel, ut.varde)))
+    ut.to_csv(UT / "facts.csv", index=False)
+    print("facts.csv:", dict(zip(ut.nyckel, ut.varde)))
 
 
 if __name__ == "__main__":
