@@ -13,7 +13,10 @@ The main contribution is the **grant rate per research area** (SSIF, the Swedish
 
 ## Dashboard and updates
 
-The results are shown in a bilingual dashboard (Swedish and English): <https://claude.ai/artifact/Jbfztwf5UC1BDVgve3Z2Gp>.
+The results are shown in a bilingual dashboard (Swedish and English), published in two places with the same content:
+
+- GitHub Pages: <https://coxsackie.github.io/grant-rates-sweden-site/>, built by `web/bygg_pages.py` and published by `web/publicera_pages.sh`. This version counts visits anonymously with GoatCounter, which uses no cookies and stores no IP addresses.
+- Claude artifact: <https://claude.ai/artifact/Jbfztwf5UC1BDVgve3Z2Gp>.
 
 The data and the dashboard are updated **twice a year, in January and July**. See [docs/update_routine.md](docs/update_routine.md).
 

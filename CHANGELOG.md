@@ -137,3 +137,8 @@ Dashboard rebuilt in six tabs instead of eleven, so each question is answered in
 - The data and the dashboard are updated twice a year, in January and July. This is stated in the README and on the dashboard's "About the data" tab.
 - New script `update.sh` runs the full update and the tests and saves a log with counts only, outside the repository. It never publishes anything. The steps are described in `docs/update_routine.md`.
 - The README links to the dashboard.
+
+## GitHub Pages – 2026-12-08
+
+- The dashboard is also published on GitHub Pages: <https://coxsackie.github.io/grant-rates-sweden-site/>. The page lives in a separate public repository with only the built page and the aggregated data, so the main repository can stay private.
+- `web/bygg_pages.py` builds the page and `web/publicera_pages.sh` publishes it. This version counts visits anonymously with GoatCounter, which uses no cookies and stores no IP addresses.

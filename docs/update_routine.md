@@ -33,6 +33,7 @@ Both updates fetch everything again from 2016. The funders sometimes change olde
 
 5. **Publish:**
    - Upload the files in `results/dashboard/` to the dashboard and update its data sources.
+   - Publish the GitHub Pages version with `web/publicera_pages.sh`. It rebuilds the page and replaces the site repository `coxsackie/grant-rates-sweden-site`.
    - Update the version and date under Status in `README.md`, and add an entry to `CHANGELOG.md`.
    - Commit and push to GitHub.
 
