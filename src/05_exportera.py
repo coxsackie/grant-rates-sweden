@@ -143,7 +143,7 @@ def exportera_tillagg(res):
         rader += [{"finansiar": r.finansiar, "ar": r.ar, "matt": "median_grant", "n": r.n,
                    "lopande": round(r.median_msek, 3), "fast": round(r.median_msek_real, 3)},
                   {"finansiar": r.finansiar, "ar": r.ar, "matt": "median_grant_year", "n": r.n,
-                   "lopande": None, "fast": round(r.median_per_ar_real, 3)}]
+                   "lopande": round(r.median_per_ar, 3), "fast": round(r.median_per_ar_real, 3)}]
     # The consumer price index itself, for comparing funds with prices (full years only)
     kpi = pd.read_csv(CONFIG / "kpi.csv").query("manader == 12 and ar >= 2016")
     rader += [{"finansiar": "*", "ar": r.ar, "matt": "kpi", "n": None, "lopande": r.kpi, "fast": None}

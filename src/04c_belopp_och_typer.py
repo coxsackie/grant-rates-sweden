@@ -88,10 +88,12 @@ def belopp(con):
                (SELECT count(DISTINCT b.ar) FROM beviljat_belopp b WHERE b.ansokan_id = a.ansokan_id) AS ar_langd
         FROM ansokan a WHERE a.status = 'Beviljad' AND a.beviljat_belopp_totalt > 0""").df()
     p["msek_real"] = p.msek * p.ar.map(fakt)
+    p["per_ar"] = p.msek / p.ar_langd.clip(lower=1)
     p["per_ar_real"] = p.msek_real / p.ar_langd.clip(lower=1)
     proj = (p[p.bidragstyp.isin(["projekt_oppen", "vinnova"])]
             .groupby(["finansiar", "ar"]).agg(n=("msek", "size"), median_msek=("msek", "median"),
                                               median_msek_real=("msek_real", "median"),
+                                              median_per_ar=("per_ar", "median"),
                                               median_per_ar_real=("per_ar_real", "median"),
                                               median_ar=("ar_langd", "median")).reset_index())
     proj[proj.n >= A.MIN_N].round(3).to_csv(A.RES / "grant_size_open_project_grants.csv", index=False)

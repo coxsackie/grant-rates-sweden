@@ -27,7 +27,7 @@
     LX.lineChart(el, series, { yFmt: (v) => LX.loc[LX.lang()].format(',.1f')(v), band: false, zero: true });
   };
   dash.draw('f_grant', grantLines('median_grant'));
-  dash.draw('f_grant_year', grantLines('median_grant_year', 'fast'));
+  dash.draw('f_grant_year', grantLines('median_grant_year'));
 
   // Funds against prices: three-year moving averages (big calls come every other year), indexed to 2017–2019 = 100
   const indexSeries = () => {

@@ -405,6 +405,7 @@ Typical open-call project grant per funder and decision year (Vinnova: all grant
 | `n` | Grants with an amount. |
 | `median_msek` | Median grant, SEK m, current prices. |
 | `median_msek_real` | Median, 2025 prices. |
+| `median_per_ar` | Median of amount / number of payment years, current prices. |
 | `median_per_ar_real` | Median of amount / number of payment years, 2025 prices. |
 | `median_ar` | Median number of payment years. |
 

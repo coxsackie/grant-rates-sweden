@@ -142,3 +142,9 @@ Dashboard rebuilt in six tabs instead of eleven, so each question is answered in
 
 - The dashboard is also published on GitHub Pages: <https://coxsackie.github.io/grant-rates-sweden-site/>. The page lives in a separate public repository with only the built page and the aggregated data, so the main repository can stay private.
 - `web/bygg_pages.py` builds the page and `web/publicera_pages.sh` publishes it. This version counts visits anonymously with GoatCounter, which uses no cookies and stores no IP addresses.
+
+## Review fixes – 2026-12-08
+
+- **Text on women and men:** the overview no longer says that women at VR apply where competition is harder. The data do not show why the figures differ. The text now describes the pattern: at VR women are granted slightly less often overall; within the same call the difference disappears on average but goes in different directions between research areas (less often in medical and health sciences and in social sciences, more often in natural sciences and engineering). It also says that a difference within a call can come from the assessment or from things the data do not measure.
+- **Fixed and current prices:** the buttons were placed above a chart that always compares current prices with the consumer price index, so it looked as if they did nothing. They now sit below that chart, with a note on which charts they change. The chart of the median grant per year of funding now also follows the buttons, so `funds_time.csv` has current prices for `median_grant_year`.
+- The rule for Vinnova in the comparison of women and men per research area is now also explained on the dashboard's "About the data" tab.

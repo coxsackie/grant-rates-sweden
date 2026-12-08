@@ -35,9 +35,18 @@
     if (so) {
       const g = (m) => so.find((r) => r.finansiar === 'VR' && r.omrade === '*' && r.metod === m);
       const c = g('crude'), w = g('within_call');
+      // Areas where the within-call odds ratio is clearly below or above 1 (95 % interval not covering 1)
+      const omr = so.filter((r) => r.finansiar === 'VR' && r.omrade !== '*' && r.metod === 'within_call');
+      const namn = (rs) => rs.sort((a, b) => +a.or - +b.or).map((r) => LX.name('omrade', String(r.omrade)).toLowerCase());
+      const lista = (xs) => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + LX.t(' samt ', ' as well as ') + xs[xs.length - 1];  // area names contain 'och'/'and'
+      const lag = namn(omr.filter((r) => +r.hog < 1)), hog = namn(omr.filter((r) => +r.lag > 1));
+      const riktning = lag.length && hog.length
+        ? LX.t(`, men det döljer skillnader åt olika håll: kvinnor beviljas mer sällan inom ${lista(lag)} och oftare inom ${lista(hog)}.`,
+          `, but this hides differences in both directions: women are granted less often in ${lista(lag)} and more often in ${lista(hog)}.`)
+        : '.';
       if (c && w) add(LX.lang() === 'en'
-        ? ['At VR women are granted less often overall (odds ratio ', [LX.dec(+c.or, 2)], '), but not within the same call (', [LX.dec(+w.or, 2)], '): they apply more often where competition is stiffer.']
-        : ['Hos VR beviljas kvinnor mer sällan totalt (oddskvot ', [LX.dec(+c.or, 2)], '), men inte inom samma utlysning (', [LX.dec(+w.or, 2)], '): de söker oftare där konkurrensen är hårdare.'],
+        ? ['At VR women are granted less often overall (odds ratio ', [LX.dec(+c.or, 2)], '). Within the same call the difference disappears on average (', [LX.dec(+w.or, 2)], ')' + riktning]
+        : ['Hos VR beviljas kvinnor mer sällan totalt (oddskvot ', [LX.dec(+c.or, 2)], '). Inom samma utlysning är skillnaden i genomsnitt borta (', [LX.dec(+w.or, 2)], ')' + riktning],
       LX.t('Se kön', 'See sex'), { tab: 'rate', dim: 'kon', view: 'rank' });
     }
     // 5: universities against expected

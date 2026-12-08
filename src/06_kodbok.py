@@ -164,6 +164,7 @@ FILER = {
         "ar": "Calendar year of payment.", "msek_2025": "msek in 2025 prices."}),
     "results/grant_size_open_project_grants.csv": ("Typical open-call project grant per funder and decision year (Vinnova: all grants).", {
         "n": "Grants with an amount.", "median_msek": "Median grant, SEK m, current prices.", "median_msek_real": "Median, 2025 prices.",
+        "median_per_ar": "Median of amount / number of payment years, current prices.",
         "median_per_ar_real": "Median of amount / number of payment years, 2025 prices.", "median_ar": "Median number of payment years."}),
     "results/grant_types.csv": ("Grant rate, size and sex differences per grant type and funder.", {
         "median_msek": "Median granted amount, SEK m.", "andel_kvinnor": "Share of women among main applicants.",
