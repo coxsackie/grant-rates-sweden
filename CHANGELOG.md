@@ -150,3 +150,4 @@ Dashboard rebuilt in six tabs instead of eleven, so each question is answered in
 - The rule for Vinnova in the comparison of women and men per research area is now also explained on the dashboard's "About the data" tab.
 - The sentence on funds in fixed prices under "The money" is removed, since the same figure is in the overview.
 - The explanatory paragraph above the odds ratio chart for women and men is removed. The card is now titled "Women compared with men, per funder".
+- The main repository is public from 2026-12-08, after the whole history was checked again.
