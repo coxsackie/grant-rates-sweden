@@ -913,9 +913,9 @@ Nordiska Afrikainstitutet,VR,2018,,
 Nordiska Afrikainstitutet,VR,2019,,
 Nordiska Afrikainstitutet,VR,2020,,
 Nordiska Afrikainstitutet,VR,2022,,
-RISE Research Institutes of Sweden,FORMAS,2016,7,23.3
-RISE Research Institutes of Sweden,FORMAS,2017,9,17.3
-RISE Research Institutes of Sweden,FORMAS,2018,11,26.7
+RISE Research Institutes of Sweden,FORMAS,2016,8,23.5
+RISE Research Institutes of Sweden,FORMAS,2017,10,20.3
+RISE Research Institutes of Sweden,FORMAS,2018,11,30.9
 RISE Research Institutes of Sweden,FORMAS,2019,13,21.5
 RISE Research Institutes of Sweden,FORMAS,2020,,
 RISE Research Institutes of Sweden,FORMAS,2021,9,37.3
@@ -927,12 +927,12 @@ RISE Research Institutes of Sweden,FORMAS,2026,,
 RISE Research Institutes of Sweden,FORTE,2021,,
 RISE Research Institutes of Sweden,FORTE,2023,,
 RISE Research Institutes of Sweden,FORTE,2024,,
-RISE Research Institutes of Sweden,VINNOVA,2016,301,380.8
-RISE Research Institutes of Sweden,VINNOVA,2017,322,483.2
-RISE Research Institutes of Sweden,VINNOVA,2018,419,500.9
+RISE Research Institutes of Sweden,VINNOVA,2016,303,386.9
+RISE Research Institutes of Sweden,VINNOVA,2017,322,483.3
+RISE Research Institutes of Sweden,VINNOVA,2018,420,501.5
 RISE Research Institutes of Sweden,VINNOVA,2019,323,381.4
 RISE Research Institutes of Sweden,VINNOVA,2020,253,409.0
-RISE Research Institutes of Sweden,VINNOVA,2021,322,475.1
+RISE Research Institutes of Sweden,VINNOVA,2021,323,475.1
 RISE Research Institutes of Sweden,VINNOVA,2022,243,346.8
 RISE Research Institutes of Sweden,VINNOVA,2023,282,521.8
 RISE Research Institutes of Sweden,VINNOVA,2024,251,311.7
@@ -967,6 +967,12 @@ Statens geotekniska institut (SGI),FORMAS,2017,,
 Statens geotekniska institut (SGI),FORMAS,2021,,
 Statens geotekniska institut (SGI),FORMAS,2023,,
 Statens geotekniska institut (SGI),FORMAS,2026,,
+Statens geotekniska institut (SGI),VINNOVA,2016,,
+Statens geotekniska institut (SGI),VINNOVA,2018,,
+Statens geotekniska institut (SGI),VINNOVA,2019,,
+Statens geotekniska institut (SGI),VINNOVA,2020,,
+Statens geotekniska institut (SGI),VINNOVA,2021,,
+Statens geotekniska institut (SGI),VINNOVA,2026,,
 Statens veterinärmedicinska anstalt (SVA),FORMAS,2016,5,11.9
 Statens veterinärmedicinska anstalt (SVA),FORMAS,2017,,
 Statens veterinärmedicinska anstalt (SVA),FORMAS,2018,,
@@ -1113,6 +1119,17 @@ Sveriges meteorologiska och hydrologiska institut (SMHI),FORMAS,2024,,
 Sveriges meteorologiska och hydrologiska institut (SMHI),FORMAS,2025,,
 Sveriges meteorologiska och hydrologiska institut (SMHI),FORMAS,2026,,
 Sveriges meteorologiska och hydrologiska institut (SMHI),FORTE,2019,,
+Sveriges meteorologiska och hydrologiska institut (SMHI),VINNOVA,2016,,
+Sveriges meteorologiska och hydrologiska institut (SMHI),VINNOVA,2017,,
+Sveriges meteorologiska och hydrologiska institut (SMHI),VINNOVA,2018,,
+Sveriges meteorologiska och hydrologiska institut (SMHI),VINNOVA,2019,,
+Sveriges meteorologiska och hydrologiska institut (SMHI),VINNOVA,2020,,
+Sveriges meteorologiska och hydrologiska institut (SMHI),VINNOVA,2021,,
+Sveriges meteorologiska och hydrologiska institut (SMHI),VINNOVA,2022,,
+Sveriges meteorologiska och hydrologiska institut (SMHI),VINNOVA,2023,,
+Sveriges meteorologiska och hydrologiska institut (SMHI),VINNOVA,2024,,
+Sveriges meteorologiska och hydrologiska institut (SMHI),VINNOVA,2025,,
+Sveriges meteorologiska och hydrologiska institut (SMHI),VINNOVA,2026,,
 Sveriges meteorologiska och hydrologiska institut (SMHI),VR,2016,,
 Sveriges meteorologiska och hydrologiska institut (SMHI),VR,2019,,
 Sveriges meteorologiska och hydrologiska institut (SMHI),VR,2020,,

@@ -62,7 +62,7 @@ Granted amount per application, year and receiving organisation, from /finansier
 | `organisationsnummer` | VARCHAR | 56% | Receiving organisation's number (same rule as organisation.organisationsnummer). |
 | `organisation_typ` | VARCHAR | 100% | Receiving organisation's type. |
 
-### `institut` (38 rows)
+### `institut` (60 rows)
 
 Research institutes shown next to the universities: organisation names matched against config/institut.csv.
 
