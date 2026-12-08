@@ -131,3 +131,9 @@ Dashboard rebuilt in six tabs instead of eleven, so each question is answered in
 - The repository is on GitHub as a private repository, `coxsackie/grant-rates-sweden`. Before upload, the whole history was checked: it contains no API keys, reference numbers or row-level data. The author e-mail in all commits was replaced with GitHub's anonymous address. The project's local working notes were removed from the history and are kept out of Git.
 - Licences: the code is under MIT, and the aggregated results in `results/` are under CC0 1.0 (public domain).
 - The README has new sections on authorship and on licence and how to cite.
+
+## Update routine – 2026-12-08
+
+- The data and the dashboard are updated twice a year, in January and July. This is stated in the README and on the dashboard's "About the data" tab.
+- New script `update.sh` runs the full update and the tests and saves a log with counts only, outside the repository. It never publishes anything. The steps are described in `docs/update_routine.md`.
+- The README links to the dashboard.

@@ -11,13 +11,19 @@ A local, reproducible database of **all applications, granted and rejected**, to
 
 The main contribution is the **grant rate per research area** (SSIF, the Swedish standard for classifying research subjects), per funder and over time, which is not published anywhere today. The project also looks at the role of universities and at the gender of the main applicant.
 
+## Dashboard and updates
+
+The results are shown in a bilingual dashboard (Swedish and English): <https://claude.ai/artifact/Jbfztwf5UC1BDVgve3Z2Gp>.
+
+The data and the dashboard are updated **twice a year, in January and July**. See [docs/update_routine.md](docs/update_routine.md).
+
 ## Data source
 
 All data come from the open APIs of GDP (*Gemensamma dataprojektet*, a shared open data standard used by the four funders, version 2.0). Specification: <https://github.com/Gemensamma-data-projektet-GDP/Dokumentation>. You need your own free API keys from <https://gdphub.se>.
 
 **The row-level data are never published.** This repository contains code, documentation and aggregated results. Anyone can recreate the database with their own keys; see [docs/reproduce.md](docs/reproduce.md). The method is described in [docs/method.md](docs/method.md); every technical step needed to replicate the results is in [docs/technical.md](docs/technical.md), and the metadata for every variable in [docs/codebook.md](docs/codebook.md).
 
-To rerun everything: `pip install -r requirements.txt`, put your keys in `../anslag-privat/.env`, then `./run_all.sh`.
+To rerun everything: `pip install -r requirements.txt`, put your keys in `../anslag-privat/.env`, then `./run_all.sh`. For the regular update, which also runs the tests, use `./update.sh`.
 
 ## Companion project
 
