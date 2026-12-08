@@ -33,10 +33,14 @@
     const ok = LX.applies();
     const p = LX.p();
     const satta = LX.ALL_FILTERS.filter((f) => !ok.has(f));
-    if (!satta.length) { el.textContent = ' '; return; }
     const namn = satta.map((f) => LX.FILTER_NAME[f][LX.lang() === 'en' ? 1 : 0].toLowerCase()).join(', ');
-    el.textContent = LX.t(`Gäller inte i den här vyn och ignoreras: ${namn}.`, `Not used in this view and ignored: ${namn}.`)
-      + (p.tab === 'rate' && p.view === 'time' ? LX.t(' Över tid visas alla år.', ' Over time shows all years.') : '');
+    // Vinnova's subject order is random between fetches, so its subjects are always counted fractionally
+    const vinnova = ok.has('met') && p.met === 'first' && (p.fin === '*' || p.fin === 'VINNOVA')
+      ? LX.t('Vinnovas ämnen räknas alltid fraktionerat, eftersom Vinnova inte lämnar ämnena i sökandens ordning.',
+        "Vinnova's subjects are always counted fractionally, as Vinnova does not give the subjects in the applicant's order.") : '';
+    const ignor = satta.length ? LX.t(`Gäller inte i den här vyn och ignoreras: ${namn}.`, `Not used in this view and ignored: ${namn}.`)
+      + (p.tab === 'rate' && p.view === 'time' ? LX.t(' Över tid visas alla år.', ' Over time shows all years.') : '') : '';
+    el.textContent = [ignor, vinnova].filter(Boolean).join(' ') || ' ';
   });
 
   // The selection bar: one chip per filter; filters that narrow the data are filled, ignored ones struck through

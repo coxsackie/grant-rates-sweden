@@ -130,10 +130,16 @@ def main():
                 "karriarfas": bidragstyp(a["finansiar"], a["bidragsform"], a["utlysning_titel"], kat, oppna)[1],
                 "titel": a["titel"], "titel_eng": a["titel_eng"], "kallfil": fil.name,
             })
-            for i, s in enumerate(a["forskningsamnen"], 1):
+            amnen = a["forskningsamnen"]
+            # Vinnova's API returns the subjects in an order that changes from day to day (checked
+            # 2026-12-08), so its order carries no meaning: every Vinnova subject gets weight 1/n in
+            # the "first subject" count, the same as the fractional count. Other funders: 1 for the first.
+            vinnova = a["finansiar"] == "VINNOVA"
+            for i, s in enumerate(amnen, 1):
                 original = (s.get("kod") or "").strip() or None
                 kod, niva3, niva1, omkodad = omkoda(original, ssif_namn, ssif_nyckel)
-                amne.append({"ansokan_id": aid, "ordning": i, "antal_amnen": len(a["forskningsamnen"]),
+                amne.append({"ansokan_id": aid, "ordning": i, "antal_amnen": len(amnen),
+                             "vikt_forsta": 1.0 / len(amnen) if vinnova else float(i == 1),
                              "ssif_kod_original": original, "ssif_namn_original": s.get("namn"),
                              "omkodad_fran_2011": omkodad,
                              "ssif_kod": kod, "ssif_namn": ssif_namn.get(kod),

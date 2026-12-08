@@ -46,11 +46,20 @@ def hamta_data():
     df = con.execute("""
         SELECT a.finansiar, a.beslutsar, a.utlysning_titel AS utlysning,
                (a.sokande_kon = 'Kvinna')::INT AS kvinna, (a.status = 'Beviljad')::INT AS beviljad,
-               coalesce(m.ssif_niva1_namn, 'Missing') AS omrade,
+               coalesce(m.omrade, 'Missing') AS omrade,
                coalesce(a.bidragsform, '-') AS bidragsform,
                CASE WHEN a.finansiar = 'VINNOVA' THEN coalesce(p.program, 'Missing') ELSE a.bidragstyp END AS form
         FROM ansokan a
-        LEFT JOIN amne m ON m.ansokan_id = a.ansokan_id AND m.ordning = 1
+        -- One research area per application. Vinnova's subject order is random (see 02), so a Vinnova
+        -- application gets an area only when all its subjects lie in that area, otherwise 'Several areas'.
+        LEFT JOIN (SELECT m.ansokan_id,
+                          CASE WHEN any_value(a2.finansiar) <> 'VINNOVA'
+                               THEN any_value(m.ssif_niva1_namn) FILTER (m.ordning = 1)
+                               WHEN count(DISTINCT m.ssif_niva1_namn) = 1 AND count(m.ssif_niva1_namn) = count(*)
+                               THEN any_value(m.ssif_niva1_namn)
+                               WHEN count(m.ssif_niva1_namn) = 0 THEN NULL
+                               ELSE 'Several areas' END AS omrade
+                   FROM amne m JOIN ansokan a2 USING (ansokan_id) GROUP BY 1) m ON m.ansokan_id = a.ansokan_id
         LEFT JOIN (SELECT ansokan_id, min(program) AS program FROM program GROUP BY 1) p ON p.ansokan_id = a.ansokan_id
         WHERE a.status IN ('Beviljad', 'Avslagen') AND a.sokande_kon IS NOT NULL""").df()
     con.close()
@@ -105,7 +114,7 @@ def main():
         r["or_justerad"], r["or_just_lag"], r["or_just_hog"], r["p_justerad"] = logit(d, fin)
         rader.append(r)
         for omr, g in d.groupby("omrade"):
-            if omr == "Missing" or min((g.kvinna == 1).sum(), (g.kvinna == 0).sum()) < MIN_BESLUT:
+            if omr in ("Missing", "Several areas") or min((g.kvinna == 1).sum(), (g.kvinna == 0).sum()) < MIN_BESLUT:
                 continue
             o, lo, hi, p, _ = mh(g)
             oj, loj, hij, pj = logit(g, fin, "beviljad ~ kvinna + C(beslutsar) + C(form)")

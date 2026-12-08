@@ -39,6 +39,10 @@ Example: an application lists 30215 Psychiatry first and 50101 Psychology second
 
 The grant rate per group is the granted shares divided by all decided shares. Both methods add up to the same total number of applications. The fractional count gives more weight to subjects often listed second or third. Applications without a subject are reported as "No subject stated".
 
+**Vinnova has no first subject.** Vinnova's API gives an application's subjects in an order that changes from day to day: between the fetches of 2 November and 7 December 2026, 13,005 of 18,402 Vinnova applications with several subjects changed order, against 31 applications at the other three funders together. Fetching the same month three times within minutes gave the same order each time, so the order probably changes when Vinnova rebuilds its open data. The GDP standard does not say that the order means anything. Vinnova's applications are therefore always counted fractionally, also when "first subject" is chosen; for VR, Forte and Formas the first subject is the one listed first. Sorting Vinnova's subjects by code was tried and rejected: the lowest code would always win and move about 2,700 applications to Natural sciences (area 1).
+
+The sex analysis per research area needs one area per application. There, a Vinnova application counts in an area only if all its subjects lie in that area; the others are left out of the per-area results and form their own category, "Several areas", in the adjusted model.
+
 ### Breadth of subjects (interdisciplinarity)
 
 Every application with at least one subject is placed in one class, by how many different subject groups and research areas its subjects cover:

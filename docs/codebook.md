@@ -11,8 +11,9 @@ One row per stated research subject.
 | Column | Type | Filled | Description |
 |---|---|---|---|
 | `ansokan_id` | VARCHAR | 100% | Key to ansokan. |
-| `ordning` | BIGINT | 100% | Order in which the applicant stated the subject (1 = first). |
+| `ordning` | BIGINT | 100% | Order in which the API lists the subject (1 = first). For Vinnova this order changes between fetches and carries no meaning. |
 | `antal_amnen` | BIGINT | 100% | Number of subjects stated on the application (for fractional counting, weight 1/antal_amnen). |
+| `vikt_forsta` | DOUBLE | 100% | Weight in the first-subject count: 1 for the first subject and 0 for the others; for Vinnova 1/antal_amnen for every subject (the same as the fractional count). |
 | `ssif_kod_original` | VARCHAR | 100% | Subject code as given by the API (SSIF 2025 or SSIF 2011). |
 | `ssif_namn_original` | VARCHAR | 100% | Subject name as given by the API. |
 | `omkodad_fran_2011` | BOOLEAN | 100% | True if the code was not an SSIF 2025 code and was translated with SCB's key. |

@@ -64,7 +64,8 @@ DB_TABELLER = {
     }),
     "amne": ("One row per stated research subject.", {
         "ansokan_id": "Key to ansokan.",
-        "ordning": "Order in which the applicant stated the subject (1 = first).",
+        "ordning": "Order in which the API lists the subject (1 = first). For Vinnova this order changes between fetches and carries no meaning.",
+        "vikt_forsta": "Weight in the first-subject count: 1 for the first subject and 0 for the others; for Vinnova 1/antal_amnen for every subject (the same as the fractional count).",
         "antal_amnen": "Number of subjects stated on the application (for fractional counting, weight 1/antal_amnen).",
         "ssif_kod_original": "Subject code as given by the API (SSIF 2025 or SSIF 2011).",
         "ssif_namn_original": "Subject name as given by the API.",

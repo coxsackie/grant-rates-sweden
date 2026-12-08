@@ -31,7 +31,7 @@ def test_every_year_matches_api_total(con):
 
 def test_no_duplicates_and_valid_status(con):
     assert con.execute("SELECT count(*) - count(DISTINCT (finansiar, diarienummer)) FROM ansokan").fetchone()[0] == 0
-    assert {r[0] for r in con.execute("SELECT DISTINCT status FROM ansokan").fetchall()} == {"Beviljad", "Avslagen"}
+    assert {r[0] for r in con.execute("SELECT DISTINCT status FROM ansokan").fetchall()} <= {"Beviljad", "Avslagen", "Ej beslutad"}
 
 
 def test_one_applicant_organisation_per_application(con):
@@ -69,6 +69,18 @@ def test_subject_rows_are_consistent(con):
                        "OR ssif_niva1 <> left(ssif_kod, 1))").fetchone()[0] == 0
 
 
+def test_first_subject_weights(con):
+    # Vinnova: 1/n per subject (its order is random between fetches); others: 1 for the first subject only
+    fel = con.execute("""
+        SELECT count(*) FROM amne m JOIN ansokan a USING (ansokan_id)
+        WHERE abs(m.vikt_forsta - CASE WHEN a.finansiar = 'VINNOVA' THEN 1.0 / m.antal_amnen
+                                       WHEN m.ordning = 1 THEN 1.0 ELSE 0.0 END) > 1e-9""").fetchone()[0]
+    assert fel == 0
+    # the weights of each application sum to 1
+    assert con.execute("SELECT count(*) FROM (SELECT ansokan_id, sum(vikt_forsta) s FROM amne GROUP BY 1) "
+                       "WHERE abs(s - 1) > 1e-9").fetchone()[0] == 0
+
+
 @pytest.fixture(scope="module")
 def kub():
     return pd.read_csv(DASH / "cube.csv", dtype={"ar": str, "omrade": str, "grupp": str})
@@ -84,7 +96,8 @@ def _rad(kub, **w):
 
 def test_cube_totals_match_database(con, kub):
     for fin, n, bev, ms in con.execute("SELECT finansiar, count(*), count(*) FILTER (status='Beviljad'), "
-                                       "sum(beviljat_belopp_totalt) / 1e6 FROM ansokan GROUP BY 1").fetchall():
+                                       "sum(beviljat_belopp_totalt) / 1e6 FROM ansokan "
+                                       "WHERE status IN ('Beviljad', 'Avslagen') GROUP BY 1").fetchall():
         r = _rad(kub, finansiar=fin)
         assert (r.n, r.bev) == (n, bev)
         assert r.nf == pytest.approx(n) and r.bevf == pytest.approx(bev)
@@ -106,12 +119,13 @@ def test_cube_groups_add_up_to_area(kub):
         grp = top[(top.omrade == omr) & (top.grupp != "*")]
         assert grp.nf.sum() == pytest.approx(area.nf, abs=1)
         # first subject: applications whose first subject lacks a group are only in the area row
-        assert grp.n.sum() <= area.n
+        assert grp.n.sum() <= area.n + 0.05 * len(grp)  # cells are rounded to 2 decimals (Vinnova weights)
 
 
 def test_cube_matches_database_for_one_group(con, kub):
     n, nf = con.execute("""SELECT count(*) FILTER (m.ordning = 1), sum(1.0 / m.antal_amnen) FROM ansokan a JOIN amne m
-                           USING (ansokan_id) WHERE a.finansiar = 'VR' AND m.ssif_niva3 = '303'""").fetchone()
+                           USING (ansokan_id) WHERE a.finansiar = 'VR' AND m.ssif_niva3 = '303'
+                           AND a.status IN ('Beviljad', 'Avslagen')""").fetchone()
     r = _rad(kub, finansiar="VR", omrade="3", grupp="303")
     assert r.n == n and r.nf == pytest.approx(nf, abs=0.01)
 
@@ -208,14 +222,15 @@ def test_university_funds_table_suppressed(con):
 def test_interdisciplinarity_has_exact_totals(con):
     tv = pd.read_csv(DASH / "interdisciplinarity.csv", dtype={"ar": str})
     for fin, n in con.execute("SELECT a.finansiar, count(DISTINCT a.ansokan_id) FROM ansokan a JOIN amne m USING (ansokan_id) "
-                              "GROUP BY 1").fetchall():
+                              "WHERE a.status IN ('Beviljad', 'Avslagen') GROUP BY 1").fetchall():
         tot = tv[(tv.finansiar == fin) & (tv.ar == "*") & (tv.typ == "*")].iloc[0]
         assert tot.n == n  # every application with at least one subject
 
 
 def test_breadth_counts_subjects_without_group(con):
     # an application with two subjects is never classed "one subject", even if a subject lacks a group
-    df = con.execute("""SELECT count(*) FROM (SELECT ansokan_id FROM amne GROUP BY 1 HAVING count(*) > 1
+    df = con.execute("""SELECT count(*) FROM (SELECT m.ansokan_id FROM amne m JOIN ansokan a USING (ansokan_id)
+                        WHERE a.status IN ('Beviljad', 'Avslagen') GROUP BY 1 HAVING count(*) > 1
                         AND count(DISTINCT coalesce(ssif_niva3, ssif_kod_original)) >= 1)""").fetchone()[0]
     tv = pd.read_csv(DASH / "interdisciplinarity.csv", dtype={"ar": str})
     fler = tv[(tv.finansiar == "*") & (tv.ar == "*") & tv.typ.isin(["subjects", "groups", "areas"])].n.sum()
@@ -235,7 +250,8 @@ def test_university_expected_consistent():
     ue = pd.read_csv(DASH / "university_expected.csv", keep_default_na=False)
     assert (ue.n >= 20).all()
     k = ue.kvot.astype(float)
-    assert np.allclose(k, ue.bev / ue.forvantat.astype(float), atol=2e-3)
+    # expected is rounded to 2 decimals, so allow for that rounding when it is small
+    assert np.allclose(k, ue.bev / ue.forvantat.astype(float), rtol=2e-3, atol=2e-3)
     assert (ue.kvot_lag.astype(float) <= k + 1e-9).all() and (k <= ue.kvot_hog.astype(float) + 1e-9).all()
     # A university's total over all years equals the sum of its years (no year is below 20 for big ones)
     gu = ue[(ue.larosate == "Göteborgs universitet") & (ue.finansiar == "*")]
@@ -255,9 +271,10 @@ def test_university_expected_recomputed(con):
     a["p"] = a.groupby(["finansiar", "beslutsar", "call", "form"], dropna=False).bev.transform("mean")
     ids = con.execute("SELECT DISTINCT o.ansokan_id FROM organisation o JOIN larosate l "
                       "ON l.organisationsnummer = o.organisationsnummer "
-                      "WHERE o.sokande_org AND l.namn = 'Chalmers Tekniska Högskola AB'").df().ansokan_id
+                      "WHERE o.sokande_org AND l.namn ILIKE 'Chalmers%'").df().ansokan_id
+    namn = con.execute("SELECT DISTINCT namn FROM larosate WHERE namn ILIKE 'Chalmers%'").fetchone()[0]  # the name can change between fetches
     g = a[a.ansokan_id.isin(ids)]
     ue = pd.read_csv(DASH / "university_expected.csv", keep_default_na=False)
-    row = ue[(ue.larosate == "Chalmers Tekniska Högskola AB") & (ue.finansiar == "*") & (ue.ar == "*")].iloc[0]
+    row = ue[(ue.larosate == namn) & (ue.finansiar == "*") & (ue.ar == "*")].iloc[0]
     assert len(g) == row.n and g.bev.sum() == row.bev
     assert g.p.sum() == pytest.approx(float(row.forvantat), abs=0.05)

@@ -133,10 +133,11 @@ def figurer_stickprov(con):
     # Research area (first stated SSIF subject), share of applications and grant rate
     df = con.execute("""
         SELECT a.finansiar, coalesce(m.ssif_niva1_namn, 'Missing') AS omrade,
-               count(*) AS ansokningar,
-               count(*) FILTER (a.status IN ('Beviljad','Avslagen')) AS beslutade,
-               count(*) FILTER (a.status = 'Beviljad') AS beviljade
-        FROM ansokan a LEFT JOIN amne m ON m.ansokan_id = a.ansokan_id AND m.ordning = 1
+               -- weights: 1 for the first subject; Vinnova 1/n per subject (its order is random, see 02)
+               sum(coalesce(m.vikt_forsta, 1)) AS ansokningar,
+               sum(coalesce(m.vikt_forsta, 1)) FILTER (a.status IN ('Beviljad','Avslagen')) AS beslutade,
+               coalesce(sum(coalesce(m.vikt_forsta, 1)) FILTER (a.status = 'Beviljad'), 0) AS beviljade
+        FROM ansokan a LEFT JOIN amne m ON m.ansokan_id = a.ansokan_id AND m.vikt_forsta > 0
         GROUP BY 1, 2""").df()
     df = med_ci(df)
     dolj_sma(df).sort_values(["finansiar", "omrade"]).to_csv(RES / f"{pre}grant_rate_ssif1_first_subject.csv", index=False)
@@ -308,8 +309,8 @@ def figur_amnesgrupper(con):
     """Grant rate per SSIF subject group (3 digits): first stated subject and fractional (1/n per subject)."""
     df = con.execute("""
         SELECT a.finansiar, m.ssif_niva3 AS grupp, any_value(m.ssif_niva3_namn) AS namn,
-               count(*) FILTER (m.ordning = 1) AS beslutade_forsta,
-               count(*) FILTER (m.ordning = 1 AND a.status = 'Beviljad') AS beviljade_forsta,
+               sum(m.vikt_forsta) AS beslutade_forsta,
+               coalesce(sum(m.vikt_forsta) FILTER (a.status = 'Beviljad'), 0) AS beviljade_forsta,
                sum(1.0 / m.antal_amnen) AS beslutade_frak,
                sum(1.0 / m.antal_amnen) FILTER (a.status = 'Beviljad') AS beviljade_frak
         FROM ansokan a JOIN amne m USING (ansokan_id)

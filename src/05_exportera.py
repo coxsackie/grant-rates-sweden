@@ -49,7 +49,7 @@ def main():
                     ELSE '_missing' END AS larosate,
                CASE a.sokande_kon WHEN 'Kvinna' THEN 'K' WHEN 'Man' THEN 'M' ELSE '_unknown' END AS kon,
                coalesce(m.ssif_niva1, '_none') AS omrade, coalesce(m.ssif_niva3, '_none') AS grupp,
-               CASE WHEN m.ordning IS NULL OR m.ordning = 1 THEN 1.0 ELSE 0.0 END AS w1,
+               CASE WHEN m.ordning IS NULL THEN 1.0 ELSE m.vikt_forsta END AS w1,  -- Vinnova: 1/n, see 02
                CASE WHEN m.ordning IS NULL THEN 1.0 ELSE 1.0 / m.antal_amnen END AS wf,
                (a.status = 'Beviljad')::INT AS bev,
                coalesce(a.beviljat_belopp_totalt, 0) / 1e6 AS msek
@@ -73,8 +73,10 @@ def main():
     kub.loc[kub.bevf < MIN_N, "msekf"] = None
     kub.loc[kub.n < MIN_N, ["n", "bev", "msek"]] = None
     kub.loc[kub.nf < MIN_N, ["nf", "bevf", "msekf"]] = None
+    # n and bev are whole numbers except where Vinnova's 1/n first-subject weights enter (see 02);
+    # write whole numbers without a decimal part to keep the file small.
     for c in ("n", "bev"):
-        kub[c] = kub[c].astype("Int64")
+        kub[c] = kub[c].map(lambda v: "" if pd.isna(v) else str(int(v)) if v == int(v) else f"{v:.2f}".rstrip("0"))
     kub.sort_values(["finansiar", "ar", "larosate", "kon", "omrade", "grupp"]).to_csv(UT / "cube.csv", index=False)
     print(f"cube.csv: {len(kub):,} rows ({fore - len(kub):,} cells under {MIN_N} dropped), "
           f"{(UT / 'cube.csv').stat().st_size / 1e6:.1f} MB")
@@ -248,7 +250,7 @@ def exportera_meta():
         "sista_ar": q("SELECT max(beslutsar) FROM ansokan"),
         # The year before the fetch is the latest full year (decisions in the fetch year are still coming in)
         "sista_hela_ar": hamtad.year - 1,
-        "antal_ansokningar": q("SELECT count(*) FROM ansokan"),
+        "antal_ansokningar": q("SELECT count(*) FROM ansokan WHERE status IN ('Beviljad', 'Avslagen')"),  # decided only
         "andel_formas_utan_organisation": q("""SELECT avg((NOT EXISTS (SELECT 1 FROM organisation o
             WHERE o.ansokan_id = a.ansokan_id))::INT) FROM ansokan a WHERE finansiar = 'FORMAS'"""),
         "andel_formas_beviljade_utan_belopp": q("""SELECT avg((beviljat_belopp_totalt IS NULL)::INT) FROM ansokan
