@@ -152,3 +152,9 @@ Dashboard rebuilt in six tabs instead of eleven, so each question is answered in
 - The explanatory paragraph above the odds ratio chart for women and men is removed. The card is now titled "Women compared with men, per funder".
 - The main repository is public from 2026-12-08, after the whole history was checked again.
 - The "About the data" tab links to the public repository.
+
+## Research institutes – 2026-12-08
+
+- Twelve research institutes are now shown next to the universities, at the suggestion of a reader: RISE, Swerim, IVL Svenska Miljöinstitutet, VTI, SMHI, FOI, SVA, SGI, Institutet för rymdfysik, IFAU, Naturhistoriska riksmuseet and Nordiska Afrikainstitutet. They are listed under their own heading in the applicant filter and have the same profile as a university on the University tab. The ranking of all universities, the overview sentence on universities and the chart of the 20 universities that received most still cover universities only.
+- Institutes are matched by organisation name against `config/institut.csv`, since companies have no organisation number in the database. RISE includes its subsidiaries and earlier names (SP, Innventia, SICS and others).
+- RISE, Swerim and IVL are companies and are counted only at Vinnova. At Formas, Forte and VR the API leaves out the name of 13–30 % of rejected applicant companies but of no granted one, so their grant rates there would be too high (IVL would seem to have 36 of 36 Formas applications granted). Their applications to those funders stay under "Other organisations". Granted funds are complete and include all funders.

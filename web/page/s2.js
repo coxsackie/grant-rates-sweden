@@ -10,9 +10,19 @@
     fillSelect(sel, [['*', LX.t(`Alla år (${LX.Y0}–${LX.Y1()})`, `All years (${LX.Y0}–${LX.Y1()})`)], ...yrs.map((y) => [y, y + (y === String(LX.Y0) ? LX.t(' (ofullst.)', ' (incomplete)') : y === part ? ` (${LX.t('t.o.m.', 'to')} ${LX.shortDate(LX.lastDecision())})` : '')])], LX.p().ar, 'ar');
   });
   dash.draw('uni', (sel) => {
-    const unis = LX.values('larosate').filter((u) => !u.startsWith('_'));
-    fillSelect(sel, [['*', LX.t('Alla sökande', 'All applicants')], ...unis.map((u) => [u, u]),
-      ['_other', LX.name('larosate', '_other')], ['_missing', LX.name('larosate', '_missing')]], LX.p().uni, 'uni');
+    const orgs = LX.values('larosate').filter((u) => !u.startsWith('_'));
+    const group = (label, opts) => {
+      const g = document.createElement('optgroup');
+      g.label = label;
+      g.append(...opts.map(([v, text]) => new Option(text, v)));
+      return g;
+    };
+    sel.replaceChildren(new Option(LX.t('Alla sökande', 'All applicants'), '*'),
+      group(LX.t('Lärosäten', 'Universities'), orgs.filter((u) => !LX.isInst(u)).map((u) => [u, u])),
+      group(LX.t('Forskningsinstitut', 'Research institutes'), orgs.filter(LX.isInst).map((u) => [u, u])),
+      group(LX.t('Övrigt', 'Other'), ['_other', '_missing'].map((v) => [v, LX.name('larosate', v)])));
+    sel.value = LX.p().uni;
+    sel.onchange = () => dash.setParams({ uni: sel.value });
   });
   dash.draw('omr', (sel) => {
     const lab = dash.data('labels');

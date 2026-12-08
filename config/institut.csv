@@ -1,0 +1,13 @@
+monster,namn
+"^(RISE( |$)|SP Sveriges Tekniska Forskningsinstitut|Interactive Institute Swedish ICT)",RISE Research Institutes of Sweden
+^SWERIM( |$),Swerim
+^IVL Svenska Miljöinstitutet,IVL Svenska Miljöinstitutet
+"^Statens [Vv]äg- (&|och) [Tt]ransportforskningsinstitut",Statens väg- och transportforskningsinstitut (VTI)
+^Sveriges meteorologiska och hydrologiska institut,Sveriges meteorologiska och hydrologiska institut (SMHI)
+^Totalförsvarets [Ff]orskningsinstitut,Totalförsvarets forskningsinstitut (FOI)
+^Statens [Vv]eterinärmedicinska [Aa]nstalt,Statens veterinärmedicinska anstalt (SVA)
+^Statens geotekniska institut,Statens geotekniska institut (SGI)
+^Institutet för rymdfysik,Institutet för rymdfysik (IRF)
+^Institutet för arbetsmarknads- och utbildningspolitisk utvärdering,Institutet för arbetsmarknads- och utbildningspolitisk utvärdering (IFAU)
+^Naturhistoriska riksmuseet,Naturhistoriska riksmuseet
+^Nordiska Afrikainstitutet,Nordiska Afrikainstitutet

@@ -278,3 +278,20 @@ def test_university_expected_recomputed(con):
     row = ue[(ue.larosate == namn) & (ue.finansiar == "*") & (ue.ar == "*")].iloc[0]
     assert len(g) == row.n and g.bev.sum() == row.bev
     assert g.p.sum() == pytest.approx(float(row.forvantat), abs=0.05)
+
+
+def test_research_institutes_shown_apart(con):
+    kub = pd.read_csv(DASH / "cube.csv", dtype={"ar": str, "omrade": str, "grupp": str})
+    fakta = pd.read_csv(DASH / "facts.csv").set_index("nyckel").varde
+    institut = fakta["institut"].split("|")
+    assert "RISE Research Institutes of Sweden" in institut
+    # every institute has its own row in the cube, and no institute shares a name with a university
+    alla = kub[(kub.finansiar == "*") & (kub.ar == "*") & (kub.kon == "*") & (kub.omrade == "*")]
+    rise = alla[alla.larosate == "RISE Research Institutes of Sweden"].iloc[0]
+    assert rise.n > 3500  # RISE and its subsidiaries as one, Vinnova only (see SOK in 05)
+    larosaten = {r[0] for r in con.execute("SELECT namn FROM larosate").fetchall()}
+    assert not larosaten & set(institut)
+    # institutes that are companies count only at Vinnova
+    for namn in ("RISE Research Institutes of Sweden", "Swerim", "IVL Svenska Miljöinstitutet"):
+        rader = kub[(kub.larosate == namn) & (kub.ar == "*") & (kub.kon == "*") & (kub.omrade == "*")]
+        assert set(rader.finansiar) <= {"*", "VINNOVA"}, namn

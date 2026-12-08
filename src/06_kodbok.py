@@ -99,6 +99,10 @@ DB_TABELLER = {
         "organisationsnummer": "University organisation number.",
         "namn": "Canonical name.",
     }),
+    "institut": ("Research institutes shown next to the universities: organisation names matched against config/institut.csv.", {
+        "namn_original": "Organisation name as given by the API.",
+        "namn": "Institute name used in the results (e.g. all RISE subsidiaries as one).",
+    }),
     "nyckelord": ("Keywords (API: nyckelord[].namn). Not used in v1 analyses.", {
         "ansokan_id": "Key to ansokan.", "nyckelord": "Keyword."}),
     "program": ("Vinnova programmes (API: program[].titel).", {
@@ -185,8 +189,8 @@ FILER = {
 DASH = {
     "results/dashboard/cube.csv": (("Aggregate cube: every combination of funder × year × university × sex × area × group ('*' = all). Cells with < 5 applications removed.",
                                     "Aggregerad kub: varje kombination av finansiär × år × lärosäte × kön × område × grupp ('*' = alla). Celler med < 5 ansökningar borttagna."), {
-        "larosate": ("Coordinating applicant university (canonical name); '_other' = another kind of applicant organisation; '_missing' = the API lists no organisation (mostly Formas from 2019); '*' = all",
-                     "Koordinerande sökande lärosäte; '_other' = annan typ av sökande organisation; '_missing' = API:et anger ingen organisation (främst Formas från 2019); '*' = alla"),
+        "larosate": ("Coordinating applicant university (canonical name) or research institute (config/institut.csv; institutes that are companies only at Vinnova); '_other' = another kind of applicant organisation; '_missing' = the API lists no organisation (mostly Formas from 2019); '*' = all",
+                     "Koordinerande sökande lärosäte eller forskningsinstitut (config/institut.csv; institut som är företag bara hos Vinnova); '_other' = annan typ av sökande organisation; '_missing' = API:et anger ingen organisation (främst Formas från 2019); '*' = alla"),
         "n": ("Decided applications, first-subject count (blank if < 5)", "Beslutade ansökningar, räknat efter första ämne (tom om < 5)"),
         "bev": ("Granted applications, first-subject count", "Beviljade ansökningar, första ämne"),
         "nf": ("Decided applications, fractional count (sum of 1/n)", "Beslutade ansökningar, fraktionerad räkning (summa av 1/n)"),
@@ -195,7 +199,7 @@ DASH = {
         "msekf": ("Granted SEK millions, fractional weights; blank if fewer than 5 grants (fractional)", "Beviljade miljoner kronor, fraktionerade vikter; tom om färre än 5 bidrag")}),
     "results/dashboard/funds.csv": (("Granted SEK millions per receiving university, funder and decision year (cells with < 5 grants blank).",
                                      "Beviljade miljoner kronor per mottagande lärosäte, finansiär och beslutsår (celler med < 5 bidrag tomma)."), {
-        "larosate": ("Receiving university", "Mottagande lärosäte"),
+        "larosate": ("Receiving university or research institute", "Mottagande lärosäte eller forskningsinstitut"),
         "bidrag": ("Number of grants", "Antal bidrag")}),
     "results/dashboard/funds_time.csv": (("Funds over time per funder and year, by measure.", "Medel över tid per finansiär och år, per mått."), {
         "matt": ("Measure: committed (per decision year), paid (per payment year), median_grant, median_grant_year (per year of funding), kpi (consumer price index, 1980 = 100, in lopande)",
@@ -221,13 +225,13 @@ DASH = {
         "n": ("Decided applications", "Beslutade ansökningar")}),
     "results/dashboard/university_expected.csv": (("Actual and expected grants per university (indirect standardisation: each application gets the grant rate of its call, decision year and grant form). Per university x funder and university x year ('*' = all); at least 20 applications.",
                                                    "Faktiskt och förväntat antal beviljade per lärosäte (indirekt standardisering: varje ansökan får beviljandegraden i sin utlysning, sitt beslutsår och sin bidragsform). Per lärosäte × finansiär och lärosäte × år ('*' = alla); minst 20 ansökningar."), {
-        "larosate": ("Coordinating applicant university", "Koordinerande sökande lärosäte"),
+        "larosate": ("Coordinating applicant university or research institute", "Koordinerande sökande lärosäte eller forskningsinstitut"),
         "n": ("Decided applications", "Beslutade ansökningar"), "bev": ("Granted applications (actual)", "Beviljade ansökningar (faktiskt)"),
         "forvantat": ("Expected number of grants", "Förväntat antal beviljade"),
         "kvot": ("Actual / expected; above 1 = granted more often than expected", "Faktiskt / förväntat; över 1 = beviljas oftare än väntat"),
         "kvot_lag": ("Lower 95 % limit (Byar)", "Nedre 95 %-gräns (Byar)"), "kvot_hog": ("Upper 95 % limit (Byar)", "Övre 95 %-gräns (Byar)")}),
-    "results/dashboard/facts.csv": (("Facts about the data version used in the dashboard's texts. Keys: hamtad (fetch date), sista_beslut (latest decision date), forsta_ar and sista_ar (first and last decision year), sista_hela_ar (latest full year: the year before the fetch), antal_ansokningar, andel_formas_utan_organisation (share of Formas applications with no organisation), andel_formas_beviljade_utan_belopp (share of Formas grants with no amount), andel_amnen_ssif2011 (share of subjects recoded from SSIF 2011), andel_amnen_utan_grupp (share of subjects without a subject group after recoding).",
-                                    "Uppgifter om dataversionen som dashboardens texter använder. Nycklar: hamtad (hämtningsdatum), sista_beslut (senaste beslutsdatum), forsta_ar och sista_ar (första och sista beslutsår), sista_hela_ar (senaste hela år: året före hämtningen), antal_ansokningar, andel_formas_utan_organisation (andel av Formas ansökningar utan organisation), andel_formas_beviljade_utan_belopp (andel av Formas beviljade utan belopp), andel_amnen_ssif2011 (andel ämnen omkodade från SSIF 2011), andel_amnen_utan_grupp (andel ämnen utan ämnesgrupp efter omkodning)."), {
+    "results/dashboard/facts.csv": (("Facts about the data version used in the dashboard's texts. Keys: hamtad (fetch date), sista_beslut (latest decision date), forsta_ar and sista_ar (first and last decision year), sista_hela_ar (latest full year: the year before the fetch), antal_ansokningar, andel_formas_utan_organisation (share of Formas applications with no organisation), andel_formas_beviljade_utan_belopp (share of Formas grants with no amount), andel_amnen_ssif2011 (share of subjects recoded from SSIF 2011), andel_amnen_utan_grupp (share of subjects without a subject group after recoding), institut (research institutes among the larosate values, separated by |).",
+                                    "Uppgifter om dataversionen som dashboardens texter använder. Nycklar: hamtad (hämtningsdatum), sista_beslut (senaste beslutsdatum), forsta_ar och sista_ar (första och sista beslutsår), sista_hela_ar (senaste hela år: året före hämtningen), antal_ansokningar, andel_formas_utan_organisation (andel av Formas ansökningar utan organisation), andel_formas_beviljade_utan_belopp (andel av Formas beviljade utan belopp), andel_amnen_ssif2011 (andel ämnen omkodade från SSIF 2011), andel_amnen_utan_grupp (andel ämnen utan ämnesgrupp efter omkodning), institut (forskningsinstitut bland larosate-värdena, åtskilda med |)."), {
         "nyckel": ("Name of the fact", "Uppgiftens namn"), "varde": ("Value (date, year, count or share 0-1)", "Värde (datum, år, antal eller andel 0-1)")}),
     "results/dashboard/labels.csv": (("Names of SSIF 2025 research areas and subject groups.", "Namn på SSIF 2025-områden och ämnesgrupper."), {
         "kod": ("SSIF code (1 or 3 digits)", "SSIF-kod (1 eller 3 siffror)"), "niva": ("1 = area, 3 = group", "1 = område, 3 = grupp"),

@@ -58,7 +58,7 @@
     const rows = LX.rows('funds');
     if (!rows) return null;
     const fins = LX.fins();
-    const m = d3.rollup(rows.filter((r) => fins.includes(r.finansiar)), (v) => d3.sum(v, (r) => LX.num(r.msek) || 0), (r) => r.larosate, (r) => r.finansiar);
+    const m = d3.rollup(rows.filter((r) => fins.includes(r.finansiar) && !LX.isInst(r.larosate)), (v) => d3.sum(v, (r) => LX.num(r.msek) || 0), (r) => r.larosate, (r) => r.finansiar);
     return [...m].map(([u, byF]) => ({ u, byF, tot: d3.sum([...byF.values()]) })).sort((a, b) => b.tot - a.tot).slice(0, 20);
   };
   dash.draw('uni_mix', (el) => {

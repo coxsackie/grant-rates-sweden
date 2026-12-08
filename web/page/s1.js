@@ -37,6 +37,8 @@
     return `${d} ${LX.month(m - 1, true)}`;
   };
   LX.lastDecision = () => (LX.meta() || {}).sista_beslut;
+  // Research institutes among the applicant organisations (facts.csv, from config/institut.csv)
+  LX.isInst = (v) => String((LX.meta() || {}).institut || '').split('|').includes(v);
 
   // Which filters apply where. Filters that do not apply are greyed out and ignored.
   LX.ALL_FILTERS = ['fin', 'ar', 'uni', 'kon', 'omr', 'grp', 'met'];

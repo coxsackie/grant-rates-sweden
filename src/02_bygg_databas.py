@@ -175,6 +175,17 @@ def main():
             SELECT b.organisationsnummer, b.organisation, a.beslutsdatum FROM beviljat_belopp b JOIN ansokan a USING (ansokan_id)
             WHERE b.organisation_typ = 'Universitet och högskolor' AND b.organisationsnummer IS NOT NULL)
         GROUP BY 1""")
+    # Research institutes shown next to the universities (config/institut.csv): a regular expression
+    # per institute on the organisation name, so that e.g. RISE's subsidiaries and older names
+    # (SP, Innventia, SICS) count as one. Institutes are matched by name because companies keep
+    # no organisation number (rule 3).
+    con.execute(f"""CREATE TABLE institut AS
+        WITH m AS (SELECT * FROM read_csv('{CONFIG / "institut.csv"}', header = true, all_varchar = true)),
+        n AS (SELECT namn FROM organisation UNION SELECT organisation FROM beviljat_belopp)
+        SELECT DISTINCT n.namn AS namn_original, m.namn
+        FROM n JOIN m ON regexp_matches(n.namn, m.monster)""")
+    dubbla = con.execute("SELECT namn_original FROM institut GROUP BY 1 HAVING count(*) > 1").fetchall()
+    assert not dubbla, f"organisation names matching several institutes: {dubbla}"
     if LOGG.exists():
         con.execute(f"CREATE TABLE korning AS SELECT row_number() OVER () AS lopnr, * "
                     f"FROM read_csv_auto('{LOGG}', types={{'period': 'VARCHAR'}})")

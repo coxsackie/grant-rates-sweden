@@ -62,6 +62,15 @@ Granted amount per application, year and receiving organisation, from /finansier
 | `organisationsnummer` | VARCHAR | 56% | Receiving organisation's number (same rule as organisation.organisationsnummer). |
 | `organisation_typ` | VARCHAR | 100% | Receiving organisation's type. |
 
+### `institut` (38 rows)
+
+Research institutes shown next to the universities: organisation names matched against config/institut.csv.
+
+| Column | Type | Filled | Description |
+|---|---|---|---|
+| `namn_original` | VARCHAR | 100% | Organisation name as given by the API. |
+| `namn` | VARCHAR | 100% | Institute name used in the results (e.g. all RISE subsidiaries as one). |
+
 ### `kategori_finansiar` (127,625 rows)
 
 The funder's own categorisation (API: kategoriseringFinansiar[].namn).
@@ -200,7 +209,7 @@ Aggregate cube: every combination of funder × year × university × sex × area
 |---|---|
 | `finansiar` | Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all) |
 | `ar` | Decision year of the application (latest date in beslut[]); '*' = all years |
-| `larosate` | Coordinating applicant university (canonical name); '_other' = another kind of applicant organisation; '_missing' = the API lists no organisation (mostly Formas from 2019); '*' = all |
+| `larosate` | Coordinating applicant university (canonical name) or research institute (config/institut.csv; institutes that are companies only at Vinnova); '_other' = another kind of applicant organisation; '_missing' = the API lists no organisation (mostly Formas from 2019); '*' = all |
 | `kon` | Main applicant's sex: K = woman, M = man, _unknown, '*' = all |
 | `omrade` | SSIF 2025 research area (first digit of the subject code); '_none' = no subject; '*' = all |
 | `grupp` | SSIF 2025 subject group (first three digits); '_none' = no subject; '*' = all |
@@ -213,7 +222,7 @@ Aggregate cube: every combination of funder × year × university × sex × area
 
 ### `results/dashboard/facts.csv`
 
-Facts about the data version used in the dashboard's texts. Keys: hamtad (fetch date), sista_beslut (latest decision date), forsta_ar and sista_ar (first and last decision year), sista_hela_ar (latest full year: the year before the fetch), antal_ansokningar, andel_formas_utan_organisation (share of Formas applications with no organisation), andel_formas_beviljade_utan_belopp (share of Formas grants with no amount), andel_amnen_ssif2011 (share of subjects recoded from SSIF 2011), andel_amnen_utan_grupp (share of subjects without a subject group after recoding).
+Facts about the data version used in the dashboard's texts. Keys: hamtad (fetch date), sista_beslut (latest decision date), forsta_ar and sista_ar (first and last decision year), sista_hela_ar (latest full year: the year before the fetch), antal_ansokningar, andel_formas_utan_organisation (share of Formas applications with no organisation), andel_formas_beviljade_utan_belopp (share of Formas grants with no amount), andel_amnen_ssif2011 (share of subjects recoded from SSIF 2011), andel_amnen_utan_grupp (share of subjects without a subject group after recoding), institut (research institutes among the larosate values, separated by |).
 
 | Column | Description |
 |---|---|
@@ -226,7 +235,7 @@ Granted SEK millions per receiving university, funder and decision year (cells w
 
 | Column | Description |
 |---|---|
-| `larosate` | Receiving university |
+| `larosate` | Receiving university or research institute |
 | `finansiar` | Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all) |
 | `ar` | Decision year of the application (latest date in beslut[]); '*' = all years |
 | `bidrag` | Number of grants |
@@ -304,7 +313,7 @@ Actual and expected grants per university (indirect standardisation: each applic
 
 | Column | Description |
 |---|---|
-| `larosate` | Coordinating applicant university |
+| `larosate` | Coordinating applicant university or research institute |
 | `finansiar` | Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all) |
 | `ar` | Decision year of the application (latest date in beslut[]); '*' = all years |
 | `n` | Decided applications |
