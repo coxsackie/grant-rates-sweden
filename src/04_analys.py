@@ -6,7 +6,7 @@ Two sources:
 
 Grant rate = granted / (granted + rejected). "Ej beslutad" is excluded.
 95 % confidence intervals use the Wilson method. Cells with fewer than 5
-applications are suppressed in the published tables (rule 5 in CLAUDE.md).
+applications are suppressed in the published tables (README.md, "Privacy rules").
 
 Output: results/*.csv and results/figures/*.png
 """

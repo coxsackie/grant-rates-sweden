@@ -96,7 +96,7 @@ Review: 66 automated tests (`tests/`, run with `.venv/bin/python -m pytest`) and
 - The competition classes are left-closed (a call at exactly 10 % is "10–20 %").
 - Fetching no longer retries hopeless 401/403/404 responses.
 - `02_bygg_databas.py` builds from full fetches by default.
-- Small fixes to rounding in `grant_rate_ssif3.csv`, a stale docstring and the data model in CLAUDE.md.
+- Small fixes to rounding in `grant_rate_ssif3.csv`, a stale docstring and the data model in the local working notes.
 
 ## 1.3 – 2026-12-07
 

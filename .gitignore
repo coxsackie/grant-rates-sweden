@@ -15,3 +15,7 @@ __pycache__/
 # Pilot data with row-level grants
 referens/*.xlsx
 web/build/
+# Local working notes, kept out of GitHub (decided 2026-12-08)
+CLAUDE.md
+START_PROMPT.md
+docs/underlag_*.md

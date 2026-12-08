@@ -29,7 +29,7 @@ DIARIENR = re.compile(r"\b\d{4}-\d{5}\b")
 PERSONNR = re.compile(r"\b(\d{2})?\d{2}(0[1-9]|1[0-2])\d{2}[-+]?\d{4}\b")
 ORGNR_TILLATET = {"Universitet och högskolor", "Offentlig förvaltning", "Övriga offentliga organisationer"}
 ANONYM_TYP = {"Ideella föreningar, stiftelser, fysiska personer mm", "Ospecificerad"}
-FACIT = [  # (funder, call title, applications, granted, decision window or None) from CLAUDE.md
+FACIT = [  # (funder, call title, applications, granted, decision window or None) from the funders' own statistics (docs/technical.md, section 5)
     ("VR", "Forskningsbidrag Stora utlysningen 2025 (Medicin och hälsa)", 1607, 232, ("2025-10-01", "2025-11-30")),
     ("FORTE", "Projektbidrag 2025", 1019, 73, None),
 ]

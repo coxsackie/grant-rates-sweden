@@ -28,7 +28,7 @@ LOGG = PROJEKT / "checks" / "korning_log.csv"
 CONFIG = PROJEKT / "config"
 
 FILNAMN = re.compile(r"^(\d{4}-\d{2}-\d{2})_([A-Z]+)_([a-z0-9]+)_([\d-]+)\.jsonl$")
-# Applicant organisation: the coordinating organisation (see CLAUDE.md, "Lärosäten").
+# Applicant organisation: the coordinating organisation (see docs/technical.md, section 4).
 SOKANDE_ROLL = {"SökandeKoordinator", "Koordinator"}
 
 

@@ -1,7 +1,7 @@
 """Step 1: fetch applications from the GDP APIs and write cleaned JSON lines.
 
 Personal data and protected organisation details are removed in memory,
-before anything is written to disk (see "Grundregler för data" in CLAUDE.md).
+before anything is written to disk (see "Privacy rules" in README.md).
 The application's reference number (diarienummer) is kept.
 
 Usage:
