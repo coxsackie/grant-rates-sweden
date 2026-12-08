@@ -53,19 +53,6 @@
       { key: 'kpi', label: LX.t('Priser (KPI)', 'Prices (CPI)'), color: 'var(--cds-chart-muted)', dash: true, points: s.kpi },
     ], { yFmt: (v) => LX.int(v), band: false, refY: 100 });
   });
-  dash.draw('index_headline', (el) => {
-    const s = indexSeries();
-    if (!s || !s.funds.length) { el.textContent = '—'; return; }
-    const at = (arr, y) => (arr.find((p) => p.x === y) || {}).y;
-    // Last point (the last three full years) against the first (2017–2019), deflated by the price index
-    const F = LX.FULL();
-    const real = at(s.funds, F) / at(s.kpi, F) - 1;
-    if (isNaN(real)) { el.textContent = '—'; return; }
-    LX.sentence(el, LX.lang() === 'en'
-      ? [`Adjusted for prices, the funds granted per year in ${F - 2}–${F} were `, [LX.pct(Math.abs(real), 0)], real < 0 ? ' lower' : ' higher', ' than in 2017–2019', LX.p().fin === '*' ? ' (all four funders).' : ` (${LX.FIN_NAME[LX.p().fin]}).`]
-      : [`Räknat i fast pris var de beviljade medlen per år ${F - 2}–${F} `, [LX.pct(Math.abs(real), 0)], real < 0 ? ' lägre' : ' högre', ' än 2017–2019', LX.p().fin === '*' ? ' (alla fyra finansiärer).' : ` (${LX.FIN_NAME[LX.p().fin]}).`]);
-  });
-
   // Where the money goes: 20 universities, share per funder (or amount for one funder)
   const uniMix = () => {
     const rows = LX.rows('funds');
