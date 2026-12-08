@@ -52,6 +52,20 @@ All removal happens in memory, before anything is written to disk. `src/03_kontr
 - Research subjects are self-reported by applicants (up to three). Codes still in SSIF 2011 are recoded to SSIF 2025 with SCB's translation key. When a 2011 subject was split across several 2025 subjects, the 5-digit code is left empty and only the area and, where unambiguous, the group are kept. If one of the new subjects lies in the original group, that group is used (for example, 30302 public health, global health, social medicine and epidemiology → group 303).
 - Vinnova does not report `bidragsform` (grant type); Vinnova's programmes are stored instead.
 
+## Authorship and how this was made
+
+**Fotis Papadopoulos** (professor of health informatics, Linnaeus University) had the idea for the project and is responsible for it. He set the research questions, the rules for data and privacy, the method choices and what is published. Two examples are counting Vinnova's research subjects fractionally and suppressing cells with fewer than 5 applications.
+
+**The code, documentation and dashboard were written by Claude**, an AI assistant made by Anthropic, under his direction. Claude also proposed solutions and found problems in the data, for example that Vinnova's API returns research subjects in a different order from day to day. Every proposal was decided on by the project owner.
+
+The results are checked in three ways:
+
+- Totals are compared with the funders' own published statistics.
+- `src/03_kontroller.py` runs after every build and checks counts, privacy rules and suppression.
+- Automated tests in `tests/` check that the results are internally consistent.
+
+Every commit in the history is marked with Claude as co-author.
+
 ## Status
 
 Version 1.5: all 142,767 applications with a decision from 2016 to 7 December 2026 (fetched 7 December 2026) checked, with a bilingual dashboard in six tabs (Overview, Grant rates, The money, Competition, University, About the data). See [CHANGELOG.md](CHANGELOG.md).
