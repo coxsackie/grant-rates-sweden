@@ -149,3 +149,4 @@ Dashboard rebuilt in six tabs instead of eleven, so each question is answered in
 - **Fixed and current prices:** the buttons were placed above a chart that always compares current prices with the consumer price index, so it looked as if they did nothing. They now sit below that chart, with a note on which charts they change. The chart of the median grant per year of funding now also follows the buttons, so `funds_time.csv` has current prices for `median_grant_year`.
 - The rule for Vinnova in the comparison of women and men per research area is now also explained on the dashboard's "About the data" tab.
 - The sentence on funds in fixed prices under "The money" is removed, since the same figure is in the overview.
+- The explanatory paragraph above the odds ratio chart for women and men is removed. The card is now titled "Women compared with men, per funder".
