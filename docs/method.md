@@ -60,13 +60,17 @@ Subjects are the applicant's own classification, and how many are stated also de
 
 Grant forms are grouped by name (`config/bidragsform_kategori.csv`). Project grants in the funder's annual open call (VR's large call, Forte's and Formas' annual open calls; `config/oppna_utlysningar.csv`) are kept apart from project grants in targeted calls. Career grants are split into postdoc, early (e.g. establishment grants), mid (e.g. consolidation grants) and senior (e.g. council professorships). Vinnova has no grant forms in the data.
 
+## Universities and co-applicants
+
+The university is the main applicant's organisation (the coordinating applicant organisation). Co-applicant organisations are not counted. VR, Forte and Formas list them only for granted applications in their open data, not for rejected ones, so counting them would inflate grant rates. Vinnova lists co-applicants for both granted and rejected applications. A university's participation as co-applicant is therefore not visible, which may underestimate universities that are more often co-applicants than main applicants.
+
 ## Sex differences
 
 Sex refers to the main applicant. Odds ratios (women vs men) are given crude, within call (Mantel–Haenszel, stratified by call × decision year × grant form) and adjusted (logistic regression on decision year, research area and grant type). Per research area: within call, and adjusted for decision year and grant type.
 
 ## Granted funds and fixed prices
 
-Amounts are decided for the whole grant period, in current prices. Fixed 2025 prices use Statistics Sweden's consumer price index as annual averages (`config/kpi.csv`, built by `src/00_kpi.py`); 2026 uses the 2025 index. For 22 % of Formas grants (from 2019) the API gives no amount, so Formas funds are underestimated.
+Granted funds are amounts decided for the whole grant period, per year and receiving organisation, in current prices. They are not disbursements. At VR, Forte and Formas about 99 % of funds go to the organisation leading the project; funds passed on to co-applicants at other universities are not visible. At Vinnova 23 % go to other organisations than the one leading the project. Fixed 2025 prices use Statistics Sweden's consumer price index as annual averages (`config/kpi.csv`, built by `src/00_kpi.py`); 2026 uses the 2025 index. For 22 % of Formas grants (from 2019) the API gives no amount, so Formas funds are underestimated.
 
 ## Expected grant rate per university
 

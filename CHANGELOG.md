@@ -164,3 +164,8 @@ Dashboard rebuilt in six tabs instead of eleven, so each question is answered in
 - The 21 regions are now shown next to the universities and research institutes, under their own heading in the applicant filter, with the same profile as a university. Regions are applicants in 2,793 decided applications and received about 2.3 billion SEK. Their applications and money were already in all totals; before, they appeared only under "Other organisations".
 - Regions are matched by organisation number against `config/regioner.csv`, so former county-council names (landsting) and units such as a region's centre for clinical research count as one region. Region Gotland is included; it has a municipal organisation number.
 - The ranking of all universities, the overview sentence on universities and the chart of the 20 universities that received most still cover universities only.
+
+## Co-applicants – 2026-12-09
+
+- The method text on the dashboard and in `docs/method.md` now explains, after a reader's question, that the university is the main applicant's organisation and that co-applicant organisations are not counted. VR, Forte and Formas list co-applicant organisations only for granted applications in their open data, so counting them would inflate grant rates; Vinnova lists them for both. A university's role as co-applicant is therefore not visible.
+- The text on granted funds now says that they are decided amounts, not disbursements, and that at VR, Forte and Formas about 99 % of funds go to the organisation leading the project, against 23 % to other organisations at Vinnova. No data or figures changed.
