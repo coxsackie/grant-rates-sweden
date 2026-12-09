@@ -29,7 +29,7 @@ Both updates fetch everything again from 2016. The funders sometimes change olde
    cd web/build && python3 -m http.server 8798
    ```
 
-   Then go to <http://127.0.0.1:8798/test.html>. Check the fetch date, the period, the totals and a few tabs.
+   Then go to <http://127.0.0.1:8798/test.html>. Check the fetch date, the period, the totals and a few tabs. Compare `results/funds_recipients.csv` with the shares quoted in the method text (`docs/method.md` and `web/page/index.html`, "Granted funds") and update the text if they have changed.
 
 5. **Publish:**
    - Upload the files in `results/dashboard/` to the dashboard and update its data sources.

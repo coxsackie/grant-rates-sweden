@@ -23,6 +23,7 @@ $PY src/03b_jamfor_versioner.py || echo "Look at the warning above before publis
 $PY src/04_analys.py
 $PY src/04b_konsskillnader.py
 $PY src/04c_belopp_och_typer.py
+$PY src/04d_mottagare.py
 $PY src/05_exportera.py
 $PY src/06_kodbok.py
 $PY src/03_kontroller.py   # again, now covering the exported files

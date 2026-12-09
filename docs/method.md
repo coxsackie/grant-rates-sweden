@@ -70,7 +70,7 @@ Sex refers to the main applicant. Odds ratios (women vs men) are given crude, wi
 
 ## Granted funds and fixed prices
 
-Granted funds are amounts decided for the whole grant period, per year and receiving organisation, in current prices. They are not disbursements. At VR, Forte and Formas about 99 % of funds go to the organisation leading the project; funds passed on to co-applicants at other universities are not visible. At Vinnova 23 % go to other organisations than the one leading the project. Fixed 2025 prices use Statistics Sweden's consumer price index as annual averages (`config/kpi.csv`, built by `src/00_kpi.py`); 2026 uses the 2025 index. For 22 % of Formas grants (from 2019) the API gives no amount, so Formas funds are underestimated.
+Granted funds are amounts decided for the whole grant period, per year and receiving organisation, in current prices. They are not disbursements. At VR, Forte and Formas 96–99 % of funds go to the organisation leading the project, and nearly all grants have a single recipient; funds passed on to co-applicants at other universities are not visible. At Vinnova 41 % of grants have several recipients, and 35 % of funds go to other organisations than the one leading the project. The shares are computed by `src/04d_mottagare.py` (`results/funds_recipients.csv`). Fixed 2025 prices use Statistics Sweden's consumer price index as annual averages (`config/kpi.csv`, built by `src/00_kpi.py`); 2026 uses the 2025 index. For 22 % of Formas grants (from 2019) the API gives no amount, so Formas funds are underestimated.
 
 ## Expected grant rate per university
 

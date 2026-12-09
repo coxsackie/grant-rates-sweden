@@ -165,6 +165,12 @@ FILER = {
     "results/sex_differences_by_year.csv": ("Crude difference women − men per funder and year (years with ≥ 20 of each sex).", {
         "n_kvinnor": "Decided, women.", "n_man": "Decided, men.", "diff_procentenheter": "Difference, percentage points.",
         "lag": "Lower 95 % Newcombe CI.", "hog": "Upper 95 % Newcombe CI."}),
+    "results/funds_recipients.csv": ("Who receives the granted funds, per funder: the organisation leading the project or others (src/04d_mottagare.py).", {
+        "bidrag": "Granted applications with amounts.", "belopp_mkr": "Granted SEK millions, current prices.",
+        "andel_koordinator": "Share of funds to the organisation leading the project, %.",
+        "andel_andra": "Share of funds to other organisations, %.",
+        "andel_okand": "Share where the leading organisation's name is not stored (rule 3), %.",
+        "andel_flera_mottagare": "Share of grants with more than one receiving organisation, %."}),
     "results/funds_per_decision_year.csv": ("Granted amounts per funder and decision year (src/04c_belopp_och_typer.py).", {
         "med_belopp": "Granted applications with an amount.", "median_msek": "Median grant, SEK m.", "medel_msek": "Mean grant, SEK m.",
         "msek_2025": "msek in fixed 2025 prices (CPI).", "median_msek_2025": "Median, 2025 prices.", "medel_msek_2025": "Mean, 2025 prices."}),

@@ -360,6 +360,20 @@ Amounts per funder and calendar year of payment, for grants decided from 2016.
 | `msek` | Granted amount, SEK millions, current prices, whole grant period |
 | `msek_2025` | msek in 2025 prices. |
 
+### `results/funds_recipients.csv`
+
+Who receives the granted funds, per funder: the organisation leading the project or others (src/04d_mottagare.py).
+
+| Column | Description |
+|---|---|
+| `finansiar` | Funder: VR, FORTE, FORMAS or VINNOVA ('*' = all) |
+| `bidrag` | Granted applications with amounts. |
+| `belopp_mkr` | Granted SEK millions, current prices. |
+| `andel_koordinator` | Share of funds to the organisation leading the project, %. |
+| `andel_andra` | Share of funds to other organisations, %. |
+| `andel_okand` | Share where the leading organisation's name is not stored (rule 3), %. |
+| `andel_flera_mottagare` | Share of grants with more than one receiving organisation, %. |
+
 ### `results/grant_rate_gender.csv`
 
 Grant rate by main applicant's sex and funder.

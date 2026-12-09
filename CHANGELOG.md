@@ -169,3 +169,8 @@ Dashboard rebuilt in six tabs instead of eleven, so each question is answered in
 
 - The method text on the dashboard and in `docs/method.md` now explains, after a reader's question, that the university is the main applicant's organisation and that co-applicant organisations are not counted. VR, Forte and Formas list co-applicant organisations only for granted applications in their open data, so counting them would inflate grant rates; Vinnova lists them for both. A university's role as co-applicant is therefore not visible.
 - The text on granted funds now says that they are decided amounts, not disbursements, and that at VR, Forte and Formas about 99 % of funds go to the organisation leading the project, against 23 % to other organisations at Vinnova. No data or figures changed.
+
+## Correction: who receives the funds – 2026-12-09
+
+- **Corrected figure:** the method text said that at Vinnova 23 % of granted funds go to other organisations than the one leading the project. A recomputation after a reader's question gives 35 %; how 23 % was arrived at could not be traced. At Vinnova 41 % of grants have more than one receiving organisation. At VR, Forte and Formas 96–99 % of funds go to the leading organisation (the text said about 99 %), and 2–3 % of grants have more than one recipient. For 1–6 % of funds the leading organisation's name is not stored (rule 3), so the receiver cannot be compared.
+- New script `src/04d_mottagare.py`, run by `run_all.sh`, computes these shares in `results/funds_recipients.csv`, so they can be checked at each update. No other data or figures changed.
